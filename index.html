@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2f5d8a">
+<title>英语期末复习 · 互动学习双页</title>
+<meta name="description" content="英语期末复习互动网页：词林大会·大外选词填空闯关（4 单元 60 词 4 篇原文，新增点词查义与生词本）与八篇阅读精读工坊（8 篇真题、40 题逐题解析、点词查义、逐段译文、生词本抽认卡），纯前端离线可用。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5d8a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='Georgia,serif' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f0e6; --bg-soft:#ede7d9; --card:#fffdf8; --card-2:#faf6ec;
+  --ink:#1f2328; --ink-2:#4f5560; --muted:#878b93;
+  --line:#e3dccb; --line-2:#d3c9b2;
+  --blue:#2f5d8a; --blue-2:#3f74a8; --blue-soft:#e8eff6;
+  --green:#2e7d55; --green-2:#3d9668; --green-soft:#e6f2ea;
+  --gold:#a9823f; --gold-soft:#f5ecd8;
+  --red:#b8402f; --red-soft:#f8e9e5;
+  --shadow:0 1px 2px rgba(60,45,25,.05),0 10px 30px -18px rgba(60,45,25,.28);
+  --shadow-lg:0 24px 60px -30px rgba(40,30,15,.45);
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,Georgia,serif;
+  --sans:"Inter","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#131418; --bg-soft:#191b21; --card:#1d1f26; --card-2:#23262e;
+    --ink:#eceef2; --ink-2:#bcc1cb; --muted:#8e94a1;
+    --line:#2f333d; --line-2:#404654;
+    --blue:#7fa9d6; --blue-2:#94b8de; --blue-soft:#1c2633;
+    --green:#6fb98a; --green-2:#84c99c; --green-soft:#1b2c23;
+    --gold:#d0a961; --gold-soft:#2c2518;
+    --red:#d76a5c; --red-soft:#33211e;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -20px rgba(0,0,0,.8);
+    --shadow-lg:0 30px 70px -30px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.65; min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(1100px 520px at 90% -6%, rgba(47,93,138,.10), transparent 62%),
+    radial-gradient(900px 480px at -8% 106%, rgba(169,130,63,.10), transparent 60%);
+}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:700;letter-spacing:.01em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:52px 20px 44px}
+
+/* ---------- 头部 ---------- */
+.hero{text-align:center;margin-bottom:36px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;letter-spacing:.14em;color:var(--blue);
+  background:var(--blue-soft);border:1px solid rgba(47,93,138,.18);
+  padding:5px 14px;border-radius:999px;margin-bottom:18px;
+}
+.hero-badge i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block}
+.hero h1{font-size:clamp(29px,5.4vw,44px);line-height:1.24}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero h1 .g{font-style:normal;color:var(--gold)}
+.hero-sub{margin-top:12px;color:var(--ink-2);font-size:15.5px}
+.hero-stats{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:12px 26px;
+  margin-top:22px;color:var(--muted);font-size:13px;
+}
+.hero-stats b{
+  display:block;font-family:var(--serif);font-size:23px;line-height:1.2;color:var(--ink);
+}
+.stat{min-width:72px}
+
+/* ---------- 入口卡片 ---------- */
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:30px}
+.entry{
+  position:relative;display:flex;flex-direction:column;gap:12px;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:24px 24px 22px;box-shadow:var(--shadow);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  overflow:hidden;
+}
+.entry::before{
+  content:"";position:absolute;left:0;top:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--accent,var(--blue)),transparent 85%);
+}
+.entry:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--accent,var(--blue))}
+.entry .ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  font-size:23px;background:var(--accent-soft,var(--blue-soft));
+}
+.entry h2{font-size:21px;line-height:1.35}
+.entry .tag{font-size:12px;letter-spacing:.08em;color:var(--accent,var(--blue));font-weight:600}
+.entry .desc{font-size:13.5px;color:var(--ink-2);flex:1}
+.entry .meta{display:flex;flex-wrap:wrap;gap:6px}
+.entry .meta span{
+  font-size:11.5px;color:var(--ink-2);background:var(--card-2);
+  border:1px solid var(--line);border-radius:999px;padding:2px 9px;
+}
+.entry .go{
+  display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;
+  color:var(--accent,var(--blue));
+}
+.entry.blue{--accent:var(--blue);--accent-soft:var(--blue-soft)}
+.entry.green{--accent:var(--green);--accent-soft:var(--green-soft)}
+.entry.gold{--accent:var(--gold);--accent-soft:var(--gold-soft)}
+
+/* ---------- 亮点 ---------- */
+.section-head{display:flex;align-items:baseline;gap:10px;margin:0 0 14px}
+.section-head h3{font-size:19px}
+.section-head span{font-size:12.5px;color:var(--muted)}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:22px 24px;box-shadow:var(--shadow);margin-bottom:18px;
+}
+.panel .ph{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.panel .ph .dot{width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.panel.green .ph .dot{background:var(--green)}
+.panel.gold .ph .dot{background:var(--gold)}
+.panel .ph h3{font-size:17px}
+.panel .ph small{margin-left:auto;font-size:12px;color:var(--muted)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.feat li{display:flex;gap:9px;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.feat li b{color:var(--ink);font-weight:600}
+.feat li i{
+  flex:0 0 auto;width:7px;height:7px;border-radius:2px;margin-top:7px;
+  background:var(--blue);display:inline-block;transform:rotate(45deg);
+}
+.panel.green .feat li i{background:var(--green)}
+.panel.gold .feat li i{background:var(--gold)}
+
+/* ---------- 使用说明 ---------- */
+.tips{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px;
+}
+.tip{
+  background:var(--card-2);border:1px dashed var(--line-2);border-radius:14px;
+  padding:14px 16px;font-size:13px;color:var(--ink-2);
+}
+.tip b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:3px}
+
+/* ---------- 页脚 ---------- */
+footer{
+  text-align:center;color:var(--muted);font-size:12.5px;line-height:1.9;
+  border-top:1px solid var(--line);padding-top:18px;margin-top:8px;
+}
+footer a{color:var(--blue);font-weight:600}
+
+@media (max-width:720px){
+  .wrap{padding:36px 15px 32px}
+  .entries{grid-template-columns:1fr;gap:14px}
+  .feat{grid-template-columns:1fr}
+  .tips{grid-template-columns:1fr}
+  .entry{padding:20px 18px}
+  .panel{padding:18px 16px}
+  .hero-stats{gap:10px 18px}
+  .hero-stats b{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-badge"><i></i>期末英语 · 互动学习双页</div>
+    <h1>两页搞定 <em>选词填空</em><br>与 <span class="g">阅读精读</span></h1>
+    <p class="hero-sub">纯前端、单文件、离线可用。一个带你刷词通关，一个带你逐句精读、逐题剖析。</p>
+    <div class="hero-stats">
+      <div class="stat"><b>4</b>选词单元</div>
+      <div class="stat"><b>60</b>考纲词</div>
+      <div class="stat"><b>8</b>篇阅读</div>
+      <div class="stat"><b>40</b>道阅读题</div>
+      <div class="stat"><b>209</b>核心词汇</div>
+      <div class="stat"><b>0</b>外部依赖</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="entries">
+      <a class="entry blue" href="cloze-quest.html">
+        <div class="ico">🃏</div>
+        <div class="tag">CLOZE QUEST · 选词填空</div>
+        <h2>词林大会 · 大外选词填空闯关</h2>
+        <p class="desc">背字母会翻车，懂语境才通关。每关 = 15 个考纲词 + 1 篇真题原文 + 10 个原题空，用「词卡 → 原文填空 → 换空突袭 → 脑洞串记」把词一锅炖进一个故事。</p>
+        <div class="meta"><span>🃏 词卡记忆</span><span>📝 原文填空</span><span>🎲 换空突袭</span><span>🧠 脑洞串记</span><span>🔍 点词查义</span></div>
+        <span class="go">开始刷词 →</span>
+      </a>
+
+      <a class="entry gold" href="八篇阅读精读工坊.html">
+        <div class="ico">📖</div>
+        <div class="tag">READING LAB · 阅读精读</div>
+        <h2>八篇阅读精读工坊</h2>
+        <p class="desc">点词查义 · 逐段译文 · 考点标注 · 40 题逐题剖析。八篇真题从文章结构读到逐题解析，生词一键收进生词本。</p>
+        <div class="meta"><span>🧭 文章结构</span><span>📖 原文精读</span><span>📚 核心词汇</span><span>🎯 逐题闯关</span><span>🗂 生词本</span></div>
+        <span class="go">进入精读 →</span>
+      </a>
+    </section>
+
+    <div class="section-head">
+      <h3>亮点速览</h3><span>点开卡片即可使用，记录保存在本机浏览器</span>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span class="dot"></span><h3>🃏 词林大会 · 大外选词填空闯关</h3><small>4 单元 · 60 词 · 4 篇原文</small></div>
+      <ul class="feat">
+        <li><i></i><span><b>词卡带记忆钩子</b>：词根词缀 / 联想 + 固定搭配 + 词族 + 原文例句，可标「记住 / 不熟」，支持洗牌与朗读</span></li>
+        <li><i></i><span><b>点词查义 & 生词本</b>：原文、选项、故事里任意词点一下看音标、词性、释义与语境；内置 2995 条词典，可 ☆ 收藏进生词本</span></li>
+        <li><i></i><span><b>原文填空逐空解析</b>：不只判对错，还讲线索词、为什么选它、干扰项为什么不行</span></li>
+        <li><i></i><span><b>换空突袭</b>：把空换到干扰项上再考一轮，专门检验是不是真懂语境</span></li>
+        <li><i></i><span><b>脑洞串记 + 通关秘籍</b>：15 个词编进一个故事；原文全解含中文对照、答案速查、避坑提示</span></li>
+        <li><i></i><span><b>错词本 + XP 进度</b>：自动收集错词，可单独复习；进度保存在 localStorage</span></li>
+      </ul>
+    </div>
+
+    <div class="panel gold">
+      <div class="ph"><span class="dot"></span><h3>📖 八篇阅读精读工坊</h3><small>8 篇 · 40 题 · 209 核心词</small></div>
+      <ul class="feat">
+        <li><i></i><span><b>每个单词都能点</b>：原文、题目、选项里任意词查释义与读音，附所在句解析；黄色标记为考点句</span></li>
+        <li><i></i><span><b>逐段译文 + 文章结构</b>：按段落梳理行文脉络，译文一键展开 / 收起，先看骨架再读原文</span></li>
+        <li><i></i><span><b>核心词汇</b>：每篇列出重点词与固定搭配（共 209 个），点喇叭听发音</span></li>
+        <li><i></i><span><b>40 题逐题剖析</b>：细节题、推断题、主旨题、例证作用题等 13 类，解析含定位句 + 为什么选 + 干扰项错在哪</span></li>
+        <li><i></i><span><b>生词本 + 抽认卡</b>：点词卡片 ☆ 收藏，支持抽认卡复习、朗读、复制单词表</span></li>
+        <li><i></i><span><b>进度与正确率</b>：顶部实时统计已做题数与正确率，记录存在 localStorage</span></li>
+      </ul>
+    </div>
+
+    <div class="tips">
+      <div class="tip"><b>📱 手机使用</b>用手机浏览器打开对应页面即可，建议「添加到主屏幕」。</div>
+      <div class="tip"><b>💾 记录在哪</b>进度、错词、生词本都存在当前浏览器本地，不上传服务器。</div>
+      <div class="tip"><b>📦 离线保存</b>下载仓库里的 HTML 文件，双击就能用，断网也不影响。</div>
+    </div>
+  </main>
+
+  <footer>
+    <div>作者：<a href="https://github.com/NinoNakanoooo" target="_blank" rel="noopener">lee（@NinoNakanoooo）</a> · 仅供学习复习参考，请以教材与任课教师为准</div>
+  </footer>
+</div>
+</body>
+</html>

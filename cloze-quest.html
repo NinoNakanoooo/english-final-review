@@ -1,0 +1,3147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>词林大会 · 大外选词填空闯关</title>
+<style>
+:root{
+  --bg:#FAF7EF;
+  --paper:#FFFDF8;
+  --ink:#1E2A26;
+  --ink-2:#55635D;
+  --ink-3:#8A958F;
+  --line:rgba(30,42,38,.10);
+  --shadow:0 12px 32px rgba(35,49,42,.07);
+  --accent:#2E7D55;
+  --accent2:#6FB98A;
+  --accent-soft:#E8F4EC;
+  --accent-ink:#1F5839;
+  --gold:#E9A23B;
+  --serif:Georgia,"Times New Roman","Songti SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 560px at 8% -12%, #F4ECDA 0%, rgba(244,236,218,0) 55%),
+    radial-gradient(900px 520px at 102% -4%, #E4F0E7 0%, rgba(228,240,231,0) 52%),
+    var(--bg);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(30,42,38,.055) 1px, transparent 1px);
+  background-size:22px 22px;
+  mask-image:linear-gradient(180deg,#000 0%,transparent 55%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 55%);
+}
+button{font-family:inherit}
+button:focus-visible, .blank:focus-visible, .fc-card:focus-visible{outline:3px solid rgba(67,83,181,.45);outline-offset:2px}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:300}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(250,247,239,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;border:none;background:transparent;padding:0;cursor:pointer;text-align:left;color:var(--ink)}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#2E7D55,#6FB98A);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;font-family:var(--serif);box-shadow:0 6px 14px rgba(46,125,85,.25);flex:0 0 auto}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25}
+.brand-txt strong{font-size:17px;font-weight:900;letter-spacing:.01em}
+.brand-txt small{font-size:11px;color:var(--ink-3);font-weight:600;letter-spacing:.02em}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;justify-content:center;transition:.2s;color:var(--ink-2)}
+.icon-btn:hover{background:#FAF5EA;border-color:#E3D6BA}
+.icon-btn.muted{opacity:.55}
+.pill-btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 12px;font-size:13px;font-weight:800;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.2s;white-space:nowrap}
+.pill-btn:hover{border-color:#E2B5B5;color:#9E2F2F;background:#FFF7F7}
+.badge{min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#E06A6A;color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.xp-pill{display:inline-flex;align-items:center;gap:4px;background:#FCF1DE;color:#8A5414;border:1px solid #F0DDBD;border-radius:11px;padding:8px 12px;font-size:13px;font-weight:800;white-space:nowrap}
+.xp-pill b{font-size:14px}
+
+/* ---------- app shell ---------- */
+.app{max-width:1120px;margin:0 auto;padding:22px 20px 90px;position:relative;z-index:1}
+
+/* ---------- home hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) 430px;gap:36px;align-items:center;padding:22px 0 34px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#8A5414;background:#fff;border:1px solid #F0DDBD;padding:7px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.04);letter-spacing:.02em}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#E06A4A;box-shadow:0 0 0 4px rgba(224,106,74,.16);animation:pulse 1.9s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(224,106,74,.18)}50%{box-shadow:0 0 0 7px rgba(224,106,74,.04)}}
+.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.14;letter-spacing:-.02em;margin:16px 0 14px;font-weight:900}
+.hl{position:relative;display:inline-block;color:#1F5839;padding:0 .06em;z-index:0;white-space:nowrap}
+.hl::after{content:"";position:absolute;left:-.02em;right:-.02em;bottom:.07em;height:.34em;background:linear-gradient(90deg,#F7D58B,#F3C06C);border-radius:6px;z-index:-1;transform:rotate(-1deg)}
+.lede{margin:0 0 20px;font-size:15.5px;line-height:1.85;color:var(--ink-2);max-width:560px}
+.hero-metrics{display:flex;gap:26px;margin-bottom:20px;flex-wrap:wrap}
+.hero-metrics div{display:flex;align-items:baseline;gap:6px}
+.hero-metrics b{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.hero-metrics span{font-size:12.5px;color:var(--ink-3);font-weight:700}
+.overall{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;max-width:540px;box-shadow:0 6px 18px rgba(35,49,42,.04);margin-bottom:20px}
+.overall-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;font-weight:800;color:var(--ink-2);margin-bottom:8px;flex-wrap:wrap}
+.overall-top b{color:var(--ink)}
+.bar{height:8px;border-radius:99px;background:rgba(30,42,38,.08);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .45s}
+.overall .bar i{background:linear-gradient(90deg,#2E7D55,#6FB98A)}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero-art{position:relative;height:380px}
+.art-back{position:absolute;width:300px;height:300px;left:92px;top:44px;border-radius:26px;background:linear-gradient(150deg,#2E7D55,#6FB98A);transform:rotate(8deg);box-shadow:0 24px 50px rgba(46,125,85,.24);overflow:hidden}
+.art-back::after{content:"🌲";position:absolute;right:18px;bottom:10px;font-size:58px;opacity:.4}
+.art-front{position:absolute;width:320px;left:38px;top:24px;border-radius:24px;background:#fff;border:1px solid var(--line);padding:24px 26px 24px;box-shadow:0 26px 60px rgba(35,49,42,.16);transform:rotate(-3deg)}
+.art-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:#7A5A1A;background:#FCF1DE;border-radius:999px;padding:5px 10px}
+.art-word{font-family:var(--serif);font-size:40px;font-weight:700;margin:16px 0 0;letter-spacing:-.01em;line-height:1.15}
+.art-ipa{color:var(--ink-3);font-family:var(--serif);font-size:14px}
+.art-zh{font-weight:800;margin-top:12px;font-size:15px}
+.art-ex{font-size:13px;line-height:1.7;color:var(--ink-2);margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-family:var(--serif)}
+.art-ex em{font-style:normal;background:#FCF1DE;padding:1px 4px;border-radius:4px;font-weight:700}
+.sticker{position:absolute;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:800;box-shadow:0 10px 24px rgba(35,49,42,.10);white-space:nowrap;animation:floaty 4.6s ease-in-out infinite}
+.sticker.s1{top:2px;left:0;color:#2E7D55;rotate:-4deg}
+.sticker.s2{bottom:44px;right:-2px;color:#4353B5;rotate:3deg;animation-delay:-1.5s}
+.sticker.s3{top:92px;right:-12px;color:#C07A22;rotate:5deg;animation-delay:-2.6s}
+.sticker.s4{bottom:-2px;left:48px;color:#C15272;rotate:-2deg;animation-delay:-.8s}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+/* ---------- home units ---------- */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2{font-size:25px;margin:0 0 4px;letter-spacing:-.01em}
+.sec-head p{margin:0;font-size:13px;color:var(--ink-3);font-weight:600}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink-3);font-weight:700;flex-wrap:wrap}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.lg-dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+.lg-dot.ok{background:#2E7D55}
+.lg-dot.decoy{background:#E2B15C}
+.unit-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.unit-card{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:26px;padding:14px;box-shadow:0 10px 28px rgba(35,49,42,.05);transition:transform .25s, box-shadow .25s;display:flex;flex-direction:column}
+.unit-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(35,49,42,.11)}
+.uc-banner{position:relative;height:118px;border-radius:19px;padding:16px 18px;background:linear-gradient(130deg,var(--u),var(--u2));color:#fff;overflow:hidden;display:flex;align-items:flex-start;justify-content:space-between}
+.uc-left{display:flex;align-items:center;gap:10px;position:relative;z-index:1;min-width:0}
+.uc-emoji{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.28);display:inline-flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 auto}
+.uc-code{font-size:12px;font-weight:800;letter-spacing:.05em;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.24);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.uc-stars{position:relative;z-index:1;font-size:15px;letter-spacing:1px;background:rgba(255,255,255,.16);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.uc-stars .star{color:rgba(255,255,255,.35)}
+.uc-stars .star.on{color:#FFE08A}
+.uc-float{position:absolute;right:6px;bottom:-16px;font-family:var(--serif);font-style:italic;font-weight:700;font-size:50px;color:rgba(255,255,255,.17);pointer-events:none;white-space:nowrap;rotate:-4deg;letter-spacing:-.02em}
+.uc-body{padding:14px 9px 8px;display:flex;flex-direction:column;flex:1}
+.uc-body h3{margin:0 0 2px;font-size:22px;letter-spacing:-.01em}
+.uc-tag{font-size:12px;font-weight:800;color:var(--u-ink);opacity:.85;margin-bottom:8px}
+.uc-intro{margin:0;font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+.uc-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px;background:var(--u-soft);border-radius:14px;padding:9px 6px;text-align:center}
+.uc-metrics span{display:block;font-size:11px;color:var(--u-ink);opacity:.72;font-weight:700}
+.uc-metrics b{font-size:19px;color:var(--u-ink);font-family:var(--serif)}
+.uc-metrics small{font-size:11px;font-weight:600;opacity:.65;font-family:var(--sans)}
+.uc-progress{height:6px;border-radius:99px;background:rgba(30,42,38,.07);overflow:hidden;margin-bottom:2px}
+.uc-progress i{display:block;height:100%;border-radius:99px;background:var(--u);transition:width .4s}
+.uc-btn{width:100%;margin-top:12px;border:none;border-radius:14px;padding:12px;background:var(--u);color:#fff;font-weight:800;font-size:14px;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;transition:filter .2s, transform .2s;letter-spacing:.01em}
+.unit-card:hover .uc-btn{filter:brightness(1.07)}
+.uc-btn span{transition:transform .2s}
+.unit-card:hover .uc-btn span{transform:translateX(3px)}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.how-card{background:#fff;border:1px dashed rgba(30,42,38,.18);border-radius:18px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.how-ico{font-size:22px;line-height:1.3}
+.how-card h4{margin:0 0 3px;font-size:14.5px}
+.how-card p{margin:0;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.home-foot{margin-top:26px;text-align:center;font-size:12px;color:var(--ink-3);line-height:1.8}
+
+/* ---------- buttons ---------- */
+.btn{font-family:inherit;font-weight:800;font-size:14px;border-radius:13px;padding:11px 18px;border:1px solid transparent;cursor:pointer;transition:.2s;line-height:1.3;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:11px}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.12)}
+.btn.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.soft{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
+.btn.soft:hover{filter:brightness(.97)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink-2)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent-ink);background:#fff}
+.btn.big{padding:14px 26px;font-size:15px;border-radius:15px}
+.btn:active{transform:scale(.985)}
+.mini-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:800;color:var(--ink-2);cursor:pointer;transition:.2s;font-family:inherit;white-space:nowrap}
+.mini-btn:hover{border-color:var(--accent2);color:var(--accent-ink);background:var(--accent-soft)}
+.mini-btn.danger:hover{border-color:#D9A0A0;color:#9E2F2F;background:#FBEAEA}
+
+/* ---------- unit view ---------- */
+.back-btn{border:none;background:transparent;color:var(--ink-2);font-weight:800;font-size:13px;cursor:pointer;padding:6px 0;margin-bottom:8px;display:inline-flex;align-items:center;gap:4px}
+.back-btn:hover{color:var(--accent)}
+.uh-main{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 22px;box-shadow:0 8px 24px rgba(35,49,42,.05)}
+.uh-emoji{width:64px;height:64px;border-radius:19px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:33px;box-shadow:0 10px 20px rgba(35,49,42,.14);flex:0 0 auto}
+.uh-text{flex:1;min-width:0}
+.uh-code{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--accent);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.uh-pill{background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.02em}
+.uh-text h2{font-size:25px;margin:3px 0 3px;letter-spacing:-.01em;line-height:1.3}
+.uh-text p{margin:0;color:var(--ink-2);font-size:13px;line-height:1.6}
+.uh-best{text-align:right;display:flex;flex-direction:column;gap:2px;flex:0 0 auto;align-items:flex-end}
+.uh-best small{color:var(--ink-3);font-size:11.5px;font-weight:700}
+.uh-stars{white-space:nowrap;line-height:1.2}
+.star{color:#DDD6C6;font-size:15px;letter-spacing:1px}
+.star.on{color:#E9A23B}
+.subnav{position:sticky;top:64px;z-index:50;margin:16px 0 18px;padding:6px;background:rgba(250,247,239,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;box-shadow:0 6px 18px rgba(35,49,42,.04)}
+.subnav::-webkit-scrollbar{display:none}
+.tab-btn{border:none;background:transparent;padding:9px 15px;border-radius:13px;font-weight:800;font-size:13.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:.2s;flex:0 0 auto}
+.tab-btn:hover{color:var(--accent-ink);background:var(--accent-soft)}
+.tab-btn.active{background:var(--accent);color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.14)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:28px 30px 30px}
+.sub-h{font-size:18px;margin:0 0 14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;letter-spacing:-.005em}
+.sub-h small{font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:0}
+
+/* ---------- flashcards ---------- */
+.fc-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.fc-progress{flex:1;min-width:220px}
+.fcp-label{font-size:12.5px;color:var(--ink-2);margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+.fcp-label b{color:var(--accent-ink)}
+.chip-known{background:var(--accent-soft);color:var(--accent-ink);padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800}
+.fc-tools{display:flex;gap:8px;flex-wrap:wrap}
+.fc-wrap{max-width:700px;margin:0 auto}
+.fc-stage{perspective:1800px;margin:10px 0 14px}
+.fc-card{position:relative;height:480px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,.2,.2,1);cursor:pointer;border-radius:26px}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;padding:28px 30px;border:1px solid var(--line);box-shadow:0 16px 36px rgba(35,49,42,.10);overflow:hidden}
+.fc-front{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(120% 100% at 50% 0%, #fff 0%, var(--accent-soft) 100%)}
+.fc-back{transform:rotateY(180deg);background:#fff;overflow-y:auto;text-align:left}
+.fc-corner{position:absolute;top:20px;left:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fc-letter{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.fc-role{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-2)}
+.fc-role.ans{color:var(--accent-ink);border-color:transparent}
+.fc-role.decoy{color:#8A5414;background:#FCF1DE;border-color:transparent}
+.fc-word{font-family:var(--serif);font-size:clamp(38px,6.4vw,62px);font-weight:700;letter-spacing:-.018em;line-height:1.1;color:var(--ink);margin-top:6px;word-break:break-word;max-width:100%}
+.fc-ipa{font-family:var(--serif);color:var(--ink-2);font-size:17px;margin-top:8px}
+.fc-pos{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;color:var(--accent-ink)}
+.fc-tap{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:12px;color:var(--ink-3);font-weight:700}
+.speak-btn{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:.2s;z-index:4}
+.speak-btn:hover{background:var(--accent-soft);transform:scale(1.06)}
+.fb-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-right:46px}
+.fb-word{font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.2}
+.fb-ipa{color:var(--ink-3);font-family:var(--serif);font-size:14px}
+.fb-zh{font-size:17.5px;font-weight:800;color:var(--ink);margin:8px 0 12px;line-height:1.55}
+.pos-pill{display:inline-block;background:var(--accent);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;margin-right:8px;vertical-align:2px;font-weight:800}
+.fb-block{background:#FAF8F2;border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:9px}
+.fb-block h4{margin:0 0 3px;font-size:11px;letter-spacing:.08em;color:var(--ink-3);font-weight:800}
+.fb-block p{margin:0;font-size:13px;line-height:1.72;color:var(--ink-2)}
+.fb-two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fb-two .fb-block{margin-bottom:9px;min-width:0}
+.fb-ex{background:var(--accent-soft);border-color:transparent}
+.fb-ex p{font-family:var(--serif);color:var(--ink);font-size:13.5px}
+.ex-mark{background:#fff;padding:1px 4px;border-radius:4px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08);font-style:normal}
+.fb-note{background:#FCF1DE;border-color:transparent}
+.fb-note p{color:#6B4A16}
+.fc-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.fc-count{font-size:13px;font-weight:800;color:var(--ink-2)}
+.fc-mark{display:flex;gap:12px}
+.fc-mark .btn{flex:1;padding:14px 18px;font-size:15px;border-radius:15px}
+
+/* ---------- cloze ---------- */
+.cloze-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ct-left{font-size:12.5px;color:var(--ink-2);display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.6;font-weight:600}
+.ct-left b{color:var(--accent-ink)}
+.ct-sep{width:1px;height:14px;background:var(--line);display:inline-block}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--ink-2);cursor:pointer;user-select:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
+.switch input{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
+.hint-bar{background:var(--accent-soft);color:var(--accent-ink);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.65;margin-bottom:14px}
+.hint-bar .hint-tip{color:var(--ink-3);font-weight:600;margin-left:4px}
+.cloze-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(255px,1fr);gap:24px;align-items:start}
+.passage{font-family:var(--serif);font-size:18px;line-height:2.08;color:#22302A}
+.passage p{margin:0 0 18px}
+.passage p:last-child{margin-bottom:0}
+.blank{display:inline-flex;align-items:center;gap:6px;vertical-align:baseline;min-width:108px;max-width:100%;padding:2px 10px 2px 4px;border-radius:10px;border:1.5px dashed var(--accent2);background:var(--accent-soft);color:var(--accent-ink);font-family:var(--sans);font-size:13px;font-weight:800;line-height:1.5;cursor:pointer;transition:transform .15s, box-shadow .15s, background .15s;user-select:none;margin:0 1px}
+.blank:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.blank .num{width:22px;height:22px;border-radius:7px;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:0 0 auto}
+.blank .val{white-space:nowrap}
+.blank.empty .val{color:var(--ink-3);font-weight:600;font-style:italic;font-size:12px}
+.blank.filled{background:#fff;border-style:solid;border-color:var(--accent)}
+.blank.filled .val{color:var(--ink)}
+.blank.ok{background:#EAF7EF;border-color:#3C9A66;box-shadow:inset 0 0 0 1px #3C9A66}
+.blank.ok .num{background:#3C9A66}
+.blank.bad{background:#FDECEC;border-color:#D06A6A;box-shadow:inset 0 0 0 1px #D06A6A}
+.blank.bad .num{background:#D06A6A}
+.blank .mark{font-weight:900;font-size:13px;margin-left:1px}
+.blank.ok .mark{color:#2F8A5B}
+.blank.bad .mark{color:#C24B4B}
+.cloze-actions{display:flex;gap:10px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.bank{position:sticky;top:134px;background:#FAF8F2;border:1px solid var(--line);border-radius:18px;padding:14px;max-height:calc(100vh - 160px);overflow-y:auto;scrollbar-width:thin}
+.bank-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--ink-3)}
+.bank-head small{letter-spacing:0;font-weight:700;color:var(--ink-3);font-size:11px}
+.bank-list{display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:6px 9px;font-family:var(--serif);font-size:15px;color:var(--ink);cursor:pointer;transition:.15s;line-height:1.5}
+.chip:not(.used):not(.locked):hover{border-color:var(--accent);background:var(--accent-soft)}
+.chip-letter{width:23px;height:23px;border-radius:7px;background:var(--accent-soft);color:var(--accent-ink);font-family:var(--sans);font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;transition:.15s}
+.chip-word{font-weight:600;letter-spacing:.01em}
+.chip.selected{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.14);transform:translateX(2px)}
+.chip.selected .chip-letter{background:#fff;color:var(--accent-ink)}
+.chip.used{opacity:.3;cursor:default;background:#F2EFE7;text-decoration:line-through}
+.chip.used:hover{border-color:var(--line);background:#F2EFE7}
+.chip:disabled{cursor:default}
+.blank.locked{cursor:default}
+.result-banner{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,var(--accent-soft),#fff);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:20px;scroll-margin-top:140px}
+.result-banner.perfect{background:linear-gradient(120deg,#FCF1DE,var(--accent-soft) 60%,#fff);box-shadow:0 14px 34px rgba(193,130,36,.13)}
+.rb-score{display:flex;align-items:baseline;gap:2px;font-family:var(--serif);color:var(--accent-ink);line-height:1}
+.rb-score b{font-size:52px;letter-spacing:-.03em}
+.rb-score span{font-size:18px;color:var(--ink-3);font-weight:700;font-family:var(--sans)}
+.rb-text{flex:1;min-width:210px}
+.rb-text h3{margin:0 0 4px;font-size:19px;letter-spacing:-.01em}
+.rb-text p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.65}
+.rb-actions{display:flex;gap:10px;flex-wrap:wrap}
+.explains{margin-top:26px;padding-top:4px}
+.exp{border:1px solid var(--line);border-left:4px solid #3C9A66;border-radius:14px;padding:12px 16px;margin-bottom:10px;background:#fff}
+.exp.bad{border-left-color:#D06A6A;background:#FFFBFB}
+.exp-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.exp-no{width:24px;height:24px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.exp-status{font-weight:900;color:#2F8A5B}
+.exp.bad .exp-status{color:#C24B4B}
+.exp-word{font-family:var(--serif);font-size:17px;font-weight:700}
+.exp-zh{font-size:12px;color:var(--ink-3);font-weight:700}
+.exp p{margin:0;font-size:13px;line-height:1.75;color:var(--ink-2)}
+
+/* ---------- raid ---------- */
+.raid-intro{text-align:center;padding:40px 20px 38px;display:flex;flex-direction:column;align-items:center}
+.ri-emoji{font-size:46px;width:92px;height:92px;border-radius:28px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.raid-intro h3{font-size:24px;margin:0 0 10px;letter-spacing:-.01em}
+.raid-intro p{max-width:560px;margin:0 auto 18px;color:var(--ink-2);line-height:1.85;font-size:14px}
+.raid-intro strong{color:var(--accent-ink)}
+.ri-rules{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:20px;padding:0;list-style:none}
+.ri-rules span{background:#FAF8F2;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.ri-best{margin-bottom:18px;font-size:13px;color:var(--ink-3);font-weight:700}
+.ri-best b{color:var(--accent-ink);font-size:16px;font-family:var(--serif)}
+.raid-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.raid-progress{font-size:13px;color:var(--ink-3);font-weight:700}
+.raid-progress b{color:var(--accent-ink);font-size:16px}
+.raid-meters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.raid-score{font-size:12.5px;font-weight:700;color:var(--ink-2);background:#FAF8F2;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.raid-score b{color:var(--accent-ink);font-size:14px}
+.streak{background:#FCEBD9;color:#B4581B;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;animation:pop .3s ease}
+.raid-dots{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.raid-dots i{width:26px;height:6px;border-radius:99px;background:rgba(30,42,38,.09)}
+.raid-dots i.done{background:var(--accent)}
+.raid-dots i.done.ok{background:#3C9A66}
+.raid-dots i.done.bad{background:#D06A6A}
+.raid-dots i.cur{background:var(--accent2)}
+.raid-sentence{background:#FAF8F2;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:18px}
+.raid-label{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--ink-3);margin-bottom:8px}
+.raid-sentence p{margin:0;font-family:var(--serif);font-size:20px;line-height:1.95;color:#22302A}
+.raid-blank{display:inline-block;height:1.25em;vertical-align:baseline;border-bottom:2.5px solid var(--accent);margin:0 4px;background:var(--accent-soft);border-radius:5px 5px 0 0}
+.raid-ans{background:#FCF1DE;color:#8A5414;border-radius:5px;padding:1px 5px;font-weight:700}
+.raid-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.raid-opt{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer;font-family:var(--serif);font-size:18px;color:var(--ink);text-align:left;transition:.15s;line-height:1.35}
+.raid-opt:not(.locked):hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
+.opt-letter{width:28px;height:28px;border-radius:9px;background:#FAF8F2;border:1px solid var(--line);font-family:var(--sans);font-size:12px;font-weight:800;color:var(--ink-3);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.opt-word{min-width:0;overflow-wrap:anywhere}
+.raid-opt.correct{border-color:#3C9A66;background:#EAF7EF;color:#1F5E3D;animation:pop .3s ease}
+.raid-opt.correct .opt-letter{background:#3C9A66;border-color:#3C9A66;color:#fff}
+.raid-opt.wrong{border-color:#D06A6A;background:#FDECEC;color:#9E3B3B}
+.raid-opt.wrong .opt-letter{background:#D06A6A;border-color:#D06A6A;color:#fff}
+.raid-opt.locked{cursor:default}
+.raid-fb{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-radius:14px;padding:13px 16px;font-size:14px;line-height:1.65}
+.raid-fb.ok{background:#EAF7EF;color:#1F5E3D}
+.raid-fb.bad{background:#FDECEC;color:#8E3535}
+.raid-fb b{font-family:var(--serif);font-size:17px}
+.rfb-note{font-size:12px;font-weight:700;opacity:.78;margin-left:5px}
+.raid-result{text-align:center;padding:38px 16px 32px}
+.rr-score{font-family:var(--serif);font-size:76px;font-weight:700;color:var(--accent-ink);line-height:1}
+.rr-score small{font-size:24px;color:var(--ink-3);font-family:var(--sans);font-weight:700}
+.raid-result h3{font-size:23px;margin:12px 0 6px;letter-spacing:-.01em}
+.raid-result p{margin:0 auto 18px;color:var(--ink-2);font-size:14px;line-height:1.8;max-width:520px}
+.rr-stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.rr-stats span{background:#FAF8F2;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.rr-stats b{color:var(--accent-ink)}
+.rr-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+
+/* ---------- story ---------- */
+.story-badge{display:inline-block;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:12px;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.story-head h3{font-size:23px;margin:0 0 8px;letter-spacing:-.01em}
+.story-head p{margin:0 0 20px;font-size:13.5px;color:var(--ink-2);line-height:1.75;max-width:700px}
+.story-card{position:relative;background:linear-gradient(160deg,#fff,#FAF8F2);border:1px solid var(--line);border-radius:20px;padding:34px 34px 30px;overflow:hidden}
+.story-quote{position:absolute;top:4px;left:18px;font-family:var(--serif);font-size:96px;line-height:1;color:var(--accent-soft);pointer-events:none}
+.story-text{position:relative;margin:0;font-size:18px;line-height:2.12;color:#26332D;letter-spacing:.01em}
+.story-w{background:linear-gradient(transparent 58%, var(--accent-soft) 58%);color:var(--accent-ink);font-weight:800;padding:0 3px;border-radius:3px;font-family:var(--serif);font-size:1.06em;cursor:help;border-bottom:2px dotted var(--accent2)}
+.wi{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
+.wi summary{cursor:pointer;font-weight:800;color:var(--ink-2);font-size:13.5px}
+.wi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:14px}
+.wi-row{display:flex;align-items:center;gap:8px;background:#FAF8F2;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;min-width:0}
+.wi-k{width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink);font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.wi-row b{font-family:var(--serif);font-size:14.5px;white-space:nowrap}
+.wi-zh{color:var(--ink-3);font-size:12px;margin-left:auto;text-align:right;font-weight:600}
+
+/* ---------- book ---------- */
+.book-head{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-bottom:20px}
+.book-head h3{font-size:23px;margin:0 0 6px;letter-spacing:-.01em}
+.book-head p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.7;max-width:640px}
+.book-passage{font-family:var(--serif);font-size:18px;line-height:2.02;color:#22302A;background:#FAF8F2;border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.book-passage p{margin:0 0 16px}
+.book-passage p:last-child{margin-bottom:0}
+.ans-mark{color:var(--accent-ink);background:var(--accent-soft);border-bottom:2px solid var(--accent2);border-radius:5px 5px 0 0;padding:1px 5px 0;font-weight:700;white-space:nowrap}
+.ans-mark em{font-style:normal}
+.ans-mark sup{font-family:var(--sans);font-size:10px;font-weight:800;color:var(--accent);margin-left:3px;vertical-align:super}
+.book-zh{display:grid;gap:10px}
+.book-zh p{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.85;color:var(--ink-2)}
+.ans-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ans-item{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0}
+.ai-no{width:22px;height:22px;border-radius:7px;background:var(--ink);color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ai-let{width:24px;height:24px;border-radius:7px;background:var(--accent-soft);color:var(--accent-ink);font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ai-let.ghost{background:#FCF1DE;color:#8A5414}
+.ans-item b{font-family:var(--serif);font-size:16px;white-space:nowrap}
+.ai-zh{font-size:12px;color:var(--ink-3);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.decoy-list{display:grid;gap:10px}
+.decoy-item{border:1px solid var(--line);border-radius:14px;padding:12px 15px;background:#fff}
+.di-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px}
+.di-head b{font-family:var(--serif);font-size:16px}
+.decoy-item p{margin:0;font-size:13px;line-height:1.72;color:var(--ink-2)}
+.book-panel .sub-h{margin-top:26px}
+
+/* ---------- modal & toast ---------- */
+.modal-overlay{position:fixed;inset:0;background:rgba(24,34,30,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:250;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--paper);border-radius:24px;width:min(580px,100%);max-height:82vh;display:flex;flex-direction:column;box-shadow:0 30px 70px rgba(0,0,0,.28);overflow:hidden;animation:pop .25s ease}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.modal-head h3{margin:0 0 2px;font-size:20px}
+.modal-head p{margin:0;font-size:12.5px;color:var(--ink-3);font-weight:700}
+.modal-body{padding:16px 22px;overflow-y:auto}
+.modal-foot{padding:12px 22px 16px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+.mk-item{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.mk-item:last-child{border-bottom:none}
+.mk-main{min-width:0;flex:1}
+.mk-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.mk-tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px}
+.mk-title b{font-family:var(--serif);font-size:18px}
+.mk-count{font-size:11px;font-weight:800;color:#B04949;background:#FDECEC;border-radius:999px;padding:2px 8px}
+.mk-zh{font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.mk-hook{font-size:12px;line-height:1.65;color:var(--ink-3);margin:4px 0 0}
+.mk-actions{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.mk-empty{text-align:center;padding:34px 10px;color:var(--ink-2);font-size:13.5px;line-height:2}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);background:#22302A;color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:400;max-width:88vw;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;padding-top:12px}
+  .hero-art{display:none}
+  .how-grid{grid-template-columns:1fr}
+}
+@media(max-width:920px){
+  .fc-card{height:auto;min-height:470px}
+  .cloze-grid{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  .passage-wrap{order:1;min-width:0;width:100%}
+  .bank{position:sticky;bottom:10px;top:auto;max-height:none;order:5;z-index:25;width:100%;min-width:0;max-width:100%;align-self:stretch;padding:11px 12px;border-radius:16px;background:rgba(250,248,242,.97);box-shadow:0 -10px 30px rgba(35,49,42,.14);backdrop-filter:blur(8px)}
+  .bank-head{margin-bottom:8px}
+  .bank-list{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;max-width:100%;gap:8px;padding-bottom:3px;scrollbar-width:thin}
+  .chip{width:auto;flex:0 0 auto;padding:6px 11px;font-size:14px}
+  .cloze-grid.locked .bank{display:none}
+  .toast{bottom:88px}
+}
+@media(max-width:820px){
+  .unit-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .topbar-inner{padding:8px 14px;height:58px}
+  .brand-mark{width:34px;height:34px;border-radius:10px;font-size:17px}
+  .brand-txt strong{font-size:15px}
+  .brand-txt small{display:none}
+  .top-actions{gap:6px}
+  .icon-btn{width:34px;height:34px}
+  .pill-btn{padding:7px 9px;font-size:12px}
+  .xp-pill{padding:7px 9px;font-size:12px}
+  .app{padding:16px 14px 70px}
+  .hero h1{font-size:36px}
+  .lede{font-size:14.5px}
+  .hero-metrics{gap:18px}
+  .hero-metrics b{font-size:26px}
+  .subnav{top:58px;margin:12px 0 14px;border-radius:16px}
+  .tab-btn{padding:8px 12px;font-size:13px}
+  .panel{padding:20px 15px 22px;border-radius:22px}
+  .uh-main{flex-wrap:wrap;padding:15px;gap:12px}
+  .uh-emoji{width:50px;height:50px;font-size:26px;border-radius:15px}
+  .uh-text h2{font-size:21px}
+  .uh-best{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;width:100%;border-top:1px dashed var(--line);padding-top:10px}
+  .fc-card{min-height:520px}
+  .fc-face{padding:24px 18px 20px}
+  .fb-two{grid-template-columns:1fr}
+  .fb-block{padding:10px 12px}
+  .fb-block p{font-size:12.5px}
+  .fc-mark .btn{padding:13px 10px;font-size:14px}
+  .passage{font-size:17px;line-height:2.02}
+  .blank{font-size:12px;padding:2px 8px 2px 3px;min-width:96px}
+  .cloze-actions .btn{flex:1}
+  .rb-score b{font-size:44px}
+  .raid-sentence{padding:16px 14px}
+  .raid-sentence p{font-size:18px;line-height:1.9}
+  .raid-opts{grid-template-columns:1fr}
+  .raid-opt{padding:12px 13px;font-size:17px}
+  .story-card{padding:28px 18px 22px}
+  .story-text{font-size:16px;line-height:2.02}
+  .story-quote{font-size:76px;left:10px}
+  .book-passage{padding:16px 14px;font-size:16.5px;line-height:1.95}
+  .ans-grid{grid-template-columns:1fr}
+  .wi-grid{grid-template-columns:1fr}
+  .modal-body{padding:12px 16px}
+  .modal-head{padding:16px 16px 12px}
+  .mk-item{flex-direction:column}
+  .mk-actions{flex-direction:row}
+  .modal-foot{padding:10px 16px 14px}
+  .sec-head h2{font-size:22px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+/* ---------- click-any-word lookup ---------- */
+.w{position:relative;cursor:pointer;border-radius:4px;transition:background .14s ease, box-shadow .14s ease, color .14s ease;-webkit-tap-highlight-color:transparent}
+.w:hover{background:rgba(233,162,59,.26);box-shadow:0 0 0 1px rgba(233,162,59,.38)}
+.w.w-on{background:rgba(233,162,59,.4);box-shadow:0 0 0 1.5px rgba(233,162,59,.6);color:#2b1f07}
+.lk-tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.story-w.w{background:linear-gradient(transparent 58%, var(--accent-soft) 58%);box-shadow:none;border-bottom:2px dotted var(--accent2);cursor:pointer}
+.story-w.w:hover,.story-w.w.w-on{background:linear-gradient(transparent 38%, rgba(233,162,59,.5) 38%);color:#2b1f07}
+.ans-mark .w{color:inherit}
+.ans-mark .w:hover,.ans-mark .w.w-on{background:rgba(233,162,59,.36);color:#1F5839}
+.uc-float{pointer-events:auto;cursor:pointer}
+.uc-float .w{font-family:var(--serif);font-style:italic;font-weight:700;color:rgba(255,255,255,.3)}
+.uc-float .w:hover{background:rgba(255,255,255,.2);box-shadow:none;color:#fff}
+.uc-tag .w:hover{background:rgba(255,255,255,.28);box-shadow:none;color:var(--u-ink)}
+.art-em{background:#FCF1DE;padding:1px 4px;border-radius:4px;font-weight:700}
+.art-word .w:hover{background:rgba(233,162,59,.3)}
+.word-bank .w{font-family:var(--sans);font-size:11px;letter-spacing:.08em;font-weight:800;color:var(--ink-3)}
+.word-bank .w:hover{color:var(--accent-ink);background:var(--accent-soft);box-shadow:none}
+
+/* 词库 / 突袭选项里的“查词”小按钮 */
+.chip-peek{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink-3);display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:10.5px;font-weight:900;margin-left:auto;flex:0 0 auto;opacity:.6;transition:.15s}
+.chip:hover .chip-peek{opacity:1;border-color:var(--accent2);color:var(--accent-ink);background:#fff}
+.chip.selected .chip-peek{color:#fff;border-color:rgba(255,255,255,.55);opacity:.85}
+.chip.selected .chip-peek:hover{background:rgba(255,255,255,.2);color:#fff}
+.chip.used .chip-peek{opacity:.35}
+.opt-peek{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#FAF8F2;color:var(--ink-3);display:inline-flex;align-items:center;justify-content:center;font-size:12px;margin-left:auto;flex:0 0 auto;transition:.15s}
+.opt-peek:hover{background:#fff;border-color:var(--accent2);color:var(--accent-ink);transform:scale(1.08)}
+.raid-opt.correct .opt-peek{background:#fff}
+.raid-opt.wrong .opt-peek{background:#fff}
+.chip.locked{cursor:default;opacity:.55}
+.chip.locked:hover{border-color:var(--line);background:#fff}
+.chip.used{cursor:default}
+
+/* 提示条 */
+.look-hint{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:0 0 8px;font-size:11.5px;font-weight:700;color:var(--ink-3)}
+.look-hint b{color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:3px 10px;font-weight:800;letter-spacing:.01em}
+
+/* 单词释义卡 */
+#lookupRoot{position:fixed;inset:0;z-index:350;pointer-events:none}
+.lk-card{position:fixed;width:min(376px,calc(100vw - 24px));max-height:min(600px,calc(100vh - 24px));display:flex;flex-direction:column;background:var(--paper);border:1px solid rgba(30,42,38,.13);border-radius:20px;box-shadow:0 26px 64px rgba(20,30,26,.28),0 2px 0 rgba(255,255,255,.7) inset;pointer-events:auto;overflow:hidden;opacity:0;transform:translateY(6px) scale(.97);transition:opacity .16s ease,transform .16s ease}
+.lk-card.show{opacity:1;transform:none}
+.lk-top{padding:15px 17px 11px;background:linear-gradient(140deg,#fff,#FBF4E4);border-bottom:1px dashed var(--line);position:relative;flex:0 0 auto}
+.lk-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--ink-3);margin-bottom:2px;padding-right:30px}
+.lk-wordrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lk-word{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:-.015em;line-height:1.18;color:var(--ink);word-break:break-word;max-width:100%}
+.lk-say{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;transition:.15s;padding:0}
+.lk-say:hover{background:var(--accent-soft);transform:scale(1.06)}
+.lk-close{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:none;background:rgba(30,42,38,.07);cursor:pointer;color:var(--ink-2);font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;transition:.15s;padding:0}
+.lk-close:hover{background:rgba(30,42,38,.14);color:var(--ink)}
+.lk-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--ink-2);font-weight:700;min-height:4px}
+.lk-ipa{font-family:var(--serif);color:var(--ink-3);font-weight:600;font-size:13px}
+.lk-tag{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);letter-spacing:.02em;line-height:1.4}
+.lk-tag.gold{background:#FCF1DE;color:#8A5414}
+.lk-tag.etym{background:#EEF0FB;color:#3D4AA8}
+.lk-body{padding:12px 17px 8px;overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto;min-height:0}
+.lk-zh{font-size:16.5px;font-weight:800;line-height:1.55;color:var(--ink);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.lk-pos{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;letter-spacing:.02em;flex:0 0 auto;white-space:nowrap}
+.lk-pos.blue{background:#4353B5}
+.lk-form{margin-top:8px;font-size:12px;font-weight:700;color:var(--ink-3);line-height:1.65}
+.lk-form b{color:#8A5414;background:#FCF1DE;border-radius:6px;padding:1px 6px;font-weight:800;font-family:var(--serif);font-size:12.5px}
+.lk-blk{margin-top:9px;background:#FAF8F2;border:1px solid var(--line);border-radius:12px;padding:8px 12px 9px}
+.lk-blk h5{margin:0 0 2px;font-size:10px;letter-spacing:.09em;color:var(--ink-3);font-weight:800}
+.lk-blk p{margin:0;font-size:12.5px;line-height:1.72;color:var(--ink-2)}
+.lk-blk.green{background:var(--accent-soft);border-color:transparent}
+.lk-blk.green p{font-family:var(--serif);color:var(--ink);font-size:13px}
+.lk-blk.gold{background:#FCF1DE;border-color:transparent}
+.lk-blk.gold p{color:#6B4A16}
+.lk-ctx{margin-top:10px;border-left:3px solid var(--accent2);padding:1px 0 1px 10px}
+.lk-ctx h5{margin:0 0 2px;font-size:10px;letter-spacing:.09em;color:var(--ink-3);font-weight:800}
+.lk-ctx p{margin:0;font-family:var(--serif);font-size:13px;line-height:1.7;color:#2a3832}
+.lk-ctx mark{background:#FCE3A8;color:inherit;padding:0 2px;border-radius:3px;font-weight:700}
+.lk-links{margin-top:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:800;color:var(--ink-3)}
+.lk-link{background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;padding:3px 10px;font-family:var(--serif);font-size:13px;font-weight:600}
+.lk-link:hover{background:#FBE3B0}
+.lk-foot{display:flex;gap:8px;padding:10px 14px 12px;border-top:1px solid var(--line);background:#FFFDF8;flex-wrap:wrap;flex:0 0 auto}
+.lk-btn{flex:1;min-width:72px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:800;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:.15s;white-space:nowrap;font-family:inherit}
+.lk-btn:hover{border-color:var(--accent2);color:var(--accent-ink);background:var(--accent-soft)}
+.lk-btn.on{border-color:#E3B75A;color:#8A5414;background:#FCF1DE}
+.lk-btn.take{background:var(--accent);border-color:var(--accent);color:#fff}
+.lk-btn.take:hover{filter:brightness(1.07);background:var(--accent);color:#fff}
+.lk-card.sheet{left:10px;right:10px;top:auto;bottom:10px;width:auto;max-height:70vh;border-radius:22px;transform:translateY(22px);transition:opacity .2s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
+.lk-card.sheet.show{transform:none}
+
+/* 顶栏生词本 */
+.icon-btn.star-btn{position:relative}
+.star-btn .badge{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;font-size:9.5px;padding:0 4px;box-shadow:0 0 0 2px rgba(250,247,239,.92)}
+.star-btn .badge.zero{display:none}
+
+/* 词本弹窗标签页 */
+.m-tabs{display:flex;gap:5px;background:#F3EFE4;border-radius:12px;padding:4px;margin:2px 22px 0}
+.m-tab{flex:1;border:none;background:transparent;border-radius:9px;padding:8px 10px;font-size:12.5px;font-weight:800;color:var(--ink-2);cursor:pointer;white-space:nowrap;font-family:inherit;transition:.15s}
+.m-tab:hover{color:var(--accent-ink)}
+.m-tab.active{background:#fff;color:var(--accent-ink);box-shadow:0 2px 8px rgba(35,49,42,.1)}
+.mk-title b.w{font-family:var(--serif);font-size:18px}
+.star-empty-tip{font-size:12px;color:var(--ink-3);line-height:1.7}
+
+@media(max-width:640px){
+  .lk-card:not(.sheet){left:10px!important;right:10px;width:auto;top:auto!important;bottom:10px;max-height:70vh}
+  .lk-word{font-size:27px}
+  .look-hint{justify-content:flex-start}
+  .m-tabs{margin:2px 14px 0}
+  .opt-peek{width:28px;height:28px}
+}
+
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" id="brandBtn" aria-label="回到首页">
+      <span class="brand-mark">词</span>
+      <span class="brand-txt"><strong>词林大会</strong><small>大外选词填空 · 原文通关计划</small></span>
+    </button>
+    <div class="top-actions">
+      <button class="icon-btn" id="soundBtn" title="开关音效" aria-label="开关音效">🔊</button>
+      <button class="icon-btn star-btn" id="starBtn" title="生词本：点词收藏的生词" aria-label="打开生词本">🔖<span class="badge zero" id="starCount">0</span></button>
+      <button class="pill-btn" id="mistakeBtn" title="查看错词本">错词本 <span class="badge" id="mistakeCount">0</span></button>
+      <div class="xp-pill" title="背词、闯关都能拿 XP">⚡ <b id="xpVal">0</b> <span class="w" data-w="XP">XP</span></div>
+    </div>
+  </div>
+</header>
+
+<main id="app" class="app"></main>
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   数据：4 个单元，15 词/单元，原文用 {{word}} 标出原题 10 个空的位置
+   ===================================================================== */
+const UNITS = [
+  {
+    id: "u1", code: "Unit 1 · P13", title: "数字排毒森林", emoji: "🌲", ghost: "smother",
+    color: "#2E7D55", color2: "#6FB98A", soft: "#E8F4EC", ink: "#1F5839",
+    tag: "数字排毒 · Waldeinsamkeit",
+    intro: "作者进山断网三周，却被“waldeinsamkeit”（森林独处）摆了一道。",
+    words: [
+      {k:"A", w:"discipline", ipa:"/ˈdɪsəplɪn/", pos:"n. / v.", zh:"纪律；自律；学科（v. 训练；惩罚）",
+       hook:"dis-（分开）+ cip（拿）+ line（线）→ 把自己拉回线内，就是“自律”。",
+       colloc:"self-discipline 自律；academic discipline 学科；enforce discipline 执行纪律",
+       fam:"disciplined adj. 自律的；disciplinary adj. 纪律的",
+       ex:"...we need the discipline to have a balanced use of technology..."},
+      {k:"B", w:"urgent", ipa:"/ˈɜːdʒənt/", pos:"adj.", zh:"紧急的；迫切的",
+       hook:"urge（催促）+ ent → 被催着走，当然“紧急”。the more..., the more urgent... 越……越迫切。",
+       colloc:"an urgent need 迫切需求；an urgent message 紧急消息",
+       fam:"urgency n. 紧迫；urge v. 催促",
+       ex:"...the more accessible the Internet, the more urgent people's desire to escape."},
+      {k:"C", w:"persistent", ipa:"/pəˈsɪstənt/", pos:"adj.", zh:"持续的；坚持不懈的；顽固的",
+       hook:"per-（自始至终）+ sist（站）→ 一直站着不走 = 持续不懈。可作者并不赞成“逃进山里”这种做法。",
+       colloc:"persistent efforts 不懈努力；a persistent problem 顽疾",
+       fam:"persist v. 坚持；persistence n. 坚持",
+       note:"词义和搭配都没问题，但作者对这种“逃离科技”是吐槽态度，用 bizarre（古怪的）更贴切；persistent 是强干扰项。"},
+      {k:"D", w:"endangered", ipa:"/ɪnˈdeɪndʒəd/", pos:"adj.", zh:"濒危的",
+       hook:"en-（使）+ danger + ed → 被置于危险之中。大熊猫：endangered species。",
+       colloc:"endangered species 濒危物种；endangered culture 濒危文化",
+       fam:"endanger v. 危及；danger n. 危险",
+       ex:"...leading to an increasingly endangered waldeinsamkeit day by day."},
+      {k:"E", w:"smother", ipa:"/ˈsmʌðə(r)/", pos:"v.", zh:"使窒息；覆盖；抑制",
+       hook:"长得像 mother：妈妈的爱太满也会把孩子“捂到窒息”→ smother。信号塔把地球捂得严严实实。",
+       colloc:"smother a fire 扑灭火焰；smother sb. with love 溺爱",
+       fam:"smothering adj. 令人窒息的",
+       ex:"The ever-growing cell towers nearly smother the planet with signals..."},
+      {k:"F", w:"snapping", ipa:"/ˈsnæpɪŋ/", pos:"v.", zh:"厉声说话；咬；打响指（snap）",
+       hook:"snap 是“啪”的一声脆响；snap at sb. = 冲某人厉声发火。",
+       colloc:"snap at 冲……发火；snap up 抢购",
+       fam:"snap v. 猛咬；突然发火",
+       note:"snapping 也是 -ing 形式、语法成立，但 snap at 语气是“发火”；原文用 sniff at（嗤之以鼻）更符合那股自命清高的劲儿。"},
+      {k:"G", w:"pointless", ipa:"/ˈpɔɪntləs/", pos:"adj.", zh:"无意义的；徒劳的",
+       hook:"point（意义）+ less（没有）= 没意义。作者说：把科技全扔掉去求孤独，纯属徒劳。",
+       colloc:"a pointless practice 徒劳的做法；pointless argument 无谓争论",
+       fam:"point n. 意义；pointed adj. 尖锐的",
+       ex:"...not a rational action, but a(n) pointless practice to seek the feeling of solitude."},
+      {k:"H", w:"distractions", ipa:"/dɪˈstrækʃnz/", pos:"n.", zh:"分心之事；干扰（distraction 的复数）",
+       hook:"dis-（离开）+ tract（拉）→ 把注意力拉走的东西。",
+       colloc:"digital distractions 数字干扰；avoid distractions 避开干扰",
+       fam:"distract v. 使分心；distracted adj. 心不在焉的",
+       ex:"...some people make bizarre attempts to run away from the distractions of technology."},
+      {k:"I", w:"delete", ipa:"/dɪˈliːt/", pos:"v.", zh:"删除",
+       hook:"键盘上最想按的键：de-（去掉）+ let（让它消失）。",
+       colloc:"delete files 删除文件；delete a message 删消息",
+       fam:"deletion n. 删除",
+       note:"文中说的是“逃离科技的干扰”，并没有“删除”的对象；别看见 technology 就条件反射选 delete。"},
+      {k:"J", w:"sniffing", ipa:"/ˈsnɪfɪŋ/", pos:"v.", zh:"嗅；嗤之以鼻（sniff）",
+       hook:"小狗到处 sniff 闻味道；sniff at 则是鼻子一哼——“嗤之以鼻”。",
+       colloc:"sniff at 对……嗤之以鼻；sniff out 嗅出",
+       fam:"sniff v./n. 嗅；吸气",
+       ex:"...couldn't help sniffing at other hikers using their smartphones."},
+      {k:"K", w:"intentional", ipa:"/ɪnˈtenʃənl/", pos:"adj.", zh:"故意的；有意的",
+       hook:"intention（意图）+ al → 有意为之。intentional breaks：主动、有意识的休息。",
+       colloc:"an intentional break 有意的休息；intentional injury 故意伤害",
+       fam:"intend v. 打算；intentionally adv. 故意地",
+       ex:"It's understandable that people take intentional breaks from a highly technological and civilized world..."},
+      {k:"L", w:"bizarre", ipa:"/bɪˈzɑː(r)/", pos:"adj.", zh:"奇异的；古怪的",
+       hook:"读音像“必扎眼”→ 穿得太扎眼，真古怪。",
+       colloc:"bizarre behavior 古怪行为；a bizarre attempt 古怪的尝试",
+       fam:"bizarrely adv. 离奇地",
+       ex:"Consequently, some people make bizarre attempts to run away from the distractions of technology."},
+      {k:"M", w:"definition", ipa:"/ˌdefɪˈnɪʃn/", pos:"n.", zh:"定义",
+       hook:"define（下定义）+ ition → 定义。他的“clean break”定义站不住脚。",
+       colloc:"give a definition 下定义；by definition 按定义",
+       fam:"define v. 定义；definite adj. 明确的",
+       ex:"...he realized his definition of a “clean break” is questionable."},
+      {k:"N", w:"backcountry", ipa:"/ˈbækkʌntri/", pos:"n.", zh:"偏远地区；荒野",
+       hook:"back（后方）+ country（乡野）→ 远离人烟的“后方荒野”。",
+       colloc:"backcountry hiking 荒野徒步；backcountry trail 荒野小径",
+       fam:"backwoods n. 偏远林区",
+       note:"backcountry 多作定语或主语，指“荒野地区”；本空需要 his ___ of... 的抽象名词，definition 才通。"},
+      {k:"O", w:"enforce", ipa:"/ɪnˈfɔːs/", pos:"v.", zh:"执行；强制实施",
+       hook:"en-（使）+ force（力量）→ 用力量让别人执行。",
+       colloc:"enforce a law 执法；enforce rules 执行规则",
+       fam:"enforcement n. 执行；force n. 力量",
+       note:"文中没有法律、规则可执行，enforce 无用武之地。"}
+    ],
+    answers: ["J","M","K","B","E","D","L","H","G","A"],
+    explains: [
+      "couldn't help ___ at other hikers：sniff at 字面“闻”，实际是“对……嗤之以鼻”。作者自诩断网清高，忍不住对别人的手机翻白眼。snapping at 是“冲人发火”——语法通，但语气和“嗤之以鼻的优越感”不搭。",
+      "his ___ of a “clean break”：his 后接名词，of 后接定义内容；definition of... 是“对……的定义”。他的自豪感就此破灭：原来自己给“彻底断联”下的定义站不住脚。",
+      "take ___ breaks：需要形容词修饰 breaks。“有意识地休息一下”才接得住后面 strike a balance（寻找平衡）的逻辑。intentional = 有意的。",
+      "the more accessible..., the more ___ people's desire：越容易上网，逃离的欲望越“迫切”。urgent 作形容词，正好接在 the more 后面。",
+      "cell towers nearly ___ the planet with signals：信号塔几乎用信号把地球“捂到窒息”。smother... with... 形象写出信号无处不在的压迫感。",
+      "an increasingly ___ waldeinsamkeit：increasingly 后接形容词；信号塔来了，“森林独处”这种体验反而越来越“濒危”。endangered 与第一段的 hike、wilderness 同属自然语境。",
+      "make ___ attempts：作者对这种“逃进荒野断网”的做法是吐槽态度——不是“坚持不懈的尝试”，而是“古怪的尝试”。bizarre 与后面的 pointless 是同向评价。",
+      "run away from the ___ of technology：逃离“科技的干扰”。distractions 用复数，与第一段举着手机自拍的徒步者呼应。",
+      "not a rational action, but a(n) ___ practice：not... but... 对比：不是理性行为，而是“毫无意义的”做法。pointless 以辅音开头，前面用 a，也符合 a(n) 的提示。",
+      "we need the ___ to have a balanced use：我们需要“自律”才能平衡使用科技。与开头的 healthy and balanced life 首尾呼应；discipline 在此作名词。"
+    ],
+    paras: [
+      `People's practice of leading a healthy and balanced life has been time-honored. To secure a clean break from technology, the author did not use the Internet in a three-week hike, and couldn't help {{sniffing}} at other hikers using their smartphones. But his pride came to an end when he realized his {{definition}} of a "clean break" is questionable.`,
+      `It's understandable that people take {{intentional}} breaks from a highly technological and civilized world, trying to strike a balance between technology and life. The truth is that the more accessible the Internet, the more {{urgent}} people's desire to escape. The ever-growing cell towers nearly {{smother}} the planet with signals, leading to an increasingly {{endangered}} waldeinsamkeit day by day. Consequently, some people make {{bizarre}} attempts to run away from the {{distractions}} of technology.`,
+      `Nevertheless, leaving technology behind is not a rational action, but a(n) {{pointless}} practice to seek the feeling of solitude. To adapt to a changing world happily and healthily, we need the {{discipline}} to have a balanced use of technology to create waldeinsamkeit by ourselves, instead of depending on wilderness or wasteland to create such a feeling.`
+    ],
+    zh: [
+      `人们追求健康、平衡生活的做法由来已久。为了彻底与科技“断联”，作者在为期三周的徒步中没有使用互联网，却忍不住对使用智能手机的其他徒步者嗤之以鼻。但当意识到自己对“彻底断联”的定义站不住脚时，他的自豪感戛然而止。`,
+      `人们有意识地暂时离开这个高度科技化、文明化的世界，试图在科技与生活之间取得平衡，这是可以理解的。事实是，互联网越触手可及，人们逃离的渴望就越迫切。不断增多的信号塔几乎用信号把地球捂得严严实实，一天天地让“森林独处”（waldeinsamkeit）这种体验越来越濒危。于是，有些人做出各种古怪的尝试，想逃离科技带来的种种干扰。`,
+      `然而，把科技抛在身后并不是理性之举，而是一种求取孤独感的徒劳做法。要想愉快、健康地适应这个不断变化的世界，我们需要自律，以平衡的方式使用科技，靠自己去创造“森林独处”的感觉，而不是依赖荒野或废弃之地来制造这种感觉。`
+    ],
+    story: `我给自己立了条铁律：进【backcountry】徒步前必须用【discipline】管住手。手机里不断弹出的【distractions】太烦，我干脆把它们一键【delete】。朋友笑我：“你这是【intentional】自虐吧？”我对他【sniffing】一声：“不，这叫给注意力排毒！”谁知刚进山，信号塔就差点用满格信号把我【smother】，连松鼠都像要【snapping】着冲我发火。我一边写下新的【definition】：“断网 = 自由”，一边忍不住对举着自拍杆的人翻白眼。可转念一想，这种自以为是的骄傲其实挺【pointless】——真正的 waldeinsamkeit 已经越来越【endangered】。想逃离科技，不需要【bizarre】的仪式，也不用谁来【enforce】什么规定；最【urgent】的事，是对自己保持【persistent】的清醒：偶尔离线，常回森林。`
+  },
+  {
+    id: "u2", code: "Unit 2 · P42", title: "通识学院", emoji: "🎓", ghost: "utility",
+    color: "#4353B5", color2: "#7E8BE0", soft: "#ECEEFB", ink: "#2F3B8C",
+    tag: "通识教育 · 博与专",
+    intro: "通识教育到底有没有用？一场关于“博”与“专”的辩论。",
+    words: [
+      {k:"A", w:"address", ipa:"/əˈdres/", pos:"v. / n.", zh:"处理；应对；地址；演讲",
+       hook:"除了“地址”，动词是“处理”：把问题“寄”到该解决的地方。address an issue 解决问题。",
+       colloc:"address a problem/issue 处理问题；address the audience 向听众讲话",
+       fam:"addressable adj. 可处理的",
+       ex:"...which helped them address some important issues."},
+      {k:"B", w:"disciplines", ipa:"/ˈdɪsəplɪnz/", pos:"n.", zh:"学科；纪律（discipline 的复数）",
+       hook:"a host of disciplines：从理科到人文的一堆“学科”。单数 discipline 还能表示“纪律”。",
+       colloc:"academic disciplines 学科；interdisciplinary adj. 跨学科的",
+       fam:"disciplinary adj. 纪律的",
+       ex:"They explored a host of disciplines from the sciences to the humanities."},
+      {k:"C", w:"specialized", ipa:"/ˈspeʃəlaɪzd/", pos:"adj.", zh:"专业化的；专门的",
+       hook:"special + ized → 越来越“专”。通识 vs. 专才，这场辩论的关键词。",
+       colloc:"specialized knowledge 专业知识；a specialized society 专业化社会",
+       fam:"specialize v. 专攻；specialty n. 专业",
+       ex:"...if they want to excel in an increasingly specialized society."},
+      {k:"D", w:"entails", ipa:"/ɪnˈteɪlz/", pos:"v.", zh:"牵涉；需要；意味着（entail 的三人称单数）",
+       hook:"en- + tail（尾巴）→ 后面拖着一条尾巴，必然“附带”一堆事。A entails B：A 必然需要 B。",
+       colloc:"entail costs/risks 带来成本/风险；entail doing 需要做",
+       fam:"entailment n. 蕴含",
+       note:"entail 后面一般接名词或动名词；本空后是 society，需要一个形容词来修饰，entails 直接淘汰。"},
+      {k:"E", w:"notions", ipa:"/ˈnəʊʃnz/", pos:"n.", zh:"观念；看法（notion 的复数）",
+       hook:"note（记下）+ ion → 脑子里记下的看法。with few notions of... 对……几乎没什么概念。",
+       colloc:"have no notion of 不懂；common notions 普遍观念",
+       fam:"notion n. 概念；notional adj. 概念上的",
+       ex:"Some professors, with few notions of liberal education, don't understand the necessity..."},
+      {k:"F", w:"defined", ipa:"/dɪˈfaɪnd/", pos:"v.", zh:"定义；界定（define 的过去式）",
+       hook:"define A as B 把 A 定义为 B。注意全段过去时：obtained / helped / used / saw / defined。",
+       colloc:"define A as B 把 A 定义为 B；define one's role 明确角色",
+       fam:"definition n. 定义；definite adj. 明确的",
+       ex:"They defined themselves as well-rounded human beings, instead of mere professionals."},
+      {k:"G", w:"compassionate", ipa:"/kəmˈpæʃənət/", pos:"adj.", zh:"有同情心的；仁慈的",
+       hook:"com-（一起）+ passion（情感）+ ate → 能感同身受。",
+       colloc:"compassionate care 关怀；a compassionate person 有同理心的人",
+       fam:"compassion n. 同情",
+       note:"compassionate 修饰人/态度；文中讨论通识教育的价值，没有“同情心”的语境。"},
+      {k:"H", w:"dismiss", ipa:"/dɪsˈmɪs/", pos:"v.", zh:"摒弃；对……不以为然；解雇；驳回",
+       hook:"dis-（离开）+ miss（送）→ 把人送走 = 打发；dismiss A as B 把 A 斥为 B。",
+       colloc:"dismiss sth. as... 把……斥为……；dismiss the idea 否定想法",
+       fam:"dismissal n. 驳回；解雇",
+       ex:"Some policy-makers even dismiss it as meaningless..."},
+      {k:"I", w:"influential", ipa:"/ˌɪnfluˈenʃl/", pos:"adj.", zh:"有影响力的",
+       hook:"influence（影响）+ ial → 有影响力的；常修饰人、机构、理论。",
+       colloc:"influential figures 有影响力的人物；be influential in 在……中有影响",
+       fam:"influence n./v. 影响",
+       note:"influential 通常修饰人/机构；本空后面没有可修饰的名词，放进去句子结构不成立。"},
+      {k:"J", w:"approach", ipa:"/əˈprəʊtʃ/", pos:"n. / v.", zh:"方法；途径；接近；处理",
+       hook:"走近（approach）一个问题 → 找到处理它的方法。",
+       colloc:"an approach to (doing) sth. 解决……的方法；take an approach 采取方法",
+       fam:"approachable adj. 平易近人的",
+       note:"approach 作“方法”时多接 to；作动词时后面要带宾语。本空需要形容词修饰 society，故不合。"},
+      {k:"K", w:"reject", ipa:"/rɪˈdʒekt/", pos:"v.", zh:"拒绝；排斥",
+       hook:"re-（往回）+ ject（扔）→ 扔回去 = 拒绝。",
+       colloc:"reject an appeal 拒绝呼吁；reject a proposal 否决提案",
+       fam:"rejection n. 拒绝",
+       ex:"However, many students would now reject the appeal for such broad learning."},
+      {k:"L", w:"stimulate", ipa:"/ˈstɪmjuleɪt/", pos:"v.", zh:"激发；刺激",
+       hook:"形近 stimulus（刺激物）；stimulate one's mind 激发思维。",
+       colloc:"stimulate one's mind/interest 激发思维/兴趣",
+       fam:"stimulation n. 刺激；stimulating adj. 振奋人心的",
+       ex:"They used their college experience to stimulate their minds."},
+      {k:"M", w:"developmental", ipa:"/dɪˌveləpˈmentl/", pos:"adj.", zh:"发展的；成长中的",
+       hook:"develop + mental → 关乎发展的。教育是“发展性”过程，不是流水线。",
+       colloc:"developmental stage 发展阶段；a developmental process 发展过程",
+       fam:"develop v. 发展；development n. 发展",
+       ex:"They saw education as a(n) developmental process to promote the growth of their mind."},
+      {k:"N", w:"utility", ipa:"/juːˈtɪləti/", pos:"n.", zh:"实用性；效用",
+       hook:"use（用）→ 有用性。通识教育不只“美”，还很“有用”。",
+       colloc:"practical utility 实用价值；of great utility 很有用",
+       fam:"utilize v. 利用；utilitarian adj. 功利的",
+       ex:"...understand both the beauty and utility of liberal education."},
+      {k:"O", w:"implications", ipa:"/ˌɪmplɪˈkeɪʃnz/", pos:"n.", zh:"影响；含义；暗示（implication 的复数）",
+       hook:"im-（向内）+ plic（折）+ ation → 折在话里的意思 = 言外之意，也可指连锁影响。",
+       colloc:"implications for 对……的影响；the implications of... ……的含义",
+       fam:"imply v. 暗示",
+       note:"本句 and 并列的是 beauty 和另一个名词，考的是“有用性”；implications 常接 for，且与下文“找价值”的语义不合。"}
+    ],
+    answers: ["N","K","C","E","H","B","A","L","M","F"],
+    explains: [
+      "both the beauty and ___ of liberal education：and 连接两个并列名词，都要能被“理解”。通识教育既有“美”，也有“实用价值”，utility = 有用性，与后文“找工作”的争论直接相关。",
+      "many students would now ___ the appeal：would + 动词原形；现在的学生“拒绝/排斥”这种宽口径学习的吸引力，与首句 controversial 及后文 focus on a single area 呼应。",
+      "an increasingly ___ society：increasingly 后接形容词；他们只想专注一个领域，因为社会越来越“专业化”。specialized 与 single area 同义复现。",
+      "with few ___ of liberal education：few 后接可数名词复数；对通识教育“没什么概念”，所以不理解为何要修通识课。notions of... 对……的观念。",
+      "even ___ it as meaningless：dismiss A as B 把 A 斥为/贬为 B。even 递进：不理解在先，有的决策者干脆把它贬得一文不值。",
+      "a host of ___ from the sciences to the humanities：from... to... 提示范围，从理科到人文的许多“学科”。disciplines 与后面的 sciences/humanities 对应。",
+      "helped them ___ some important issues：address = 处理、应对（不是“地址”）。识别好点子 → 解决重要问题，逻辑顺承。",
+      "to ___ their minds：stimulate one's mind 激发思维，与下一句 promote the growth of their mind 同义复现。",
+      "a(n) ___ process：a(n) 提示元音开头；教育是“发展性的过程”，目的是促进心智成长，而不是把人定型。",
+      "They ___ themselves as well-rounded human beings：define A as B 把 A 定义为 B；与 instead of mere professionals 形成对照。全段过去时 obtained/helped/used/saw → defined。"
+    ],
+    paras: [
+      `Liberal education has been a controversial topic in higher education, with a list of pros and cons. To begin with, the author describes a professor of History who wanted his students to understand both the beauty and {{utility}} of liberal education. However, many students would now {{reject}} the appeal for such broad learning.`,
+      `They believe that they must focus all their attention on a single area if they want to excel in an increasingly {{specialized}} society. Some professors, with few {{notions}} of liberal education, don't understand the necessity of taking those general education requirements. Some policy-makers even {{dismiss}} it as meaningless because it doesn't center on training people to make money. However, the most creative and productive students have found great value in liberal education. They explored a host of {{disciplines}} from the sciences to the humanities.`,
+      `Thus, they obtained the ability to recognize and grow on good ideas, which helped them {{address}} some important issues. They used their college experience to {{stimulate}} their minds. They saw education as a(n) {{developmental}} process to promote the growth of their mind. They {{defined}} themselves as well-rounded human beings, instead of mere professionals.`
+    ],
+    zh: [
+      `通识教育在高等教育中一直是个有争议的话题，赞成与反对的理由都不少。首先，作者描述了一位历史学教授，他希望学生既理解通识教育的“美”，也理解它的“实用价值”。然而，如今许多学生可能会排斥这种宽口径学习的吸引力。`,
+      `他们认为，如果想在一个日益专业化的社会中脱颖而出，就必须把全部注意力集中在一个领域。一些对通识教育知之甚少的教授，不理解修读那些通识课程的必要性。一些决策者甚至把它贬斥为“毫无意义”，因为它不以培养赚钱能力为中心。然而，最有创造力和生产力的学生却在通识教育中发现了巨大的价值。他们探索了从理科到人文学科的一系列学科。`,
+      `因此，他们获得了识别好点子并加以发扬的能力，这帮助他们解决了一些重要问题。他们利用大学经历来激发自己的思维。他们视教育为一个促进心智成长的发展性过程。他们把自己定义为全面发展的人，而不是单纯的职场专业人士。`
+    ],
+    story: `大学选专业像点外卖：有人觉得越【specialized】越好，通识教育没什么【utility】，甚至把“选哲学课”的想法【dismiss】成浪费学分。可一位【influential】的历史教授不这么看：他【approach】课堂的方式很特别，从不为难学生，反而很【compassionate】。他说：“真正的教育【entails】两件事——探索不同【disciplines】，然后【address】真实世界的问题。”他主张：别急着把自己【defined】成“某个专业的工具人”，通识课能【stimulate】你的好奇心。于是我们【reject】了“只学赚钱技能”的偏见，把大学看作一个【developmental】的过程。那些“通识无用”的【notions】和它们带来的糟糕【implications】，就留给只会背标准答案的人吧。`
+  },
+  {
+    id: "u6", code: "Unit 6 · P156", title: "心灵修复所", emoji: "🌷", ghost: "stigma",
+    color: "#C15272", color2: "#E68FA6", soft: "#FBEBF0", ink: "#8E3552",
+    tag: "心理健康 · 走出抑郁",
+    intro: "Nikki 把羞耻讲成故事，也把沉默的世界撞开一道光。",
+    words: [
+      {k:"A", w:"head-on", ipa:"/ˌhed ˈɒn/", pos:"adv.", zh:"迎头；正面地",
+       hook:"head（头）+ on → 头对头迎上去 = 直面。address the adversity head-on 迎难而上。",
+       colloc:"address the problem head-on 迎头解决；a head-on collision 正面相撞",
+       fam:"—",
+       ex:"...decided to address the adversity head-on."},
+      {k:"B", w:"mind-blowing", ipa:"/ˈmaɪnd bləʊɪŋ/", pos:"adj.", zh:"令人震惊的；令人大开眼界的",
+       hook:"blow one's mind 让人脑洞大开、三观震颤 → mind-blowing。",
+       colloc:"a mind-blowing discovery 惊人的发现；mind-blowing news 震撼的消息",
+       fam:"blow v. 吹；爆炸",
+       ex:"The discovery of her two-year research on anxiety and depression is mind-blowing..."},
+      {k:"C", w:"overwhelming", ipa:"/ˌəʊvəˈwelmɪŋ/", pos:"adj.", zh:"压倒性的；巨大的",
+       hook:"over（盖过）+ whelm（淹没）→ 像潮水一样把人淹没。",
+       colloc:"an overwhelming majority 绝大多数；overwhelming evidence 铁证",
+       fam:"overwhelm v. 压垮；使应接不暇",
+       note:"overwhelming 多修饰 evidence/majority/pressure；本空后冒号引出研究发现，需要一个表“令人震惊的”形容词，mind-blowing 更准。"},
+      {k:"D", w:"privileged", ipa:"/ˈprɪvəlɪdʒd/", pos:"adj.", zh:"享有特权的；生活优渥的",
+       hook:"privilege（特权）+ d → 有特权的。successful + a privileged life，与“不敢承认软弱”形成反差。",
+       colloc:"a privileged background 优越背景；the privileged 特权阶层",
+       fam:"privilege n. 特权",
+       ex:"As a successful black woman with a(n) privileged life, Nikki did not dare to admit her weakness..."},
+      {k:"E", w:"crashed", ipa:"/kræʃt/", pos:"v.", zh:"撞击；击碎；崩溃（crash 的过去式）",
+       hook:"撞车“咔嚓”一声 → 撞碎、崩溃。噩耗把她沉默的世界撞开了裂缝。",
+       colloc:"crash into 撞上；crash the system 搞崩系统",
+       fam:"crash n./v. 碰撞；死机",
+       ex:"But her nephew's suicide due to depression crashed her silent world."},
+      {k:"F", w:"diagnosis", ipa:"/ˌdaɪəɡˈnəʊsɪs/", pos:"n.", zh:"诊断（复数 diagnoses）",
+       hook:"di-（分开）+ gnosis（知道）→ 把病因分辨清楚 = 诊断。前文 anxiety and depression 是伏笔。",
+       colloc:"make a diagnosis 作出诊断；a diagnosis of... 诊断为……",
+       fam:"diagnose v. 诊断；diagnostic adj. 诊断的",
+       ex:"It took weeks for Webber to admit her anxiety and depression, but still, she was unwilling to tell anybody about her diagnosis."},
+      {k:"G", w:"void", ipa:"/vɔɪd/", pos:"n. / adj.", zh:"空虚；空白；无效的",
+       hook:"avoid（避开）里藏着 void：拼命想避开的，可能是心里的空虚。",
+       colloc:"fill the void 填补空虚；null and void 无效",
+       fam:"avoid v. 避免",
+       note:"文中是 shame and ___ 并列，需要一个负面名词，与后面的 family tragedy 呼应；void 与上下文不搭。"},
+      {k:"H", w:"misconception", ipa:"/ˌmɪskənˈsepʃn/", pos:"n.", zh:"误解；错误想法",
+       hook:"mis-（错）+ conception（概念）→ 错误观念。that 从句解释它是什么：抑郁 = 性格缺陷？错。",
+       colloc:"a common misconception 常见误解；a misconception about 对……的误解",
+       fam:"conceive v. 构想；concept n. 概念",
+       ex:"Many black Americans had the misconception that depression was a character flaw."},
+      {k:"I", w:"doom", ipa:"/duːm/", pos:"n. / v.", zh:"厄运；毁灭；注定",
+       hook:"doom and gloom 悲观绝望；doomsday 世界末日。读音像“渡墓”——注定完蛋。",
+       colloc:"doom and gloom 悲观绝望；be doomed to 注定",
+       fam:"doomsday n. 末日",
+       note:"doom 语气是“末日/注定毁灭”；文中说的是专业治疗不是绝路，并非“末日审判”。"},
+      {k:"J", w:"therapies", ipa:"/ˈθerəpiz/", pos:"n.", zh:"疗法；治疗（therapy 的复数）",
+       hook:"therapy + 复数 → 各种疗法；physical therapy 理疗。proper treatment 的同义复现。",
+       colloc:"seek professional therapies 寻求专业治疗；therapy for... 治疗……的疗法",
+       fam:"therapist n. 治疗师；therapeutic adj. 治疗的",
+       ex:"...inspired other sufferers to realize they can shake it off by seeking positive and professional therapies."},
+      {k:"K", w:"stigma", ipa:"/ˈstɪɡmə/", pos:"n.", zh:"耻辱；污名",
+       hook:"原指烙在身上的“羞耻烙印”→ 污名。shame and stigma towards depression：羞耻感 + 污名化。",
+       colloc:"the stigma of 对……的污名；the stigma around mental illness 对精神疾病的污名",
+       fam:"stigmatize v. 污名化",
+       ex:"She realized it was the feeling of shame and stigma towards depression that caused the family tragedy..."},
+      {k:"L", w:"heal", ipa:"/hiːl/", pos:"v.", zh:"治愈；康复",
+       hook:"heal（治愈）≠ heel（脚后跟）；与 health 同源，恢复健康。",
+       colloc:"heal the wound 治愈伤口；heal up 痊愈",
+       fam:"healing n./adj. 治疗；health n. 健康",
+       ex:"...most sufferers can get better through proper treatment though depression is hard to heal."},
+      {k:"M", w:"spark", ipa:"/spɑːk/", pos:"n. / v.", zh:"火花；引发；点燃",
+       hook:"一点火星就能点着全场：spark a nationwide concern 引发全国关注。",
+       colloc:"spark a debate 引发争论；spark concern 引发关注",
+       fam:"sparkle v. 闪耀",
+       ex:"...she decided to share her story of struggle, expecting to spark a nationwide concern."},
+      {k:"N", w:"familiarity", ipa:"/fəˌmɪliˈærəti/", pos:"n.", zh:"熟悉；熟知",
+       hook:"familiar（熟悉的）+ ity → 熟悉感；familiarity with 对……的熟悉。",
+       colloc:"familiarity with 对……的熟悉",
+       fam:"familiar adj. 熟悉的",
+       note:"本句缺的是能接 a nationwide concern 的动词（expecting to ___）；familiarity 是名词，且语义无关。"},
+      {k:"O", w:"flaw", ipa:"/flɔː/", pos:"n.", zh:"缺陷；瑕疵",
+       hook:"读音像“腐漏”→ 有缺陷；a character flaw 性格缺陷。",
+       colloc:"a character flaw 性格缺陷；a fatal flaw 致命缺陷",
+       fam:"flawless adj. 无瑕的",
+       note:"flaw 其实已经出现在原文第一段（a character flaw），是“眼熟”的干扰项；本空不考它，别被“见过”骗了。"}
+    ],
+    answers: ["F","H","D","E","K","A","B","L","M","J"],
+    explains: [
+      "tell anybody about her ___：她的什么？前文 admit her anxiety and depression——诊断（diagnosis）。不愿告诉别人自己的病，才会 only suffering in silence。",
+      "had the ___ that depression was a character flaw：that 从句说明这是一个“错误观念”：抑郁 = 性格缺陷。misconception = 误解，与后文 stigma 呼应。",
+      "with a(n) ___ life：a(n) 提示元音开头；successful black woman + 生活优渥，与 did not dare to admit her weakness 形成反差。",
+      "her nephew's suicide ___ her silent world：主句缺谓语，用过去式。自杀的噩耗“撞碎/击碎”了她沉默的世界；crash 原义“撞击”，这里带拟物色彩。",
+      "the feeling of shame and ___ towards depression：and 并列两个负面名词；羞耻感与对抑郁的“污名化”共同导致了家庭悲剧。stigma towards... 对……的污名。",
+      "address the adversity ___：缺副词修饰 address；head-on 迎头、直面。她决定不再沉默，而是正面迎击。",
+      "The discovery ... is ___：后面冒号解释：大多数患者其实能好转。这个发现“令人震惊/大开眼界”，mind-blowing。",
+      "depression is hard to ___：hard to do 后接动词原形；“难治愈”与前面 get better through proper treatment 并不矛盾：能好转，但难根治。",
+      "expecting to ___ a nationwide concern：expecting to + 动词原形；share her story 是为了“引发”全国关注。spark 点燃 → 引发。",
+      "positive and professional ___：形容词并列修饰一个复数名词；与 proper treatment 同义复现，指“疗法”。"
+    ],
+    paras: [
+      `When life is harsh, positive attitudes and actions may work wonders. This is true for Nikki Webber Allen. It took weeks for Webber to admit her anxiety and depression, but still, she was unwilling to tell anybody about her {{diagnosis}}. Many black Americans had the {{misconception}} that depression was a character flaw.`,
+      `As a successful black woman with a(n) {{privileged}} life, Nikki did not dare to admit her weakness, only suffering in silence. But her nephew's suicide due to depression {{crashed}} her silent world. She realized it was the feeling of shame and {{stigma}} towards depression that caused the family tragedy, and decided to address the adversity {{head-on}}. The discovery of her two-year research on anxiety and depression is {{mind-blowing}}: most sufferers can get better through proper treatment though depression is hard to {{heal}}. Driven by the hopeful information, she decided to share her story of struggle, expecting to {{spark}} a nationwide concern. By inviting people to join her in sharing the struggle against depression, she inspired other sufferers to realize they can shake it off by seeking positive and professional {{therapies}}.`
+    ],
+    zh: [
+      `当生活艰难时，积极的态度和行动或许能创造奇迹。对妮基·韦伯·艾伦来说的确如此。韦伯花了好几周才敢承认自己的焦虑和抑郁，但她仍然不愿把自己的诊断告诉任何人。许多非裔美国人抱有一种误解：抑郁症是性格缺陷。`,
+      `作为一个生活优渥的成功黑人女性，妮基不敢承认自己的软弱，只能默默承受。但她侄子因抑郁而自杀，击碎了她沉默的世界。她意识到，正是对抑郁的羞耻感和污名化导致了这场家庭悲剧，于是决定迎头面对这一困境。她花了两年研究焦虑与抑郁，其发现令人震惊：大多数患者通过正确治疗都能好转，尽管抑郁症很难被治愈。受这些充满希望的信息驱使，她决定分享自己挣扎的故事，希望引发全国范围的关注。通过邀请人们一起分享抗击抑郁的挣扎，她激励其他患者意识到：只要寻求积极而专业的治疗，他们就能摆脱它。`
+    ],
+    story: `拿到【diagnosis】的那天，她觉得自己的人生被按下了暂停键。很多人有一个【misconception】：抑郁只是性格有【flaw】，是意志不够坚强。她曾经也这么以为，于是把秘密锁进心里，任由羞耻和【stigma】把生活掏成一个【void】。她出身优渥、生活【privileged】，表面什么都不缺，可抑郁来袭时，那份【overwhelming】的疲惫谁也替不了。直到一次家庭悲剧【crashed】她强撑的世界，她才决定【head-on】面对这一切。她发现，专业【therapies】并不是什么【doom】，也不是“想不开”——就像感冒需要吃药，情绪也需要被正确对待。后来她站上讲台分享自己的故事，想【spark】更多人的共鸣；第一次演讲后的反响简直【mind-blowing】。她说：“我们不需要假装完美无缺；承认脆弱，才是【heal】的开始。”当越来越多的人对她的经历产生【familiarity】，她知道，自己不再是一个人在战斗。`
+  },
+  {
+    id: "u7", code: "Unit 7 · P184", title: "奥运志愿之城", emoji: "🏅", ghost: "edifice",
+    color: "#C07A22", color2: "#E7AE5C", soft: "#FCF1DE", ink: "#8A5414",
+    tag: "奥运志愿 · 城市遗产",
+    intro: "2012 伦敦奥运：一群普通人，用时间垒起一座看不见的大厦。",
+    words: [
+      {k:"A", w:"undertake", ipa:"/ˌʌndəˈteɪk/", pos:"v.", zh:"承担；从事；承诺",
+       hook:"under（在……之下）+ take（拿）→ 把重担接到手里 = 承担。",
+       colloc:"undertake a task 承担任务；undertake to do 承诺做",
+       fam:"undertaking n. 事业；承担",
+       ex:"Nowadays, many people undertake a great deal of impressive and valuable volunteer work..."},
+      {k:"B", w:"trauma", ipa:"/ˈtrɔːmə/", pos:"n.", zh:"创伤；精神创伤",
+       hook:"读音像“创梦”→ 梦里的创伤；psychological trauma 心理创伤。",
+       colloc:"overcome the trauma 走出创伤；childhood trauma 童年创伤",
+       fam:"traumatic adj. 创伤性的",
+       ex:"...enabled London to overcome the trauma caused by the suicide bombings of July 7, 2005."},
+      {k:"C", w:"confronted", ipa:"/kənˈfrʌntɪd/", pos:"v.", zh:"面临；直面（confront 的过去式/过去分词）",
+       hook:"con-（共同）+ front（前面）→ 面对面 = 直面；be confronted with 面临。",
+       colloc:"be confronted with 面临；confront difficulties 直面困难",
+       fam:"confrontation n. 对抗",
+       note:"confront 常用 be confronted with 或 confront sb./sth.；本句 that 从句缺谓语，后面又直接跟了宾语，confronted 结构不通。"},
+      {k:"D", w:"step", ipa:"/step/", pos:"v. / n.", zh:"迈步；介入；脚步；步骤",
+       hook:"step in 走进来 → 介入、出手；step up 挺身而出。",
+       colloc:"step in 介入；step by step 一步步；step up 加紧",
+       fam:"footstep n. 脚步；doorstep n. 门阶",
+       ex:"...even though the British government does not step in and provide everything the volunteers want."},
+      {k:"E", w:"edifice", ipa:"/ˈedɪfɪs/", pos:"n.", zh:"大厦；宏伟建筑；（喻）体系",
+       hook:"edi-（建筑）+ fice（做）→ 造出来的大楼。与前文 lay the foundation 呼应：打好地基，建起大厦。",
+       colloc:"a lasting edifice 持久的宏伟大厦；a towering edifice 高耸的建筑",
+       fam:"edify v. 教化（原义“建造”）",
+       ex:"Since the London Olympics have laid the foundation for a new culture of volunteering in Britain, a lasting edifice can be constructed."},
+      {k:"F", w:"deter", ipa:"/dɪˈtɜː(r)/", pos:"v.", zh:"阻止；威慑",
+       hook:"de-（离开）+ ter（吓）→ 吓退。deter sb. from doing 阻止某人做某事。",
+       colloc:"deter sb. from doing 阻止；deter crime 震慑犯罪",
+       fam:"deterrent n. 威慑物；deterrence n. 威慑",
+       ex:"...remove any obstructions that deter people from volunteering."},
+      {k:"G", w:"disadvantaged", ipa:"/ˌdɪsədˈvɑːntɪdʒd/", pos:"adj.", zh:"处于不利地位的；弱势的",
+       hook:"dis-（没有）+ advantage（优势）→ 没优势的。the disadvantaged 弱势群体。",
+       colloc:"disadvantaged groups 弱势群体；financially disadvantaged 经济困难的",
+       fam:"advantage n. 优势；disadvantage n. 劣势",
+       ex:"These volunteers were not privileged or disadvantaged, or indeed special in any way at all..."},
+      {k:"H", w:"publicize", ipa:"/ˈpʌblɪsaɪz/", pos:"v.", zh:"宣传；公布",
+       hook:"public（公开）+ ize → 让公众知道。",
+       colloc:"publicize an event 宣传活动；publicize the findings 公布结果",
+       fam:"publicity n. 宣传；public adj. 公共的",
+       note:"publicize 后面要接被宣传的事情；本句是 people ___ their time，donate one's time 才是固定搭配。"},
+      {k:"I", w:"preserved", ipa:"/prɪˈzɜːvd/", pos:"v.", zh:"保存；保留（preserve 的过去分词）",
+       hook:"pre-（提前）+ serve（保护）→ 提前保护起来。nurtured, preserved and enlarged：培育、保存、壮大。",
+       colloc:"preserve the spirit 保存精神；well-preserved 保存完好的",
+       fam:"preservation n. 保护",
+       ex:"...their spirit can be nurtured, preserved and enlarged to be the legacy of the Games."},
+      {k:"J", w:"resonates", ipa:"/ˈrezəneɪts/", pos:"v.", zh:"共鸣；回响（resonate 的三人称单数）",
+       hook:"re-（回）+ son（声音）→ 声音回荡 → 共鸣。resonate with sb. 与某人产生共鸣。",
+       colloc:"resonate with 与……共鸣",
+       fam:"resonance n. 共鸣；resonant adj. 洪亮的",
+       ex:"As the notion that volunteering is essential to securing a country's future resonates with us..."},
+      {k:"K", w:"donated", ipa:"/dəʊˈneɪtɪd/", pos:"v.", zh:"捐赠（donate 的过去式）",
+       hook:"donate 不只捐钱，还能 donate time（捐出时间）——志愿服务的核心搭配。",
+       colloc:"donate time/money 捐时间/钱；donate A to B 把 A 捐给 B",
+       fam:"donation n. 捐赠；donor n. 捐赠者",
+       ex:"Thousands of people donated their time to make the Games function efficiently and enjoyably..."},
+      {k:"L", w:"resuscitation", ipa:"/rɪˌsʌsɪˈteɪʃn/", pos:"n.", zh:"复苏；复兴",
+       hook:"re-（再）+ sus（生命）+ citation → 再活过来 = 复苏；CPR 全称 cardiopulmonary resuscitation（心肺复苏）。",
+       colloc:"cardiopulmonary resuscitation 心肺复苏；economic resuscitation 经济复苏",
+       fam:"resuscitate v. 使复苏",
+       note:"resuscitation 多指医疗抢救或经济复兴；文中是“给志愿服务巨大推动”，give an enormous boost to 才搭配。"},
+      {k:"M", w:"boost", ipa:"/buːst/", pos:"n. / v.", zh:"推动；提升；促进",
+       hook:"give a boost to 给……一剂强心针；读音像“不死”→ 打了鸡血。",
+       colloc:"give an enormous boost to 给……巨大推动；boost confidence 增强信心",
+       fam:"booster n. 助推器",
+       ex:"The 2012 Olympics Games had given an enormous boost to volunteering in Britain."},
+      {k:"N", w:"comprehensive", ipa:"/ˌkɒmprɪˈhensɪv/", pos:"adj.", zh:"全面的；综合的",
+       hook:"com-（全）+ prehend（抓住）→ 全部抓住 = 全面。注意区分 comprehensible（可理解的）。",
+       colloc:"a comprehensive study 全面研究；comprehensive reform 全面改革",
+       fam:"comprehend v. 理解；comprehension n. 理解",
+       note:"comprehensive 常修饰 study / reform / plan；本空后是介词 in，需要能作谓语的动词，does not step in 才通。"},
+      {k:"O", w:"prohibited", ipa:"/prəˈhɪbɪtɪd/", pos:"v.", zh:"禁止（prohibit 的过去式/过去分词）",
+       hook:"pro-（向前）+ hibit（拿住）→ 挡住不让做。prohibit sb. from doing 禁止某人做。",
+       colloc:"prohibit sb. from doing 禁止；prohibited items 违禁物品",
+       fam:"prohibition n. 禁令",
+       note:"文中志愿者是自愿的，并没有被禁止；prohibited 语义正好相反。"}
+    ],
+    answers: ["M","B","K","G","I","E","A","D","J","F"],
+    explains: [
+      "give an enormous ___ to volunteering：give a boost to 给……巨大推动；冠词 an + enormous 后需名词。奥运会给英国志愿服务打了一针强心剂。",
+      "overcome the ___ caused by the suicide bombings：overcome 常搭 trauma / obstacle；“走出爆炸案造成的精神创伤”。",
+      "Thousands of people ___ their time：donate one's time 捐出时间做志愿；主语复数 + 过去时。后文 volunteers 直接印证。",
+      "not privileged or ___：or 连接并列形容词；既非养尊处优，也非弱势群体——他们就是普通人。与 privileged 语义相对。",
+      "nurtured, ___ and enlarged：and 并列三个过去分词；精神被“培育、保存、壮大”，成为奥运遗产（legacy）。",
+      "a lasting ___ can be constructed：construct 的宾语；与前面 laid the foundation（打地基）比喻呼应——地基之上建起一座持久的“大厦”。",
+      "many people ___ a great deal of ... volunteer work：主语复数 + 一般现在时，动词原形；“承担/从事”大量志愿服务。",
+      "the government does not ___ in：step in 介入、出面；与 provide everything 并列，描述政府不包办一切。",
+      "the notion ... ___ with us：resonate with 与……产生共鸣；主语 the notion 为单数，用第三人称单数 resonates。",
+      "obstructions that ___ people from volunteering：deter sb. from doing 阻止/吓退；定语从句主语 obstructions 为复数，用动词原形 deter。"
+    ],
+    paras: [
+      `The 2012 Olympics Games had given an enormous {{boost}} to volunteering in Britain. Dr. Hartle believed that the Olympics had enabled London to overcome the {{trauma}} caused by the suicide bombings of July 7, 2005.`,
+      `Thousands of people {{donated}} their time to make the Games function efficiently and enjoyably, which had been the most magnificent aspect of the event. These volunteers were not privileged or {{disadvantaged}}, or indeed special in any way at all, but their spirit can be nurtured, {{preserved}} and enlarged to be the legacy of the Games. Since the London Olympics have laid the foundation for a new culture of volunteering in Britain, a lasting {{edifice}} can be constructed.`,
+      `Nowadays, many people {{undertake}} a great deal of impressive and valuable volunteer work, even though the British government does not {{step}} in and provide everything the volunteers want. As the notion that volunteering is essential to securing a country's future {{resonates}} with us, we should encourage the culture of volunteering to flourish even more and remove any obstructions that {{deter}} people from volunteering.`
+    ],
+    zh: [
+      `2012年奥运会极大地推动了英国的志愿服务。哈特尔博士认为，奥运会帮助伦敦走出了2005年7月7日自杀式爆炸袭击所造成的精神创伤。`,
+      `成千上万的人捐出时间，让奥运会高效、愉快地运转，这成为奥运会最亮眼的一面。这些志愿者并非养尊处优，也不是弱势群体，或者说没有任何特别之处；但他们的精神可以被培育、保存和壮大，成为奥运遗产。伦敦奥运会为英国新的志愿服务文化奠定了基础，一座持久的“大厦”由此可以构建起来。`,
+      `如今，许多人承担了大量令人赞叹且有价值的志愿服务工作，尽管英国政府并不会介入并提供志愿者所需的一切。当“志愿服务对保障国家未来至关重要”这一理念与我们产生共鸣时，我们应该鼓励志愿服务文化更加蓬勃地发展，并清除任何阻碍人们参与志愿服务的障碍。`
+    ],
+    story: `2005 年伦敦地铁爆炸案留下的【trauma】还没散去，整座城市却先迎来了一场【comprehensive】的动员——2012 奥运招募志愿者！消息一出，报名人数直接给志愿服务来了个巨大的【boost】。成千上万的人【donated】自己的时间，有人甚至把年假全搭了进去。记者【confronted】他们：“图什么呀？”一个姑娘笑说：“我们不是 privileged 阶层，也不是【disadvantaged】群体，只是普通市民——政府肯【step】in 搭好平台，我们就愿意【undertake】这些琐碎活儿。”当然，也不是谁被【prohibited】才来的；没有人拿规定【deter】他们，大家是自愿的。可惜媒体很少【publicize】这些幕后故事。但那份热情没有被浪费，它被【preserved】下来，最终垒成了一座看不见的【edifice】。直到今天，每当“奉献”两个字被提起，仍会与我们【resonates】。有人问，这算不算一种城市精神的【resuscitation】？我觉得，算。`
+  }
+];
+
+const TABS = [
+  {id:"cards", label:"🃏 词卡记忆"},
+  {id:"cloze", label:"📝 原文填空"},
+  {id:"raid", label:"🎲 换空突袭"},
+  {id:"story", label:"🧠 脑洞串记"},
+  {id:"book", label:"📜 通关秘籍"}
+];
+
+/* =====================================================================
+   词典数据：全站英文单词词义 + 词根词缀 + 词形还原
+   ===================================================================== */
+/* =====================================================================
+   全站点词词典：覆盖页面所有英文单词 + 常见词根词缀
+   DICT：常规词条（首段为词性，其后为中文释义）
+   ETYM：词根 / 词缀（钩子、词族里的构词部件）
+   IRREG：不规则屈折变化；CONTR：缩写与所有格；PROPER：专名显示
+   ===================================================================== */
+const DICT = {
+"a":"art. 一（个）；每一（个）",
+"ability":"n. 能力；才能；本领",
+"about":"prep. 关于；大约；在……周围 adv. 大约",
+"academic":"adj. 学术的；学业的；纯理论的 n. 大学教师",
+"accessible":"adj. 可到达的；易获得的；易懂的",
+"action":"n. 行动；行为；作用",
+"adapt":"v. 适应；改编；调整",
+"address":"n. 地址；演说 v. 处理；应对；向……讲话",
+"addressable":"adj. 可处理的；可寻址的；可应对的",
+"adj":"abbr. 形容词（adjective 的缩写）",
+"admit":"v. 承认；准许进入；接收入院",
+"adv":"abbr. 副词（adverb 的缩写）",
+"advantage":"n. 优势；有利条件；益处",
+"adversity":"n. 逆境；困境；不幸",
+"against":"prep. 反对；逆着；倚靠；对抗",
+"all":"adj. 全部的；所有的 pron. 全部；一切",
+"american":"adj. 美国的；美洲的 n. 美国人",
+"an":"art. 一（个）（用于元音音素开头的词前）",
+"and":"conj. 和；并且；而且",
+"anxiety":"n. 焦虑；忧虑；担心",
+"any":"adj. 任何的；一些 pron. 任何一个；一些",
+"anybody":"pron. 任何人；无论谁",
+"appeal":"n. 呼吁；恳求；吸引力 v. 呼吁；恳求；吸引",
+"approach":"n. 方法；途径；接近 v. 接近；着手处理；对待",
+"approachable":"adj. 可接近的；平易近人的；易于理解的",
+"area":"n. 地区；区域；领域；面积",
+"argument":"n. 论点；论据；争论；理由",
+"around":"prep. 围绕；在……周围 adv. 大约；到处",
+"as":"conj. 当……时；因为；像……一样 prep. 作为",
+"aspect":"n. 方面；层面；外观",
+"at":"prep. 在（某处、某时）；向；以（速度、价格）",
+"attempt":"n. 尝试；企图；努力 v. 尝试；企图",
+"attention":"n. 注意力；关注；关心",
+"attitude":"n. 态度；看法；姿态",
+"audience":"n. 听众；观众；读者；受众",
+"author":"n. 作者；作家；创始人",
+"avoid":"v. 避免；避开；躲避",
+"away":"adv. 离开；远离；不在",
+"back":"n. 背；后面 adj. 后面的 adv. 回；向后 v. 支持",
+"backcountry":"n. 偏远地区；荒野；人迹罕至的乡间",
+"background":"n. 背景；出身；经历；幕后",
+"backwoods":"n. 偏远林区；荒僻的乡野 adj. 土气的；偏僻的",
+"bank":"n. 银行；岸；库；储备（word bank 词库）",
+"balance":"n. 平衡；余额；天平 v. 使平衡；权衡",
+"balanced":"adj. 平衡的；均衡的；保持平衡的",
+"be":"v. 是；存在；成为（系动词）",
+"beauty":"n. 美；美丽；美好的事物",
+"because":"conj. 因为；由于",
+"become":"v. 变成；成为；变得",
+"begin":"v. 开始；着手",
+"behavior":"n. 行为；举止；表现",
+"behind":"prep. 在……后面；落后于 adv. 在后面；落后",
+"being":"n. 存在；生命；生物；人",
+"believe":"v. 相信；认为；信任",
+"better":"adj. 更好的；更好的 adv. 更好地；更",
+"between":"prep. 在……之间；介于",
+"bizarre":"adj. 古怪的；离奇的；奇形怪状的",
+"bizarrely":"adv. 古怪地；离奇地",
+"black":"adj. 黑色的；黑暗的 n. 黑色；黑人",
+"blow":"v. 吹；刮；打击 n. 打击；吹",
+"bombing":"n. 轰炸；爆炸（袭击）",
+"boost":"n. 推动；提高；促进 v. 促进；提高；增强",
+"booster":"n. 助推器；推动力；加强剂",
+"both":"adj. 两个的 pron. 两者都；不但……而且",
+"break":"v. 打破；中断；违反 n. 休息；断裂；突破",
+"britain":"n. 英国；不列颠",
+"british":"adj. 英国的；英国人的 n. 英国人",
+"broad":"adj. 宽阔的；广泛的；概括的",
+"but":"conj. 但是；然而 prep. 除……之外",
+"by":"prep. 通过；被；在……旁边；到……为止",
+"can":"modal v. 能；会；可以 n. 罐头",
+"cardiopulmonary":"adj. 心肺的（cardiopulmonary resuscitation 心肺复苏）",
+"care":"n. 照料；护理；小心 v. 关心；在意；照顾",
+"cause":"n. 原因；事业；理由 v. 引起；导致；使发生",
+"cell":"n. 细胞；电池；小隔间；（信号）基站",
+"center":"n. 中心；中央；中心点 v. 以……为中心",
+"change":"v. 改变；变化；更换 n. 变化；零钱",
+"character":"n. 性格；品质；角色；文字；特征",
+"childhood":"n. 童年；幼年；孩童时代",
+"citation":"n. 引文；引用；传票（构词：cit = 唤起；叫来）",
+"civilized":"adj. 文明的；有教养的；开化的",
+"clean":"adj. 干净的；彻底的；无污染的 v. 打扫",
+"college":"n. 大学；学院；专科学校",
+"collision":"n. 碰撞；相撞；冲突",
+"come":"v. 来；到达；出现；发生",
+"common":"adj. 常见的；普通的；共同的",
+"compassion":"n. 同情；怜悯；关爱",
+"compassionate":"adj. 有同情心的；富于怜悯的",
+"comprehend":"v. 理解；领悟；懂得",
+"comprehensible":"adj. 可理解的；易懂的；能领悟的",
+"comprehension":"n. 理解（力）；领悟；理解练习",
+"comprehensive":"adj. 全面的；综合的；广泛的",
+"conceive":"v. 构想；设想；认为；怀孕",
+"concept":"n. 概念；观念；想法",
+"conception":"n. 概念；构想；理解；受孕",
+"concern":"n. 担忧；关切；关心的事 v. 涉及；使担忧",
+"confidence":"n. 信心；自信；信任；把握",
+"confront":"v. 面对；正视；对抗；使面临",
+"confrontation":"n. 对抗；冲突；对峙；正面交锋",
+"consequently":"adv. 因此；所以；结果",
+"cons":"n. 弊端；反对意见；反对的理由（pros and cons 利与弊）",
+"construct":"v. 建造；构建；创立 n. 构想；构建物",
+"controversial":"adj. 有争议的；引起争论的",
+"cost":"n. 成本；费用；代价 v. 花费；使付出代价",
+"could":"modal v. 能；可以（can 的过去式）；可能",
+"country":"n. 国家；国土；乡村；国民",
+"cpr":"abbr. 心肺复苏（cardiopulmonary resuscitation）",
+"crash":"v. 撞击；坠毁；崩溃；暴跌 n. 碰撞；崩溃；坠毁",
+"create":"v. 创造；创建；创作；造成",
+"creative":"adj. 有创造力的；创新的；有创意的",
+"crime":"n. 犯罪；罪行；不法行为",
+"culture":"n. 文化；文明；风俗；培养",
+"danger":"n. 危险；威胁；危险因素",
+"dare":"v. 敢于；胆敢；激（某人）做 modal v. 敢",
+"day":"n. 天；白天；日子；时代",
+"deal":"v. 处理；对付；经营 n. 交易；大量；协议",
+"debate":"n. 辩论；争论；讨论 v. 辩论；仔细考虑",
+"decide":"v. 决定；下决心；判定",
+"define":"v. 定义；界定；明确；解释",
+"definite":"adj. 明确的；确定的；肯定的",
+"definition":"n. 定义；释义；清晰度；明确性",
+"delete":"v. 删除；删去",
+"deletion":"n. 删除；删去；删除的内容",
+"depend":"v. 依靠；依赖；取决于；指望",
+"depression":"n. 抑郁（症）；沮丧；萧条；凹陷",
+"describe":"v. 描述；形容；描绘",
+"desire":"n. 渴望；欲望；愿望 v. 渴望；希望；要求",
+"deter":"v. 阻止；威慑；使不敢；劝阻",
+"deterrence":"n. 威慑；遏制；制止",
+"deterrent":"n. 威慑物；遏制因素 adj. 威慑的；制止的",
+"develop":"v. 发展；开发；培养；产生；冲洗（胶片）",
+"development":"n. 发展；开发；进展；新事态",
+"developmental":"adj. 发展的；发育的；开发性的",
+"diagnose":"v. 诊断；判断（问题）；查明",
+"diagnosis":"n. 诊断；诊断结论；判断",
+"diagnostic":"adj. 诊断的；用于诊断的 n. 诊断试剂；诊断程序",
+"difficulty":"n. 困难；难题；困境",
+"digital":"adj. 数字的；数码的；手指的",
+"disadvantage":"n. 不利条件；缺点；劣势",
+"disadvantaged":"adj. 处于不利地位的；贫困的；弱势的",
+"disciplinary":"adj. 纪律的；惩戒的；学科的",
+"discipline":"n. 纪律；自律；学科；训练 v. 训练；惩罚；约束",
+"disciplined":"adj. 自律的；训练有素的；有纪律的",
+"discovery":"n. 发现；发现物；被发现的事物",
+"dismiss":"v. 不予考虑；驳回；解雇；遣散",
+"dismissal":"n. 驳回；不予考虑；解雇；解散",
+"distract":"v. 使分心；分散（注意力）；转移",
+"distracted":"adj. 心不在焉的；注意力分散的",
+"distraction":"n. 分心之事；干扰；消遣",
+"do":"v. 做；干；实行 aux. 助动词（构成疑问、否定）",
+"donate":"v. 捐赠；捐献；赠予",
+"donation":"n. 捐赠；捐款；捐赠物",
+"donor":"n. 捐赠者；捐献者；供体",
+"doom":"n. 厄运；毁灭；劫数 v. 注定；使在劫难逃",
+"doomed":"adj. 注定的；在劫难逃的；注定失败的",
+"doomsday":"n. 世界末日；末日审判；灾难日",
+"doorstep":"n. 门阶；门口；近在咫尺",
+"dr":"abbr. 博士；医生（Dr. = Doctor）",
+"drive":"v. 驾驶；驱赶；驱使；推动 n. 驱动力；驾车路程",
+"due":"adj. 由于；应得的；到期的；预定的",
+"eat":"v. 吃；用餐；侵蚀",
+"economic":"adj. 经济的；经济学的；有经济效益的",
+"edifice":"n. 宏伟建筑；大厦；（喻）体系；大厦般的事物",
+"edify":"v. 教化；启迪；教诲；使受熏陶",
+"education":"n. 教育；培养；教育学",
+"efficient":"adj. 高效的；效率高的；有能力的",
+"efficiently":"adv. 高效地；效率高地",
+"effort":"n. 努力；尽力；尝试；努力的成果",
+"enable":"v. 使能够；使成为可能；启用",
+"encourage":"v. 鼓励；激励；促进；助长",
+"end":"n. 结束；末端；目的 v. 结束；终止",
+"endanger":"v. 危及；危害；使遭危险",
+"endangered":"adj. 濒危的；濒临灭绝的",
+"enforce":"v. 执行；实施；强制；迫使",
+"enforcement":"n. 执行；实施；强制",
+"enjoyably":"adv. 愉快地；有趣地；令人愉快地",
+"enlarge":"v. 扩大；放大；扩充；详述",
+"enormous":"adj. 巨大的；庞大的；极大的",
+"entail":"v. 牵涉；需要；意味着；使必要",
+"entailment":"n. 蕴含；牵涉；需要；必然结果",
+"escape":"v. 逃离；逃避；避开 n. 逃跑；逃脱；消遣",
+"essential":"adj. 必不可少的；本质的；基本的 n. 要素；必需品",
+"even":"adv. 甚至；即使；更加 adj. 平坦的；偶数的；均等的",
+"event":"n. 事件；大事；比赛项目；活动",
+"ever-growing":"adj. 不断增长的；日益扩大的；越来越多的",
+"everything":"pron. 一切；每件事；所有事物",
+"evidence":"n. 证据；证明；迹象",
+"excel":"v. 擅长；胜过；优于；突出",
+"expect":"v. 期待；预料；期望；要求",
+"experience":"n. 经历；经验；体验 v. 经历；体验；感受",
+"explore":"v. 探索；探究；勘探；考察",
+"familiar":"adj. 熟悉的；常见的；通晓的",
+"familiarity":"n. 熟悉；通晓；亲近；熟悉感",
+"family":"n. 家庭；家族；家人；科（生物分类）",
+"fatal":"adj. 致命的；灾难性的；毁灭性的",
+"feel":"v. 感觉；觉得；触摸；认为",
+"few":"adj. 很少的；几乎没有的 pron. 少数；几个",
+"figure":"n. 数字；人物；身材；图形 v. 认为；计算；出现",
+"file":"n. 文件；档案；卷宗；队列 v. 归档；提交；把……锉平",
+"fill":"v. 填满；填充；使充满；担任",
+"financially":"adv. 财政上；经济上；金融上",
+"find":"v. 找到；发现；认为；裁决",
+"finding":"n. 发现；调查结果；研究结论",
+"fire":"n. 火；火灾；炉火 v. 开火；解雇；点燃",
+"flaw":"n. 缺陷；瑕疵；裂痕；漏洞",
+"flawless":"adj. 完美无瑕的；无缺陷的",
+"flourish":"v. 繁荣；兴旺；茂盛；挥舞",
+"focus":"n. 焦点；中心；焦距 v. 集中；聚焦；关注",
+"footstep":"n. 脚步（声）；足迹；脚步声",
+"for":"prep. 为了；因为；给；持续（时间） conj. 因为",
+"force":"n. 力量；武力；部队；影响力 v. 强迫；迫使",
+"foundation":"n. 基础；地基；基金会；建立",
+"from":"prep. 从；来自；由于；离",
+"front":"n. 前面；正面；前线 adj. 前面的 v. 面向",
+"function":"n. 功能；作用；职能；函数 v. 运转；起作用",
+"future":"n. 未来；前途；将来 adj. 未来的",
+"game":"n. 游戏；比赛；运动会（the Games）；猎物",
+"general":"adj. 总的；普遍的；一般的；大致的 n. 将军",
+"get":"v. 得到；获得；变得；到达；理解",
+"give":"v. 给；给予；提供；举办",
+"gloom":"n. 忧郁；沮丧；黑暗；阴暗",
+"go":"v. 去；走；变得；运转；消失",
+"good":"adj. 好的；有益的；擅长的；善良的",
+"government":"n. 政府；政体；治理；管辖",
+"great":"adj. 伟大的；巨大的；极好的；重要的",
+"group":"n. 群体；组；集团；乐队 v. 分组；聚集",
+"grow":"v. 生长；成长；增长；逐渐变得；种植",
+"growth":"n. 增长；成长；发展；生长物",
+"happily":"adv. 快乐地；幸福地；幸运地；乐意地",
+"happy":"adj. 快乐的；幸福的；乐意的；幸运的",
+"hard":"adj. 困难的；坚硬的；严厉的 adv. 努力地；猛烈地",
+"harsh":"adj. 严厉的；严酷的；刺耳的；粗糙的",
+"high":"adj. 高的；高度的；高级的；高尚的 adv. 高高地",
+"highly":"adv. 高度地；非常；极为；赞许地",
+"has":"v. 有（have 的第三人称单数）",
+"have":"v. 有；拥有；吃；使 aux. 助动词（构成完成时）",
+"he":"pron. 他；它（指雄性动物或拟人事物）",
+"head":"n. 头；头部；首领；标题 v. 前往；领导；朝向",
+"head-on":"adj. 迎面的；正面的；针锋相对的 adv. 迎头地；正面地",
+"heal":"v. 治愈；愈合；康复；使和解",
+"healing":"n. 治疗；康复；愈合 adj. 治愈的；有疗效的",
+"health":"n. 健康；健康状况；卫生",
+"healthily":"adv. 健康地；有益健康地",
+"healthy":"adj. 健康的；健壮的；有益健康的；健全的",
+"heel":"n. 脚后跟；鞋跟；（喻）弱点；卑劣的人",
+"help":"v. 帮助；有助于；避免 n. 帮助；帮手",
+"her":"pron. 她的；她（宾格）",
+"hike":"n. 徒步旅行；远足；（价格）上涨 v. 徒步；上升",
+"hiker":"n. 徒步旅行者；远足者",
+"hiking":"n. 徒步旅行；远足",
+"his":"pron. 他的；他的东西",
+"history":"n. 历史；历史学；经历；来历",
+"hold":"v. 握住；持有；举行；容纳；认为 n. 掌控；握法",
+"hopeful":"adj. 有希望的；抱有希望的；令人鼓舞的",
+"host":"n. 主人；主持人；东道主；大量 v. 主办；主持；接待",
+"however":"adv. 然而；不过；无论如何；不管怎样",
+"human":"adj. 人的；人类的；有人性的 n. 人；人类",
+"humanities":"n. 人文学科（历史、文学、哲学等，复数）",
+"i":"pron. 我",
+"idea":"n. 想法；主意；主意；概念",
+"if":"conj. 如果；假如；是否；即使",
+"illness":"n. 疾病；生病；不健康",
+"implication":"n. 影响；含义；暗示；牵连",
+"imply":"v. 暗示；意味着；含有……的意思",
+"important":"adj. 重要的；重大的；显要的",
+"impressive":"adj. 给人印象深刻的；令人钦佩的；可观的",
+"in":"prep. 在……里面；在……方面；在（某段时间）内 adv. 进入；在家",
+"increasingly":"adv. 越来越多地；日益；不断增加地",
+"indeed":"adv. 确实；的确；实际上；甚至",
+"influence":"n. 影响；影响力；势力 v. 影响；感化",
+"influential":"adj. 有影响力的；有势力的；有说服力的",
+"information":"n. 信息；资料；消息；情报",
+"injury":"n. 伤害；损伤；受伤处；损害",
+"inspire":"v. 激励；鼓舞；启发；激发；赋予灵感",
+"instead":"adv. 代替；反而；却；作为替代",
+"intend":"v. 打算；意图；想要；设计（为）",
+"intention":"n. 意图；目的；打算；用意",
+"intentional":"adj. 故意的；有意的；蓄意的",
+"intentionally":"adv. 故意地；有意地",
+"interdisciplinary":"adj. 跨学科的；多学科交叉的；学科间的",
+"interest":"n. 兴趣；爱好；利息；利益 v. 使感兴趣",
+"internet":"n. 互联网；因特网",
+"into":"prep. 进入；到……里面；变成；朝向",
+"invite":"v. 邀请；招待；请求；招致",
+"issue":"n. 问题；议题；期号；发行物 v. 发布；发行；发出",
+"it":"pron. 它；这；那（指事情、情况、天气等）",
+"item":"n. 项目；物品；条款；一条（新闻）",
+"join":"v. 加入；参加；连接；联合",
+"july":"n. 七月（July）",
+"keep":"v. 保持；保留；遵守；饲养；记录",
+"know":"v. 知道；了解；认识；懂得；认出",
+"knowledge":"n. 知识；学识；了解；知晓",
+"last":"adj. 最后的；上一个的；最不可能……的 v. 持续；维持；够用",
+"lasting":"adj. 持久的；永久的；耐久的",
+"law":"n. 法律；法规；法学；定律；法则",
+"lay":"v. 放置；铺；产（卵）；提出；奠定（lay the foundation）",
+"lead":"v. 带领；引导；导致；领导；过（生活） n. 领先；铅",
+"leading":"adj. 领先的；主要的；最重要的；一流的",
+"learn":"v. 学习；学会；得知；认识到",
+"leave":"v. 离开；留下；使处于；遗留 n. 假期；许可",
+"legacy":"n. 遗产；遗留物；后遗症；传承",
+"less":"adj. 更少的；较少的 adv. 更少地；不如",
+"let":"v. 让；允许；使；出租",
+"liberal":"adj. 自由的；通识的；开明的；慷慨的 n. 自由主义者",
+"lie":"v. 躺；位于；在于；说谎 n. 谎言",
+"life":"n. 生命；生活；一生；生机",
+"line":"n. 线；界线；排；线路；台词；行业 v. 沿……排列",
+"list":"n. 清单；列表；名单 v. 列出；列举",
+"london":"n. 伦敦（英国首都）",
+"lose":"v. 失去；丢失；输掉；迷路",
+"love":"n. 爱；热爱；喜爱；情人 v. 爱；热爱；喜欢",
+"magnificent":"adj. 壮丽的；宏伟的；极好的；令人赞叹的",
+"majority":"n. 大多数；多数；多数票",
+"make":"v. 制造；做；使成为；造成；赚得",
+"many":"adj. 许多的；大量的 pron. 许多；许多人",
+"may":"modal v. 可能；也许；可以；祝",
+"mean":"v. 意味着；意思是；打算 adj. 吝啬的；刻薄的；平均的",
+"meaningless":"adj. 无意义的；无价值的；毫无意义的",
+"mental":"adj. 心理的；精神的；智力的；脑力的",
+"mere":"adj. 仅仅的；只不过的；纯粹的",
+"message":"n. 信息；消息；口信；主旨；启示",
+"mind":"n. 头脑；心智；智力；想法 v. 介意；注意；照看",
+"mind-blowing":"adj. 令人震惊的；极其震撼的；令人大开眼界的",
+"misconception":"n. 误解；错误认识；错误观念",
+"miss":"v. 错过；想念；未击中；漏掉 n. 小姐",
+"money":"n. 钱；货币；财富；款项",
+"more":"adj. 更多的；额外的 adv. 更多地；更",
+"most":"adj. 最多的；大多数的 adv. 最；非常 pron. 大多数",
+"mother":"n. 母亲；妈妈；根源 v. 像母亲般照顾",
+"must":"modal v. 必须；一定；必定 n. 必须做的事",
+"nationwide":"adj. 全国范围的；全国性的 adv. 全国性地",
+"nearly":"adv. 几乎；差不多；将近",
+"necessity":"n. 必要（性）；必需品；需要",
+"need":"v. 需要；必须 n. 需要；需求；贫困",
+"nephew":"n. 侄子；外甥",
+"nevertheless":"adv. 然而；不过；尽管如此",
+"new":"adj. 新的；崭新的；新近的；不熟悉的",
+"news":"n. 新闻；消息；报道",
+"nikki":"n. 人名：妮基（女子名，文中为 Nikki Webber Allen）",
+"no":"adj. 没有；无；不许 adv. 不；没有 n. 否定；拒绝",
+"not":"adv. 不；没有；并非",
+"note":"n. 笔记；便条；注释；音符；语气 v. 注意；指出；记下",
+"notion":"n. 概念；观念；想法；看法",
+"notional":"adj. 概念上的；名义上的；想象的",
+"now":"adv. 现在；目前；立刻 n. 现在 conj. 既然",
+"nowadays":"adv. 如今；现今；现在",
+"null":"adj. 无效的；空的；零的；无价值的（null and void 无效）",
+"nurture":"v. 培育；养育；培养；滋养 n. 养育；教养",
+"obstacle":"n. 障碍；阻碍；绊脚石",
+"obstruction":"n. 阻碍；障碍物；阻塞；妨碍",
+"obtain":"v. 获得；得到；取得；买到",
+"of":"prep. ……的；属于；关于；由……组成",
+"off":"prep. 离开；脱离；从……掉下 adv. 离开；关掉；休息",
+"olympics":"n. 奥林匹克运动会（the Olympics）",
+"on":"prep. 在……上；关于；在（某时）；依靠 adv. 继续；开着",
+"one":"num. 一；一个 pron. 一个人；某一个；任何人",
+"only":"adv. 只；仅仅；才 adj. 唯一的；仅有的",
+"or":"conj. 或者；还是；否则；大约",
+"other":"adj. 其他的；别的；另外的 pron. 另一个；其他人",
+"ourselves":"pron. 我们自己；我们亲自",
+"out":"adv. 出去；在外；出现；结束 prep. 从……出来",
+"over":"prep. 在……上方；超过；遍及；越过 adv. 结束；翻转",
+"overcome":"v. 克服；战胜；压倒；使受不了",
+"overwhelm":"v. 压倒；压垮；使应接不暇；淹没",
+"overwhelming":"adj. 压倒性的；巨大的；势不可挡的；难以抗拒的",
+"passion":"n. 激情；热情；酷爱；强烈的情感",
+"people":"n. 人们；人民；民族；国民",
+"persist":"v. 坚持；持续；执意；存留",
+"persistence":"n. 坚持；持续；执着；坚持不懈",
+"persistent":"adj. 持续的；坚持不懈的；顽固的；反复出现的",
+"person":"n. 人；个人；人物",
+"physical":"adj. 身体的；物质的；物理的；自然的",
+"plan":"n. 计划；方案；打算 v. 计划；打算；筹划",
+"planet":"n. 行星；地球；星球",
+"point":"n. 要点；观点；意义；分数；点 v. 指向；指出；瞄准",
+"pointed":"adj. 尖锐的；直截了当的；有尖的；明显的",
+"pointless":"adj. 无意义的；徒劳的；毫无必要的",
+"policy-maker":"n. 政策制定者；决策者",
+"positive":"adj. 积极的；正面的；肯定的；阳性的；积极的",
+"practical":"adj. 实际的；实用的；可行的；讲实际的",
+"practice":"n. 做法；实践；练习；惯例 v. 练习；从事（美式拼写）",
+"preservation":"n. 保护；保存；维护；保留",
+"preserve":"v. 保护；保存；维持；腌制 n. 保护区；蜜饯",
+"pressure":"n. 压力；压强；紧迫；按压 v. 对……施压",
+"pride":"n. 自豪；骄傲；自尊；骄傲自大 v. 使自豪",
+"privilege":"n. 特权；优待；荣幸 v. 给予特权；特别优待",
+"privileged":"adj. 享有特权的；优越的；荣幸的；保密的",
+"pro":"n. 好处；赞成意见；赞成者（pros and cons 利与弊）",
+"problem":"n. 问题；难题；习题；毛病",
+"process":"n. 过程；进程；工序；流程 v. 处理；加工；办理",
+"productive":"adj. 富有成效的；多产的；生产的；高产的",
+"professional":"adj. 专业的；职业的；内行的 n. 专业人士；职业选手",
+"professor":"n. 教授；教员；讲师",
+"prohibit":"v. 禁止；阻止；不准；妨碍",
+"prohibition":"n. 禁止；禁令；禁酒令",
+"promote":"v. 促进；推动；推广；晋升；促销",
+"proper":"adj. 适当的；正确的；恰当的；得体的；彻底的",
+"proposal":"n. 提议；建议；方案；求婚",
+"pros":"n. 好处；赞成意见；赞成者（pros and cons 利与弊）",
+"provide":"v. 提供；供给；规定；准备",
+"psychological":"adj. 心理的；心理学的；精神上的",
+"public":"adj. 公共的；公开的；公众的 n. 公众；大众",
+"publicity":"n. 宣传；报道；公众关注；曝光度",
+"publicize":"v. 宣传；公布；公开；为……做宣传",
+"questionable":"adj. 可疑的；有问题的；值得怀疑的；靠不住的",
+"rational":"adj. 理性的；合理的；理智的；明智的",
+"realize":"v. 意识到；认识到；实现；变卖",
+"recognize":"v. 认出；识别；承认；认可；赏识",
+"reform":"n. 改革；改良；改造 v. 改革；改良；改造",
+"reject":"v. 拒绝；否决；驳回；排斥 n. 废品；不合格者",
+"rejection":"n. 拒绝；否决；驳回；排斥",
+"remove":"v. 移除；去掉；移开；免除；脱掉",
+"requirement":"n. 要求；必要条件；规定；必需品",
+"research":"n. 研究；调查；调研 v. 研究；调查",
+"resonance":"n. 共鸣；回响；共振；反响",
+"resonant":"adj. 引起共鸣的；响亮的；共振的；洪亮的",
+"resonate":"v. 共鸣；回响；产生共鸣；共振",
+"resuscitate":"v. 使复苏；使苏醒；使恢复生气；复兴",
+"resuscitation":"n. 复苏；苏醒；复活；复兴",
+"risk":"n. 风险；危险；冒险 v. 冒……的风险；冒险做",
+"role":"n. 角色；作用；职能；职责",
+"rule":"n. 规则；规定；统治；惯例 v. 统治；支配；裁决",
+"run":"v. 跑；经营；运转；流动；持续 n. 跑步；时期；连续",
+"say":"v. 说；讲；表明；写着；假设 n. 发言权",
+"sb":"abbr. 某人（somebody 的缩写，词典中常作占位）",
+"science":"n. 科学；自然科学；理科；学科",
+"secure":"adj. 安全的；牢固的；稳妥的；安心的 v. 获得；确保；保护",
+"see":"v. 看见；看到；明白；理解；会见；经历",
+"seek":"v. 寻求；寻找；追求；设法获得；试图",
+"self-discipline":"n. 自律；自我约束；自我修养",
+"serve":"v. 服务；担任；起……作用；端上；服役；满足（需要）",
+"shake":"v. 摇动；颤抖；震动；摆脱 n. 摇晃；颤抖；震动",
+"shame":"n. 羞耻；羞愧；耻辱；遗憾的事 v. 使羞愧；使蒙羞",
+"share":"v. 分享；分担；共有；共享 n. 份额；股份；一份",
+"she":"pron. 她；它（指雌性动物或拟人事物）",
+"should":"modal v. 应该；应当；万一；竟然会",
+"signal":"n. 信号；暗号；标志；信号灯 v. 发信号；标志着；示意",
+"silence":"n. 沉默；寂静；无声；缄默 v. 使安静；压制",
+"silent":"adj. 沉默的；寂静的；无声的；不发音的",
+"since":"conj. 自从；因为；既然 prep. 自……以来 adv. 此后",
+"single":"adj. 单一的；单个的；单身的；单人的 n. 单曲；单程票",
+"smartphone":"n. 智能手机",
+"smother":"v. 使窒息；覆盖；抑制；扑灭（火）",
+"snap":"v. 猛咬；折断；厉声说；拍照；发出啪的响声 n. 啪嗒声；快照；突然的",
+"sniff":"v. 嗅；闻；嗤之以鼻；抽鼻子 n. 嗅；鼻吸；轻蔑地哼",
+"sniffing":"n. 嗅；闻；嗤之以鼻（sniff 的现在分词/动名词）",
+"society":"n. 社会；社团；协会；交往；上流社会",
+"solitude":"n. 独处；孤独；隐居；清静",
+"some":"adj. 一些的；某个的；大约 pron. 一些；有些人 adv. 大约；有点",
+"son":"n. 儿子；男孩；孩子（长辈对晚辈的称呼）",
+"spark":"n. 火花；火星；闪现；一丝 v. 引发；激起；冒出火花",
+"sparkle":"n. 闪光；活力；闪烁 v. 闪耀；闪烁；生机勃勃",
+"speak":"v. 说话；讲话；发言；会说（某种语言）；表明",
+"special":"adj. 特别的；特殊的；专门的；特别受喜爱的 n. 特别节目；特价",
+"specialist":"n. 专家；专科医生 adj. 专业的；专门的",
+"specialize":"v. 专攻；专门研究；专营；特化",
+"specialized":"adj. 专门的；专科的；专业化的；特化的",
+"specialty":"n. 专业；专长；特长；特产；特色菜",
+"species":"n. 物种；种；种类（单复数同形）",
+"spirit":"n. 精神；心灵；灵魂；情绪；志气；烈酒",
+"st":"abbr. 圣（Saint）；街（Street）；（词典中）something/ sb 等缩写的一部分",
+"stage":"n. 阶段；舞台；时期；步骤 v. 上演；举办；发动",
+"step":"n. 步；步骤；台阶；措施 v. 迈步；踩；采取（step in 介入）",
+"sth":"abbr. 某事；某物（something 的缩写，词典中常作占位）",
+"stigma":"n. 污名；耻辱；烙印；羞耻感",
+"stigmatize":"v. 污名化；给……打上耻辱的烙印；指责",
+"still":"adv. 仍然；还；尽管如此；更 adj. 静止的；平静的 n. 寂静",
+"stimulate":"v. 刺激；激发；促进；鼓舞；使兴奋",
+"stimulating":"adj. 令人兴奋的；激发兴趣的；有刺激性的；鼓舞人心的",
+"stimulation":"n. 刺激；激励；兴奋（作用）",
+"stimulus":"n. 刺激（物）；促进因素；刺激源",
+"story":"n. 故事；叙述；报道；经历；情况",
+"strike":"v. 打击；撞击；罢工；突然想到；给人印象 n. 罢工；打击；袭击",
+"struggle":"v. 挣扎；奋斗；努力；艰难地进行 n. 斗争；挣扎；奋斗",
+"student":"n. 学生；学员；研究者",
+"study":"v. 学习；研究；仔细观察 n. 学习；研究；书房；学科",
+"successful":"adj. 成功的；有成就的；圆满的",
+"sufferer":"n. 患者；受苦者；受害者；受难者",
+"suffering":"n. 痛苦；苦难；折磨；疾苦",
+"suicide":"n. 自杀；自杀行为；自我毁灭",
+"such":"adj. 这样的；如此的；上述的 pron. 这样的；诸如此类",
+"system":"n. 系统；体系；制度；体制；方法",
+"tail":"n. 尾巴；尾部；追随者 v. 跟踪；尾随",
+"take":"v. 拿；取；带走；花费（时间）；采取；服用；乘坐",
+"task":"n. 任务；工作；作业；使命 v. 派给……任务",
+"technological":"adj. 技术的；科技的；工艺的",
+"technology":"n. 技术；科技；工艺；技术设备",
+"tell":"v. 告诉；讲述；吩咐；分辨；起作用",
+"ten":"num. 十；十个",
+"that":"pron. 那；那个 adj. 那个；那样的 conj. 那；……（引导从句） adv. 那么",
+"the":"art. 这；那；这些；那些（定冠词，表特指）",
+"their":"pron. 他们的；她们的；它们的",
+"them":"pron. 他们；她们；它们（宾格）",
+"themselves":"pron. 他们自己；她们自己；它们自己；亲自",
+"therapeutic":"adj. 治疗的；有疗效的；治疗性的；有助放松的",
+"therapist":"n. 治疗师；理疗师；心理治疗师；顾问",
+"therapy":"n. 治疗；疗法；心理治疗；理疗",
+"these":"pron. 这些 adj. 这些的",
+"they":"pron. 他们；她们；它们；人们",
+"think":"v. 想；认为；思考；打算；想起",
+"this":"pron. 这；这个 adj. 这个；本；这样的 adv. 这么",
+"those":"pron. 那些 adj. 那些的",
+"though":"conj. 虽然；尽管；即使 adv. 不过；然而",
+"thousand":"num. 千；千个 n. 成千上万（thousands of）",
+"three-week":"adj. 为期三周的；三周的",
+"through":"prep. 穿过；通过；凭借；自始至终 adv. 穿过；从头到尾",
+"thus":"adv. 因此；从而；这样；如此",
+"time":"n. 时间；次数；时代；时期 v. 为……计时；安排时间",
+"time-honored":"adj. 历史悠久的；由来已久的；久经考验的；受尊崇的",
+"to":"prep. 到；向；对于；给；到（某时）；（不定式符号）",
+"topic":"n. 话题；主题；题目；论题",
+"toward":"prep. 朝向；向；对于；接近；有助于",
+"towards":"prep. 朝向；向；对于；接近；有助于（= toward）",
+"tower":"n. 塔；塔楼；高楼；铁塔 v. 高耸；高于；耸立",
+"towering":"adj. 高耸的；高大的；杰出的；强烈的",
+"tragedy":"n. 悲剧；惨剧；灾难；不幸",
+"trail":"n. 小径；小路；踪迹；痕迹 v. 拖；拉；跟踪；落后于",
+"training":"n. 训练；培训；锻炼；培养",
+"trauma":"n. 创伤；精神创伤；外伤；痛苦经历",
+"traumatic":"adj. 创伤性的；造成精神创伤的；外伤的；痛苦的",
+"treatment":"n. 治疗；疗法；对待；处理；待遇",
+"true":"adj. 真实的；真正的；正确的；忠诚的",
+"truth":"n. 真相；事实；真理；真实性",
+"try":"v. 尝试；努力；试图；试用；审判 n. 尝试",
+"two-year":"adj. 为期两年的；两年的",
+"under":"prep. 在……下面；在……之下；未满；在……领导下；处于（某种状态）",
+"understand":"v. 理解；明白；懂得；得知；体谅",
+"understandable":"adj. 可理解的；合情合理的；情有可原的",
+"undertake":"v. 承担；从事；着手做；保证；同意",
+"undertaking":"n. 任务；事业；企业；承诺；保证",
+"unit":"n. 单元；单位；部件；部队；整体",
+"unwilling":"adj. 不愿意的；不情愿的；勉强的",
+"up":"adv. 向上；起来；完全；由小到大 prep. 沿着……向上；在……之上",
+"urge":"v. 敦促；催促；力劝；强烈主张 n. 冲动；强烈欲望；迫切要求",
+"urgency":"n. 紧迫（性）；紧急；迫切；催促",
+"urgent":"adj. 紧急的；迫切的；急迫的；催促的",
+"us":"pron. 我们（宾格）",
+"use":"v. 使用；利用；消耗；对待 n. 使用；用途；用处",
+"used":"adj. 用过的；旧的；习惯于（be used to）v. 使用（use 的过去式）",
+"utilitarian":"adj. 功利的；实用的；功利主义的 n. 功利主义者",
+"utility":"n. 实用（性）；效用；功用；公用事业",
+"utilize":"v. 利用；使用；动用",
+"valuable":"adj. 有价值的；宝贵的；贵重的；有用的",
+"value":"n. 价值；价值观；重要性；价格 v. 重视；珍视；估价",
+"void":"n. 空虚；空白；空白处；无效 adj. 空的；无效的；缺乏的",
+"volunteer":"n. 志愿者；自愿参加者 v. 自愿（做）；志愿；主动提出",
+"volunteering":"n. 志愿服务；志愿活动；义工服务",
+"vs":"abbr. 对；相对于；与……相对（versus）",
+"waldeinsamkeit":"n. 德语借词：林中独处的宁静；森林孤独感",
+"want":"v. 想要；希望；需要；缺少 n. 需要；缺乏；想要的东西",
+"wasteland":"n. 荒地；废墟；荒原；（喻）荒漠般的地方",
+"way":"n. 方式；方法；道路；方向；距离；习惯",
+"we":"pron. 我们",
+"weakness":"n. 软弱；弱点；缺点；虚弱；偏爱",
+"webber":"n. 人名：韦伯（姓氏，文中为 Nikki Webber Allen）",
+"week":"n. 周；星期；工作周",
+"well-preserved":"adj. 保存完好的；保养得好的",
+"well-rounded":"adj. 全面发展的；多才多艺的；面面俱到的",
+"whelm":"v. 淹没；压倒；覆盖（多用于 overwhelm）",
+"when":"conj. 当……时；一……就；虽然 adv. 何时；什么时候 pron. 什么时候",
+"which":"pron. 哪一个；哪几个；……的那个（关系代词）adj. 哪一个的",
+"who":"pron. 谁；……的人（关系代词）",
+"wilderness":"n. 荒野；荒地；旷野；荒无人烟的地区",
+"win":"v. 赢；获胜；赢得；争取到 n. 胜利",
+"wind":"n. 风；气息；风向 v. 蜿蜒；上发条；缠绕；使喘不过气",
+"with":"prep. 和……一起；带有；用；随着；关于；由于",
+"woman":"n. 女人；妇女；女性",
+"wonder":"n. 奇迹；惊奇；惊叹 v. 想知道；感到惊讶；怀疑",
+"word":"n. 单词；词；话语；消息；诺言；口信",
+"work":"v. 工作；起作用；运转；产生效果 n. 工作；作品；著作；工厂",
+"world":"n. 世界；地球；领域；世人；界",
+"would":"modal v. 将会；愿意；过去常常；可能会；就会",
+"wound":"n. 伤口；创伤；伤害 v. 伤害；使受伤（wind 的过去式亦可）",
+"xp":"abbr. 经验值（experience points，游戏化学习积分）",
+"year":"n. 年；年度；岁；学年；年级",
+"allen":"n. 人名：艾伦（姓氏，文中为 Nikki Webber Allen）",
+"hartle":"n. 人名：哈特尔（文中为 Dr. Hartle）",
+"july":"n. 七月（July）",
+"britain":"n. 英国；不列颠",
+"x":"n. 字母 X；未知数；（此处作占位）"
+};
+
+/* 词根词缀：钩子、词族里的构词部件 */
+const ETYM = {
+"dis":"前缀：分开；离开；否定（dis-）",
+"de":"前缀：去掉；向下；离开（de-）",
+"pre":"前缀：提前；在前（pre-）",
+"re":"前缀：回；再；向后（re-）",
+"pro":"前缀：向前；赞成；支持（pro-）",
+"im":"前缀：向内；进入；否定（im-）",
+"en":"前缀：使……；进入；在……之中（en-）",
+"di":"前缀：分开；离开；离（di-）",
+"com":"前缀：共同；一起；全（com-）",
+"con":"前缀：共同；一起；全（con-）",
+"mis":"前缀：错误；坏；否定（mis-）",
+"per":"前缀：自始至终；贯穿；完全（per-）",
+"cip":"词根：拿；抓；取（cap/cept/cip 同源）",
+"prehend":"词根：抓住；握（comprehend 全部抓住 → 理解）",
+"sist":"词根：站；立（persist 一直站着 → 坚持）",
+"tract":"词根：拉；拖（distract 把注意力拉走 → 分心）",
+"ject":"词根：投；扔（reject 扔回去 → 拒绝）",
+"plic":"词根：折；叠（implicate 折在里面 → 牵连、含义）",
+"hibit":"词根：拿住；握住（prohibit 挡住不让做 → 禁止）",
+"gnosis":"词根：知道；认识（diagnosis 分辨清楚 → 诊断）",
+"whelm":"词根：淹没；覆盖（overwhelm 盖过来 → 压倒）",
+"sus":"词根：生命；在下（助记：re + sus + cit + ation → 复苏）",
+"son":"词根：声音（resonate 声音回荡 → 共鸣；作单词时是“儿子”）",
+"citation":"构词助记：re（再）+ sus（生命）+ cit（唤起）+ ation → 复苏（citation 本义“传唤；引文”）",
+"edi":"词根：建筑；建造（edifice 大楼；edify 原义“建造”→ 教化）",
+"fice":"词根：做；制作（edi + fice → 造出来的大楼）",
+"ation":"后缀：名词（行为、过程、结果）",
+"ition":"后缀：名词（行为、状态、结果）",
+"ion":"后缀：名词（行为、状态、结果）",
+"ity":"后缀：名词（性质、状态）",
+"ize":"后缀：动词（使……；变成……）",
+"ized":"后缀：-ize 的过去式/过去分词；形容词（……化的）",
+"ial":"后缀：形容词（……的）",
+"ed":"后缀：过去式/过去分词；形容词（……的）",
+"ing":"后缀：现在分词/动名词；形容词（令人……的）",
+"er":"后缀：人/物；比较级（更……）",
+"ent":"后缀：形容词（……的）；名词（人/物）",
+"al":"后缀：形容词（……的）；名词（……的人/行为）",
+"ter":"词根：吓；恐吓（deter 助记：吓退）",
+"d":"后缀：-ed 的省略写法（加在以 e 结尾的词后，如 privilege + d → privileged）"
+};
+
+/* 不规则变化 → 原形 */
+const IRREG = {
+"am":"be","is":"be","are":"be","was":"be","were":"be","been":"be","being":"be",
+"had":"have","has":"have","did":"do","does":"do","done":"do",
+"went":"go","gone":"go","came":"come","became":"become",
+"took":"take","taken":"take","saw":"see","seen":"see","said":"say","made":"make","found":"find","given":"give","gave":"give",
+"got":"get","gotten":"get","kept":"keep","left":"leave","felt":"feel","thought":"think","knew":"know","known":"know",
+"laid":"lay","led":"lead","grew":"grow","grown":"grow","drove":"drive","driven":"drive","ate":"eat","eaten":"eat",
+"broke":"break","broken":"break","struck":"strike","built":"build","brought":"bring","held":"hold","told":"tell",
+"lost":"lose","meant":"mean","met":"meet","ran":"run","rose":"rise","risen":"rise","sat":"sit","spoke":"speak","spoken":"speak",
+"stole":"steal","stolen":"steal","won":"win","wrote":"write","written":"write","began":"begin","begun":"begin",
+"chose":"choose","chosen":"choose","drew":"draw","drawn":"draw","fell":"fall","fallen":"fall","sent":"send","paid":"pay",
+"keeps":"keep","takes":"take","makes":"make","comes":"come","gives":"give","becomes":"become","knows":"know"
+};
+
+/* 常见缩写与所有格 → 原形 + 说明 */
+const CONTR = {
+"couldn't":{base:"could", note:"缩写 = could not（不能）；could 是 can 的过去式"},
+"don't":{base:"do", note:"缩写 = do not（不）"},
+"doesn't":{base:"do", note:"缩写 = does not（不）；do 的第三人称单数否定"},
+"didn't":{base:"do", note:"缩写 = did not（没有）"},
+"it's":{base:"it", note:"缩写 = it is / it has（它是；它已经）"},
+"isn't":{base:"be", note:"缩写 = is not（不是）"},
+"aren't":{base:"be", note:"缩写 = are not（不是）"},
+"wasn't":{base:"be", note:"缩写 = was not（不是）"},
+"weren't":{base:"be", note:"缩写 = were not（不是）"},
+"can't":{base:"can", note:"缩写 = cannot（不能）"},
+"won't":{base:"will", note:"缩写 = will not（将不）"},
+"that's":{base:"that", note:"缩写 = that is（那是）"},
+"one's":{base:"one", note:"所有格：一个人的；某人的（one's own 自己的）"}
+};
+
+/* 专名显示（小写 key → 规范写法） */
+const PROPER = { london:"London", britain:"Britain", british:"British", american:"American", nikki:"Nikki", webber:"Webber", allen:"Allen", hartle:"Hartle", july:"July", olympics:"Olympics", cpr:"CPR", xp:"XP", waldeinsamkeit:"waldeinsamkeit" };
+
+const norm = s => String(s).toLowerCase().replace(/’/g, "'");
+
+function lemmaOf(base){
+  const tried = new Set();
+  const queue = [base];
+  while(queue.length){
+    const t = queue.shift();
+    if(tried.has(t)) continue;
+    tried.add(t);
+    if(t.length < 2) continue;
+    const cands = [];
+    if(t.endsWith("ies")) cands.push(t.slice(0,-3)+"y");
+    if(t.endsWith("ied")) cands.push(t.slice(0,-3)+"y");
+    if(t.endsWith("ily")) cands.push(t.slice(0,-3)+"y");
+    if(t.endsWith("ier")) cands.push(t.slice(0,-3)+"y");
+    if(t.endsWith("iest")) cands.push(t.slice(0,-4)+"y");
+    if(t.endsWith("s") && !t.endsWith("ss")) cands.push(t.slice(0,-1));
+    if(t.endsWith("es")) cands.push(t.slice(0,-2));
+    if(t.endsWith("ed")){
+      const st = t.slice(0,-2);
+      cands.push(st+"e", st);
+      if(st.length > 2 && st.at(-1) === st.at(-2)) cands.push(st.slice(0,-1));
+    }
+    if(t.endsWith("ing")){
+      const st = t.slice(0,-3);
+      cands.push(st+"e", st);
+      if(st.length > 2 && st.at(-1) === st.at(-2)) cands.push(st.slice(0,-1));
+    }
+    if(t.endsWith("ly")) cands.push(t.slice(0,-2));
+    if(t.endsWith("ness")) cands.push(t.slice(0,-4));
+    if(t.endsWith("ment")) cands.push(t.slice(0,-4));
+    if(t.endsWith("er")) cands.push(t.slice(0,-2));
+    if(t.endsWith("est")) cands.push(t.slice(0,-3));
+    for(const c of cands){
+      if(c.length < 2) continue;
+      if(DICT[c] !== undefined) return c;
+      if(IRREG[c]) return IRREG[c];
+      if(!tried.has(c) && c.length >= 3) queue.push(c);
+    }
+  }
+  return null;
+}
+
+const PLURAL_EXC = { diagnoses:"diagnosis", "overtakes":"overtake" };
+const ACRONYM_SKIP = /^[A-Z]$/;
+
+function resolveKey(raw, rootFirst){
+  const low = norm(raw);
+  if(!low || low === "n") return null;
+  if(CONTR[low]) return { key: CONTR[low].base, infl: CONTR[low].note, surface: low };
+  let base = low, infl = "";
+  if(low.length > 2 && low.endsWith("'s")){ base = low.slice(0,-2); infl = "所有格形式（……的）"; }
+  if(rootFirst && ETYM[base] !== undefined) return { key: base, etym: true, infl, surface: low };
+  if(DICT[base] !== undefined) return { key: base, infl: infl || "", exact: true, surface: low };
+  if(ETYM[base] !== undefined) return { key: base, etym: true, infl, surface: low };
+  if(IRREG[base]){
+    const k = IRREG[base];
+    return { key: k, infl: infl || ("不规则变化（原形 " + k + "）"), exact: false, surface: low };
+  }
+  if(PLURAL_EXC[base]){
+    const k = PLURAL_EXC[base];
+    return { key: k, infl: "不规则复数（单数 " + k + "）", exact: false, surface: low };
+  }
+  const k = lemmaOf(base);
+  if(k){
+    let note = infl;
+    if(!note){
+      if(base.endsWith("ing")) note = "现在分词 / 动名词形式";
+      else if(base.endsWith("ed")) note = "过去式 / 过去分词形式";
+      else if(base.endsWith("ly")) note = "副词形式";
+      else if(base.endsWith("ies") || base.endsWith("s")) note = "第三人称单数 / 复数形式";
+      else if(base.endsWith("er") || base.endsWith("est")) note = "比较级 / 最高级形式";
+      else note = "变形";
+    }
+    return { key: k, infl: note + "（原形 " + k + "）", exact: false, surface: low };
+  }
+  return null;
+}
+
+/* =====================================================================
+   基础工具
+   ===================================================================== */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shortZh = (w) => String(w.zh).split("（")[0];
+const getUnit = (id) => UNITS.find(u => u.id === id);
+const wordOf = (u, k) => u.words.find(w => w.k === k);
+const shuffleArr = (arr) => { const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function starsHTML(n){ let h=""; for(let i=0;i<3;i++) h += `<span class="star ${i<n?"on":""}">★</span>`; return h; }
+const unitStars = (s) => s===10 ? 3 : s>=8 ? 2 : s>=6 ? 1 : 0;
+function highlightEx(ex, word){
+  return wrapWords(ex, {mark: word, markCls: "ex-mark"});
+}
+function splitSentences(text){
+  const safe = text.replace(/\b(Dr|Mr|Mrs|Ms|St|Jr|Sr|vs|etc)\./g, "$1§");
+  return safe.split(/(?<=[.!?])\s+(?=[A-Z0-9“(‛"'])/).map(s => s.replace(/§/g, ".").trim()).filter(Boolean);
+}
+
+/* =====================================================================
+   点词查义：页面上任意英文单词都能点开看释义
+   ===================================================================== */
+const TOKEN_RE = /[A-Za-z]+(?:['’\-][A-Za-z]+)*/g;
+const escRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/* 把一段纯文本里的英文单词包成可点的 .w；词根词缀在 rootFirst 模式下优先按构词解释 */
+function wordSpanHTML(tok, opt){
+  if(/^[A-Z]$/.test(tok) && tok !== "I") return null;       // A / B 之类的占位字母不包
+  const info = resolveKey(tok, opt.rootFirst);
+  if(!info) return null;
+  let cls = "w";
+  if(opt.mark && norm(tok) === norm(opt.mark)) cls += " " + (opt.markCls || "mark-w");
+  return `<span class="${cls}" data-w="${esc(tok)}"${opt.rootFirst ? ' data-r="1"' : ""}>${esc(tok)}</span>`;
+}
+function wrapWords(text, opt){
+  if(text == null) return "";
+  const s = String(text);
+  if(!s) return "";
+  opt = opt || {};
+  let out = "", last = 0, m;
+  TOKEN_RE.lastIndex = 0;
+  while((m = TOKEN_RE.exec(s))){
+    const tok = m[0];
+    out += esc(s.slice(last, m.index));
+    last = m.index + tok.length;
+    let html = wordSpanHTML(tok, opt);
+    if(html === null && tok.indexOf("-") > 0){
+      html = tok.split("-").map(part => {
+        if(!part) return "";
+        if(/^[A-Z]$/.test(part) && part !== "I") return esc(part);
+        const sp = wordSpanHTML(part, opt);
+        return sp === null ? esc(part) : sp;
+      }).join("-");
+    }
+    out += html === null ? esc(tok) : html;
+  }
+  out += esc(s.slice(last));
+  return out;
+}
+
+function splitEntry(entry){
+  const m = String(entry).match(/^((?:modal\s+)?[a-z]+\.(?:\s*\/\s*[a-z]+\.)*)\s*(.*)$/);
+  if(m) return { pos: m[1], zh: m[2] };
+  return { pos: "", zh: String(entry) };
+}
+function splitEtym(entry){
+  const s = String(entry || ""), i = s.indexOf("：");
+  if(i > 0) return { label: s.slice(0, i), zh: s.slice(i + 1) };
+  return { label: "构词", zh: s };
+}
+
+/* 考点词索引：点击的任意词（含变形）都能反查到它对应的考点词 */
+const UNIT_ENTRIES = [];
+UNITS.forEach(u => u.words.forEach(w => {
+  const r = resolveKey(w.w) || { key: norm(w.w) };
+  UNIT_ENTRIES.push({ u, w, key: r.key, low: norm(w.w), ansIdx: u.answers.indexOf(w.k) });
+}));
+const UNIT_BY_LOW = new Map(), UNIT_BY_KEY = new Map();
+UNIT_ENTRIES.forEach(e => {
+  if(!UNIT_BY_LOW.has(e.low)) UNIT_BY_LOW.set(e.low, []);
+  UNIT_BY_LOW.get(e.low).push(e);
+  if(!UNIT_BY_KEY.has(e.key)) UNIT_BY_KEY.set(e.key, []);
+  UNIT_BY_KEY.get(e.key).push(e);
+});
+function pickEntry(list){
+  if(!list || !list.length) return null;
+  if(cur){ const same = list.find(e => e.u.id === cur.u.id); if(same) return same; }
+  return list[0];
+}
+function findUnitEntry(rawLow, key){
+  return pickEntry(UNIT_BY_LOW.get(rawLow)) || pickEntry(UNIT_BY_KEY.get(key));
+}
+
+/* 词族反查：点 fam 里的派生词，提示它属于哪个考点词 */
+let FAM_LINKS = null;
+function famLinks(key){
+  if(!FAM_LINKS){
+    FAM_LINKS = new Map();
+    UNIT_ENTRIES.forEach(e => {
+      const toks = String(e.w.fam || "").match(TOKEN_RE) || [];
+      toks.forEach(t => {
+        const r = resolveKey(t, true);
+        if(!r || r.key === e.key) return;
+        if(!FAM_LINKS.has(r.key)) FAM_LINKS.set(r.key, []);
+        const arr = FAM_LINKS.get(r.key);
+        if(!arr.some(x => x.w === e.w)) arr.push(e);
+      });
+    });
+  }
+  return (FAM_LINKS.get(key) || []).filter(e => e.key !== key).slice(0, 3);
+}
+
+function displayWordOf(raw, info){
+  const low = norm(raw);
+  if(CONTR[low]) return low;
+  if(info.key === "i") return "I";
+  if(info.etym) return PROPER[info.key] || info.key;
+  if(PROPER[info.key]) return PROPER[info.key];
+  return info.key;
+}
+function infoFromRaw(raw, rootFirst){
+  const info = resolveKey(raw, rootFirst);
+  if(info) return info;
+  const low = norm(raw);
+  return { key: low, infl: "", exact: true, surface: low, missing: true };
+}
+
+/* 找到点击词所在句，截取并以 <mark> 高亮 */
+function contextAround(text, raw){
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if(!clean) return "";
+  const low = clean.toLowerCase();
+  const info = resolveKey(raw) || { key: norm(raw) };
+  const cands = [norm(raw)];
+  if(info && info.key && cands.indexOf(info.key) < 0) cands.push(info.key);
+  let idx = -1, hit = "";
+  for(const c of cands){ const p = low.indexOf(c); if(p >= 0){ idx = p; hit = c; break; } }
+  if(idx < 0) return "";
+  const stopRe = /[.!?。！？；;]/;
+  let start = idx;
+  while(start > 0 && idx - start < 140 && !stopRe.test(clean[start - 1])) start--;
+  let end = idx + hit.length;
+  while(end < clean.length && end - idx < 185 && !stopRe.test(clean[end])) end++;
+  if(end < clean.length && /[.!?。！？]/.test(clean[end])) end++;
+  const snip = clean.slice(start, end).trim();
+  const lowSnip = snip.toLowerCase();
+  let hi = -1, hiLen = 0;
+  for(const c of cands){ const p = lowSnip.indexOf(c); if(p >= 0){ hi = p; hiLen = c.length; break; } }
+  let body;
+  if(hi >= 0){
+    const before = hi > 0 ? snip[hi - 1] : "";
+    const after = hi + hiLen < snip.length ? snip[hi + hiLen] : "";
+    const padL = before && !/[\s(\[“‘"']/.test(before) ? " " : "";
+    const padR = after && !/[\s)\]}”’"'.,;:!?！？。，；：、]/.test(after) ? " " : "";
+    body = esc(snip.slice(0, hi)) + padL + "<mark>" + esc(snip.slice(hi, hi + hiLen)) + "</mark>" + padR + esc(snip.slice(hi + hiLen));
+  }
+  else body = esc(snip);
+  return (start > 0 ? "…" : "") + body + (end < clean.length - 1 ? "…" : "");
+}
+function rawParaFor(el, wrapSel){
+  const p = el.closest("p"), wrap = el.closest(wrapSel);
+  if(!p || !wrap || !cur) return "";
+  const idx = Array.prototype.indexOf.call(wrap.children, p);
+  const raw = cur.u.paras[idx];
+  return raw ? raw.replace(/\{\{|\}\}/g, "") : "";
+}
+function contextBlockText(el){
+  if(el.closest(".raid-opt")){
+    const p = document.querySelector("#tabBody .raid-sentence p");
+    return p ? p.textContent : "";
+  }
+  if(el.closest(".chip")) return "";
+  if(el.closest(".wi-row, .ans-item, .mk-title, .di-head, .art-word, .uc-float, .lk-top, .lk-zh, .lk-links, .lk-form, .fb-colloc, .fb-fam, .lk-list")) return "";
+  /* 原文 / 全解里的词：用干净原文做语境（不带空号与序号） */
+  if(el.closest(".passage") || el.closest(".book-passage")) return rawParaFor(el, el.closest(".passage") ? ".passage" : ".book-passage");
+  const p = el.closest("p");
+  if(p) return p.textContent;
+  const blk = el.closest(".fb-block, .exp, .raid-sentence, .raid-fb, .story-text, .decoy-item, .mk-item, .sticker, .art-ex, .uc-tag, .uc-intro, .lk-blk, .lk-ctx");
+  return blk ? blk.textContent : "";
+}
+
+/* ---------- 词卡弹窗 ---------- */
+let lk = null;
+
+function ensureLookupRoot(){
+  let r = document.getElementById("lookupRoot");
+  if(r) return r;
+  r = document.createElement("div");
+  r.id = "lookupRoot";
+  r.addEventListener("click", e => {
+    const btn = e.target.closest ? e.target.closest("[data-lk-act]") : null;
+    if(!btn) return;
+    const act = btn.getAttribute("data-lk-act");
+    if(act === "close") closeLookup();
+    else if(act === "speak"){ if(lk) speak(lk.speak); }
+    else if(act === "star") toggleStar();
+    else if(act === "take") takeBlankBack();
+  });
+  document.body.appendChild(r);
+  return r;
+}
+function closeLookup(){
+  if(lk && lk.el && lk.el.isConnected) lk.el.classList.remove("w-on");
+  const r = document.getElementById("lookupRoot");
+  if(r) r.innerHTML = "";
+  lk = null;
+}
+function positionLookup(card, rect, sheet){
+  if(sheet){ card.style.left = card.style.top = card.style.width = ""; return; }
+  const vw = window.innerWidth, vh = window.innerHeight;
+  card.style.left = "0px"; card.style.top = "0px";
+  const cw = card.offsetWidth, ch = card.offsetHeight;
+  let x, y;
+  if(rect){
+    x = rect.left + rect.width / 2 - cw / 2;
+    y = rect.bottom + 10;
+    if(y + ch > vh - 12) y = rect.top - ch - 10;
+  } else {
+    x = (vw - cw) / 2;
+    y = Math.max(20, (vh - ch) / 2 - 30);
+  }
+  x = Math.max(12, Math.min(vw - cw - 12, x));
+  y = Math.max(12, Math.min(vh - ch - 12, y));
+  card.style.left = Math.round(x) + "px";
+  card.style.top = Math.round(y) + "px";
+}
+
+function ctxBlockHTML(ctxText, raw){
+  if(!ctxText) return "";
+  const snip = contextAround(ctxText, raw);
+  if(!snip) return "";
+  return `<div class="lk-ctx"><h5>语境 · 文中原句</h5><p>${snip}</p></div>`;
+}
+
+function showLookup(spec){
+  const raw = spec.raw;
+  if(!raw) return;
+  const rootFirst = !!spec.rootFirst;
+  const info = infoFromRaw(raw, rootFirst);
+  const rawLow = norm(raw);
+  const unitE = info.missing ? null : findUnitEntry(rawLow, info.key);
+  const root = ensureLookupRoot();
+  const starMap = store.starred || {};
+
+  let headHTML = "", bodyHTML = "", starKey = info.key, starWord = info.key, speakWord = info.key;
+
+  if(unitE){
+    const u = unitE.u, w = unitE.w;
+    const uShort = String(u.code).split(" · ")[0];
+    const role = unitE.ansIdx >= 0
+      ? `<span class="lk-tag">${esc(uShort)} · 原题第 ${unitE.ansIdx + 1} 空答案</span>`
+      : `<span class="lk-tag gold">${esc(uShort)} · 干扰项（换空后可能上场）</span>`;
+    let formHTML = "";
+    if(rawLow !== unitE.low){
+      formHTML = `<div class="lk-form">你点的是 <b>${esc(raw)}</b>${info.infl ? "（" + esc(info.infl) + "）" : ""}，本单元考点词是 <b>${esc(w.w)}</b>${unitE.ansIdx >= 0 ? "（第 " + (unitE.ansIdx + 1) + " 空答案）" : "（干扰项）"}</div>`;
+    } else if(CONTR[rawLow]){
+      formHTML = `<div class="lk-form">${esc(CONTR[rawLow].note)}</div>`;
+    }
+    const exHTML = (unitE.ansIdx >= 0 && w.ex) ? `<div class="lk-blk green"><h5>真题原句</h5><p>${highlightEx(w.ex, w.w)}</p></div>` : "";
+    const noteHTML = (unitE.ansIdx < 0 && w.note) ? `<div class="lk-blk gold"><h5>为什么原题没选它？</h5><p>${wrapWords(w.note, {rootFirst:true})}</p></div>` : "";
+    let ctxHTML = ctxBlockHTML(spec.ctxText, raw);
+    if(exHTML && ctxHTML){
+      /* 真题原句已经包含在原文里时，不再重复整段语境 */
+      const exPlain = String(w.ex).replace(/\.\.\.|…/g, "").replace(/\s+/g, " ").trim();
+      const rawPlain = String(spec.ctxText || "").replace(/\s+/g, " ");
+      if(exPlain && rawPlain.indexOf(exPlain) >= 0) ctxHTML = "";
+    }
+    headHTML = `
+      <div class="lk-top">
+        <div class="lk-eyebrow">考点词 · ${esc(u.code)} ${esc(u.emoji || "")} · ${esc(u.title)}</div>
+        <div class="lk-wordrow"><span class="lk-word">${esc(w.w)}</span><button class="lk-say" data-lk-act="speak" type="button" title="朗读" aria-label="朗读 ${esc(w.w)}">🔊</button><button class="lk-close" data-lk-act="close" type="button" aria-label="关闭">✕</button></div>
+        <div class="lk-meta"><span class="lk-ipa">${esc(w.ipa || "")}</span>${role}</div>
+      </div>`;
+    bodyHTML = `
+      <div class="lk-body">
+        <div class="lk-zh"><span class="lk-pos">${esc(w.pos || "")}</span><span>${esc(w.zh || "")}</span></div>
+        ${formHTML}
+        <div class="lk-blk"><h5>记忆钩子</h5><p>${wrapWords(w.hook || "", {rootFirst:true})}</p></div>
+        <div class="lk-blk lk-list"><h5>高频搭配</h5><p>${wrapWords(w.colloc || "")}</p></div>
+        <div class="lk-blk lk-list"><h5>词族 / 拓展</h5><p>${wrapWords(w.fam || "", {rootFirst:true})}</p></div>
+        ${exHTML}${noteHTML}
+        ${ctxHTML}
+      </div>`;
+    speakWord = w.w; starWord = w.w; starKey = info.key;
+  } else if(info.etym && !info.missing){
+    const e = splitEtym(ETYM[info.key]);
+    const label = displayWordOf(raw, info);
+    headHTML = `
+      <div class="lk-top">
+        <div class="lk-eyebrow">词根 · 词缀 · 构词零件</div>
+        <div class="lk-wordrow"><span class="lk-word">${esc(label)}</span><button class="lk-say" data-lk-act="speak" type="button" title="朗读" aria-label="朗读 ${esc(label)}">🔊</button><button class="lk-close" data-lk-act="close" type="button" aria-label="关闭">✕</button></div>
+        <div class="lk-meta"></div>
+      </div>`;
+    bodyHTML = `<div class="lk-body">
+        <div class="lk-zh"><span class="lk-pos blue">${esc(e.label)}</span><span>${esc(e.zh)}</span></div>
+        ${ctxBlockHTML(spec.ctxText, raw)}
+      </div>`;
+    speakWord = info.key; starWord = label; starKey = info.key;
+  } else {
+    const parsed = splitEntry(DICT[info.key] || "");
+    const label = displayWordOf(raw, info);
+    const formBits = [];
+    if(rawLow !== info.key || CONTR[rawLow]) formBits.push(`你点的是 <b>${esc(raw)}</b>`);
+    if(info.infl) formBits.push(esc(info.infl));
+    const links = famLinks(info.key);
+    const linkHTML = links.length ? `<div class="lk-links"><span>关联考点词</span>${links.map(e => `<span class="w lk-link" data-w="${esc(e.w.w)}">${esc(e.w.w)}</span>`).join("")}</div>` : "";
+    headHTML = `
+      <div class="lk-top">
+        <div class="lk-eyebrow">词典释义 · 文中任意词</div>
+        <div class="lk-wordrow"><span class="lk-word">${esc(label)}</span><button class="lk-say" data-lk-act="speak" type="button" title="朗读" aria-label="朗读 ${esc(label)}">🔊</button><button class="lk-close" data-lk-act="close" type="button" aria-label="关闭">✕</button></div>
+        <div class="lk-meta">${links.length ? `<span class="lk-tag gold">本单元词族里有它</span>` : ""}</div>
+      </div>`;
+    bodyHTML = `<div class="lk-body">
+        <div class="lk-zh">${parsed.pos ? `<span class="lk-pos blue">${esc(parsed.pos)}</span>` : ""}<span>${esc(parsed.zh || "暂无释义")}</span></div>
+        ${formBits.length ? `<div class="lk-form">${formBits.join(" · ")}</div>` : ""}
+        ${linkHTML}
+        ${ctxBlockHTML(spec.ctxText, raw)}
+      </div>`;
+    speakWord = info.key; starWord = label; starKey = info.key;
+  }
+
+  const starred = !!starMap[starKey];
+  const canTake = spec.blankIdx != null && cur && cur.tab === "cloze" && cur.cloze && !cur.cloze.submitted && cur.cloze.placed[spec.blankIdx];
+  const footHTML = `<div class="lk-foot">
+      <button class="lk-btn${starred ? " on" : ""}" data-lk-act="star" type="button">${starred ? "★ 已收藏" : "☆ 收藏"}</button>
+      ${canTake ? `<button class="lk-btn take" data-lk-act="take" type="button">↩ 取出这个词</button>` : ""}
+      <button class="lk-btn" data-lk-act="close" type="button">关闭</button>
+    </div>`;
+
+  if(lk && lk.el && lk.el.isConnected) lk.el.classList.remove("w-on");
+  root.innerHTML = `<div class="lk-card" role="dialog" aria-label="单词释义">${headHTML}${bodyHTML}${footHTML}</div>`;
+  const card = root.querySelector(".lk-card");
+  const sheet = window.innerWidth <= 640;
+  if(sheet) card.classList.add("sheet");
+  lk = { el: spec.anchorEl || null, raw, info, starKey, starWord, speak: speakWord, blankIdx: spec.blankIdx != null ? spec.blankIdx : null, rootFirst };
+  if(lk.el && lk.el.isConnected && lk.el.classList.contains("w")) lk.el.classList.add("w-on");
+  positionLookup(card, spec.rect || null, sheet);
+  requestAnimationFrame(() => { if(card.isConnected) card.classList.add("show"); });
+}
+
+function openLookup(el){
+  if(!el) return;
+  const raw = el.getAttribute("data-w") || (el.textContent || "").trim();
+  if(!raw) return;
+  const rect = el.getBoundingClientRect();
+  const rootFirst = el.getAttribute("data-r") === "1";
+  const ctxText = contextBlockText(el);
+  const b = el.getAttribute("data-blank");
+  const blankIdx = (b !== null && b !== "") ? +b : null;
+  showLookup({ raw, rootFirst, rect, ctxText, blankIdx, anchorEl: el });
+}
+function openLookupByStar(s){
+  if(!s) return;
+  const w = s.word || s.w;
+  if(!w) return;
+  showLookup({ raw: w, rootFirst: !!s.r, rect: null, ctxText: "", blankIdx: null, anchorEl: null });
+}
+
+function toggleStar(){
+  if(!lk) return;
+  const starred = store.starred || (store.starred = {});
+  const key = lk.starKey;
+  let on;
+  if(starred[key]){ delete starred[key]; on = false; toast("已从生词本移出"); }
+  else { starred[key] = { word: lk.starWord, key, t: Date.now(), r: lk.rootFirst ? 1 : 0 }; on = true; toast("已收藏到生词本 🔖"); }
+  save(); updateHeader();
+  const btn = document.querySelector('#lookupRoot [data-lk-act="star"]');
+  if(btn){ btn.classList.toggle("on", on); btn.textContent = on ? "★ 已收藏" : "☆ 收藏"; }
+  if(document.getElementById("mOverlay") && modalTab === "stars") renderModal();
+}
+function takeBlankBack(){
+  if(!lk || lk.blankIdx == null) return;
+  if(!cur || cur.tab !== "cloze" || cur.cloze.submitted) return;
+  const i = lk.blankIdx;
+  if(cur.cloze.placed[i] == null) return;
+  cur.cloze.placed[i] = null; cur.cloze.hintFor = null; cur.cloze.selected = null;
+  sfxFlip();
+  closeLookup();
+  renderTab();
+  toast(`第 ${i + 1} 空已取出，重新选词吧`);
+}
+
+function starItemInfo(s){
+  const w = s.word || s.w || "";
+  const info = resolveKey(w, !!s.r) || { key: norm(w) };
+  if(info.etym){
+    const e = splitEtym(ETYM[info.key] || "");
+    return { pos: e.label, zh: e.zh };
+  }
+  const parsed = splitEntry(DICT[info.key] || "");
+  return { pos: parsed.pos, zh: parsed.zh || "暂无释义" };
+}
+
+/* =====================================================================
+   持久化与音效
+   ===================================================================== */
+const KEY = "cilin-cloze-v1";
+function defaultStore(){ return {known:{}, clozeBest:{}, raidBest:{}, mistakes:{}, starred:{}, sound:true}; }
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return defaultStore();
+    const s = JSON.parse(raw);
+    return Object.assign(defaultStore(), s, {known:s.known||{}, clozeBest:s.clozeBest||{}, raidBest:s.raidBest||{}, mistakes:s.mistakes||{}, starred:s.starred||{}});
+  }catch(e){ return defaultStore(); }
+}
+let store = loadStore();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+function totalMastered(){ return UNITS.reduce((n,u)=> n + ((store.known[u.id]||[]).length), 0); }
+function addMistake(uid, k, noSave){
+  const key = uid + ":" + k;
+  if(!store.mistakes[key]) store.mistakes[key] = {u:uid, k, count:0};
+  store.mistakes[key].count += 1;
+  if(!noSave) save();
+}
+
+let audioCtx = null;
+function beep(freq, dur=0.12, type="sine", delay=0, vol=0.05){
+  if(!store.sound) return;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const t = audioCtx.currentTime + delay;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    o.connect(g); g.connect(audioCtx.destination);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.start(t); o.stop(t + dur + 0.03);
+  }catch(e){}
+}
+const sfxOk   = () => { beep(660,.1,"sine",0,.05); beep(880,.14,"sine",.08,.05); };
+const sfxBad  = () => { beep(190,.16,"sawtooth",0,.035); beep(130,.2,"sawtooth",.1,.03); };
+const sfxFlip = () => { beep(430,.05,"triangle",0,.03); };
+const sfxWin  = () => { [523,659,784,1047].forEach((f,i)=> beep(f,.16,"triangle", i*0.09, .05)); };
+
+let toastTimer = null;
+function toast(msg){
+  const t = $("#toast"); if(!t) return;
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove("show"), 2400);
+}
+function speak(word){
+  if(!("speechSynthesis" in window)){ toast("当前浏览器不支持朗读"); return; }
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = "en-US"; u.rate = .88;
+    window.speechSynthesis.speak(u);
+  }catch(e){ toast("朗读没成功，再点一次试试"); }
+}
+
+/* ---------- 彩带 ---------- */
+let fxParticles = [], fxRunning = false;
+function confetti(colors){
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = $("#fx"); if(!c) return;
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const palette = colors || ["#E9A23B","#2E7D55","#E06A7A","#4C5FC7","#F3C06C"];
+  for(let i=0;i<130;i++){
+    fxParticles.push({
+      x: window.innerWidth/2 + (Math.random()-.5)*240,
+      y: window.innerHeight*0.34 + (Math.random()-.5)*50,
+      vx: (Math.random()-.5)*13, vy: -(Math.random()*11+4),
+      g: 0.34, rot: Math.random()*6.28, vr: (Math.random()-.5)*0.34,
+      w: 6 + Math.random()*8, h: 4 + Math.random()*6,
+      color: palette[Math.floor(Math.random()*palette.length)],
+      life: 1, shape: Math.random() < .38 ? "circle" : "rect"
+    });
+  }
+  if(!fxRunning){ fxRunning = true; requestAnimationFrame(fxTick); }
+}
+function fxTick(){
+  const c = $("#fx"), ctx = c.getContext("2d");
+  ctx.clearRect(0,0,c.width,c.height);
+  fxParticles.forEach(p=>{ p.vy += p.g; p.x += p.vx; p.y += p.vy; p.vx *= .995; p.rot += p.vr; p.life -= .0055; });
+  fxParticles = fxParticles.filter(p=> p.life > 0 && p.y < c.height + 50);
+  fxParticles.forEach(p=>{
+    ctx.save(); ctx.globalAlpha = Math.max(0, p.life);
+    ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color;
+    if(p.shape === "circle"){ ctx.beginPath(); ctx.arc(0,0,p.w/2,0,Math.PI*2); ctx.fill(); }
+    else ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+    ctx.restore();
+  });
+  if(fxParticles.length){ requestAnimationFrame(fxTick); }
+  else { fxRunning = false; ctx.clearRect(0,0,c.width,c.height); }
+}
+
+/* =====================================================================
+   全局状态
+   ===================================================================== */
+let cur = null; // 当前打开的单元
+
+function updateHeader(){
+  const xp = totalMastered()*2 + UNITS.reduce((s,u)=> s + (store.clozeBest[u.id]||0)*3 + (store.raidBest[u.id]||0)*2, 0);
+  $("#xpVal").textContent = xp;
+  $("#mistakeCount").textContent = Object.keys(store.mistakes).length;
+  const nStar = Object.keys(store.starred || {}).length;
+  const scEl = $("#starCount");
+  if(scEl){ scEl.textContent = nStar; scEl.classList.toggle("zero", nStar === 0); }
+  const sb = $("#soundBtn");
+  sb.textContent = store.sound ? "🔊" : "🔇";
+  sb.classList.toggle("muted", !store.sound);
+}
+
+/* =====================================================================
+   首页
+   ===================================================================== */
+function unitCardHTML(u){
+  const m = (store.known[u.id]||[]).length;
+  const cb = store.clozeBest[u.id]||0, rb = store.raidBest[u.id]||0;
+  return `
+  <article class="unit-card" data-open="${u.id}" style="--u:${u.color};--u2:${u.color2};--u-soft:${u.soft};--u-ink:${u.ink}" tabindex="0" role="button" aria-label="进入 ${u.title}">
+    <div class="uc-banner">
+      <div class="uc-left"><div class="uc-emoji">${u.emoji}</div><div class="uc-code">${u.code}</div></div>
+      <div class="uc-stars" title="原文填空最佳 ${cb}/10">${starsHTML(unitStars(cb))}</div>
+      <span class="uc-float">${wrapWords(u.ghost, {rootFirst:true})}</span>
+    </div>
+    <div class="uc-body">
+      <h3>${u.title}</h3>
+      <div class="uc-tag">${wrapWords(u.tag)}</div>
+      <p class="uc-intro">${wrapWords(u.intro)}</p>
+      <div class="uc-metrics">
+        <div><span>词卡掌握</span><b>${m}<small>/15</small></b></div>
+        <div><span>原文最佳</span><b>${cb}<small>/10</small></b></div>
+        <div><span>换空最佳</span><b>${rb}<small>/10</small></b></div>
+      </div>
+      <div class="uc-progress"><i style="width:${Math.round(m/15*100)}%"></i></div>
+      <span class="uc-btn">进入${u.code.split(" · ")[0]} <span>→</span></span>
+    </div>
+  </article>`;
+}
+
+function renderHome(){
+  cur = null;
+  const mastered = totalMastered();
+  const pct = Math.round(mastered/60*100);
+  const cleared = UNITS.filter(u => (store.clozeBest[u.id]||0) === 10).length;
+  $("#app").innerHTML = `
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot"></span> 考试情报：原文不变 · 空会漂移</div>
+      <h1>背字母会翻车，<br><span class="hl">懂语境</span>才通关。</h1>
+      <p class="lede">四篇原文、六十个考纲词。原题那 10 个空只是出题人的选择——把词义、搭配和上下文逻辑吃透，空挖在哪儿都不怕。</p>
+      <div class="hero-metrics">
+        <div><b>60</b><span>个考纲词</span></div>
+        <div><b>40</b><span>个原题空</span></div>
+        <div><b>4</b><span>篇不变原文</span></div>
+      </div>
+      <div class="overall">
+        <div class="overall-top"><span>你的通关进度 · 词卡掌握 <b>${mastered}/60</b></span><span>原文满贯 <b>${cleared}/4</b> 篇</span></div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+      </div>
+      <div class="hero-cta">
+        <button class="btn primary big" id="startU1">从 Unit 1 开始 →</button>
+        <button class="btn ghost big" id="startClozeU1">先来一篇原文填空</button>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="art-back"></div>
+      <div class="art-front">
+        <span class="art-tag">Unit 1 · 答案词 第 10 空</span>
+        <div class="art-word"><span class="w" data-w="discipline">discipline</span></div>
+        <div class="art-ipa">/ˈdɪsəplɪn/ · n. / v.</div>
+        <div class="art-zh">纪律；自律；学科</div>
+        <div class="art-ex">${wrapWords("we need the discipline to have a balanced use of technology", {mark:"discipline", markCls:"art-em"})}</div>
+      </div>
+      <span class="sticker s1">${wrapWords("sniff at · 嗤之以鼻")}</span>
+      <span class="sticker s2">${wrapWords("step in · 介入")}</span>
+      <span class="sticker s3">${wrapWords("dismiss A as B")}</span>
+      <span class="sticker s4">${wrapWords("a lasting edifice")}</span>
+    </div>
+  </section>
+
+  <section class="units">
+    <div class="sec-head">
+      <div><h2>选一座岛，开始刷词</h2><p>每一关 = 15 个考纲词 + 1 篇真题原文 + 10 个原题空</p></div>
+      <div class="legend"><span class="lg"><i class="lg-dot ok"></i>原题答案词</span><span class="lg"><i class="lg-dot decoy"></i>干扰项也要记，换空后可能上场</span></div>
+    </div>
+    <div class="unit-grid">${UNITS.map(unitCardHTML).join("")}</div>
+  </section>
+
+  <section class="how-grid">
+    <div class="how-card"><div class="how-ico">🃏</div><div><h4>先翻词卡：连干扰项一起记</h4><p>正面的词先想词义，翻面看“记忆钩子 + 搭配 + 词族”。不熟的词点“还不熟”，回头集中复习。</p></div></div>
+    <div class="how-card"><div class="how-ico">📝</div><div><h4>再做原文：重点看解析里的线索词</h4><p>选词前先找并列、转折、同义复现、固定搭配。错了不要紧，解析会告诉你“为什么是它、为什么不是它”。</p></div></div>
+    <div class="how-card"><div class="how-ico">🎲</div><div><h4>最后换空突袭：把原文背成肌肉记忆</h4><p>每轮随机挖掉 10 个实词，原来的空不一定还在。能接住，才算真正拿捏了这篇原文。</p></div></div>
+  </section>
+  <div class="home-foot">共 4 篇 · 60 词 · 40 空 · 学习进度只保存在本机浏览器，换设备不同步</div>
+  `;
+  bindHome();
+  updateHeader();
+  window.scrollTo(0,0);
+}
+function bindHome(){
+  $$(".unit-card").forEach(card=>{
+    card.addEventListener("click", ()=> openUnit(card.dataset.open, "cards"));
+    card.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openUnit(card.dataset.open, "cards"); }});
+  });
+  const a = $("#startU1"), b = $("#startClozeU1");
+  if(a) a.addEventListener("click", ()=> openUnit("u1","cards"));
+  if(b) b.addEventListener("click", ()=> openUnit("u1","cloze"));
+}
+
+/* =====================================================================
+   单元外壳 / 标签切换
+   ===================================================================== */
+function makeCloze(u, shuffle){
+  const keys = u.words.map(w=>w.k);
+  return {
+    perm: shuffle ? shuffleArr(keys) : keys.slice(),
+    shuffle: !!shuffle,
+    placed: Array(10).fill(null),
+    submitted: false,
+    results: null,
+    selected: null,
+    hintFor: null
+  };
+}
+function makeRaidIdle(){ return {phase:"idle", questions:[], idx:0, score:0, streak:0, bestStreak:0, selected:null, answered:false, marks:[]}; }
+
+function openUnit(id, tab="cards"){
+  const u = getUnit(id); if(!u) return;
+  cur = {
+    u, tab,
+    cards: {order: u.words.map(w=>w.k), idx:0, flipped:false},
+    cloze: makeCloze(u, false),
+    raid: makeRaidIdle()
+  };
+  const best = store.clozeBest[u.id]||0;
+  $("#app").innerHTML = `
+  <section class="unit-view" style="--accent:${u.color};--accent2:${u.color2};--accent-soft:${u.soft};--accent-ink:${u.ink}">
+    <div class="unit-head">
+      <button class="back-btn" id="backBtn" type="button">← 全部单元</button>
+      <div class="uh-main">
+        <div class="uh-emoji">${u.emoji}</div>
+        <div class="uh-text">
+          <div class="uh-code">${u.code} <span class="uh-pill">15 词 · 10 空</span></div>
+          <h2>${u.title}</h2>
+          <p>${wrapWords(u.intro)}</p>
+        </div>
+        <div class="uh-best"><div class="uh-stars">${starsHTML(unitStars(best))}</div><small>原文最佳 ${best}/10</small></div>
+      </div>
+    </div>
+    <nav class="subnav" id="subnav" role="tablist" aria-label="练习模式">
+      ${TABS.map(t=>`<button class="tab-btn ${t.id===tab?"active":""}" data-tab="${t.id}" role="tab" aria-selected="${t.id===tab}" type="button">${t.label}</button>`).join("")}
+    </nav>
+    <div id="tabBody"></div>
+  </section>`;
+  $("#backBtn").addEventListener("click", renderHome);
+  $$(".tab-btn").forEach(btn=> btn.addEventListener("click", ()=> setTab(btn.dataset.tab)));
+  renderTab();
+  updateHeader();
+  window.scrollTo(0,0);
+}
+function renderTab(){
+  if(!cur) return;
+  const t = cur.tab;
+  if(t === "cards") renderCards();
+  else if(t === "cloze") renderCloze();
+  else if(t === "raid") renderRaid();
+  else if(t === "story") renderStory();
+  else if(t === "book") renderBook();
+}
+function setTab(tab){
+  if(!cur) return;
+  cur.tab = tab;
+  $$(".tab-btn").forEach(b=>{ const on = b.dataset.tab === tab; b.classList.toggle("active", on); b.setAttribute("aria-selected", on); });
+  renderTab();
+  const nav = $("#subnav");
+  if(nav){
+    const y = nav.getBoundingClientRect().top + window.scrollY - 82;
+    if(window.scrollY > y) window.scrollTo({top: Math.max(0,y), behavior:"smooth"});
+  }
+}
+function refreshUnitBest(){
+  const el = $(".uh-best"); if(!el || !cur) return;
+  const best = store.clozeBest[cur.u.id]||0;
+  el.innerHTML = `<div class="uh-stars">${starsHTML(unitStars(best))}</div><small>原文最佳 ${best}/10</small>`;
+}
+
+/* =====================================================================
+   词卡
+   ===================================================================== */
+function renderCards(){
+  const u = cur.u, st = cur.cards;
+  const key = st.order[st.idx];
+  const w = wordOf(u, key);
+  const known = store.known[u.id] || [];
+  const ai = u.answers.indexOf(key);
+  const role = ai >= 0 ? `<span class="fc-role ans">原题第 ${ai+1} 空答案</span>` : `<span class="fc-role decoy" title="原题未设空，但换空后可能被考到">干扰项</span>`;
+  const nKnown = known.length;
+  const pct = Math.round(nKnown/15*100);
+  $("#tabBody").innerHTML = `
+  <div class="panel cards-panel">
+    <div class="fc-top">
+      <div class="fc-progress">
+        <div class="fcp-label"><span><b>已掌握 ${nKnown}</b> / 15</span>${known.includes(key)?'<span class="chip-known">当前这张已掌握 ✓</span>':''}</div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+      </div>
+      <div class="fc-tools">
+        <button class="mini-btn" id="fcShuffle" type="button">🔀 洗牌</button>
+        <button class="mini-btn" id="fcReview" type="button">🎯 复习没记住的（${15-nKnown}）</button>
+      </div>
+    </div>
+    <div class="fc-wrap">
+      <div class="fc-stage">
+        <div class="fc-card ${st.flipped?"flipped":""}" id="fcCard" tabindex="0" role="button" aria-label="点击卡片翻面">
+          <div class="fc-face fc-front">
+            <button class="speak-btn" data-speak="${esc(w.w)}" type="button" title="朗读" aria-label="朗读 ${esc(w.w)}">🔊</button>
+            <div class="fc-corner"><span class="fc-letter">${w.k}</span>${role}</div>
+            <div class="fc-word">${esc(w.w)}</div>
+            <div class="fc-ipa">${esc(w.ipa)}</div>
+            <div class="fc-pos">${esc(w.pos)}</div>
+            <div class="fc-tap">点击卡片翻面 · 看词义和钩子</div>
+          </div>
+          <div class="fc-face fc-back">
+            <button class="speak-btn" data-speak="${esc(w.w)}" type="button" title="朗读" aria-label="朗读 ${esc(w.w)}">🔊</button>
+            <div class="fb-head"><span class="fb-word w" data-w="${esc(w.w)}">${esc(w.w)}</span><span class="fb-ipa">${esc(w.ipa)}</span></div>
+            <div class="fb-zh"><span class="pos-pill">${esc(w.pos)}</span>${esc(w.zh)}</div>
+            <div class="fb-block fb-hook"><h4>记忆钩子</h4><p>${wrapWords(w.hook, {rootFirst:true})}</p></div>
+            <div class="fb-two">
+              <div class="fb-block fb-colloc"><h4>高频搭配</h4><p>${wrapWords(w.colloc)}</p></div>
+              <div class="fb-block fb-fam"><h4>词族 / 拓展</h4><p>${wrapWords(w.fam, {rootFirst:true})}</p></div>
+            </div>
+            ${ai >= 0 && w.ex ? `<div class="fb-block fb-ex"><h4>真题原句</h4><p>${highlightEx(w.ex, w.w)}</p></div>` : ""}
+            ${ai < 0 ? `<div class="fb-block fb-note"><h4>为什么原题没选它？</h4><p>${wrapWords(w.note||"", {rootFirst:true})}</p></div>` : ""}
+          </div>
+        </div>
+      </div>
+      <div class="fc-nav">
+        <button class="mini-btn" id="fcPrev" type="button">← 上一张</button>
+        <span class="fc-count">${st.idx+1} / ${st.order.length}</span>
+        <button class="mini-btn" id="fcNext" type="button">下一张 →</button>
+      </div>
+      <div class="fc-mark">
+        <button class="btn soft" id="fcUnknown" type="button">还不熟</button>
+        <button class="btn primary" id="fcKnown" type="button">记住了 ✓</button>
+      </div>
+    </div>
+  </div>`;
+  bindCards(w, key);
+}
+function bindCards(w, key){
+  const u = cur.u;
+  const card = $("#fcCard");
+  const flip = () => { cur.cards.flipped = !cur.cards.flipped; card.classList.toggle("flipped"); sfxFlip(); };
+  card.addEventListener("click", e=>{ if(e.target.closest(".speak-btn")) return; flip(); });
+  card.addEventListener("keydown", e=>{ if(e.target !== card) return; if(e.key===" "||e.key==="Enter"){ e.preventDefault(); flip(); }});
+  $$(".speak-btn").forEach(b=> b.addEventListener("click", e=>{ e.stopPropagation(); speak(b.dataset.speak); }));
+  const prev = $("#fcPrev"), next = $("#fcNext");
+  prev.addEventListener("click", ()=>{ const len = cur.cards.order.length; cur.cards.idx = (cur.cards.idx - 1 + len) % len; cur.cards.flipped = false; sfxFlip(); renderTab(); });
+  next.addEventListener("click", ()=>{ const len = cur.cards.order.length; cur.cards.idx = (cur.cards.idx + 1) % len; cur.cards.flipped = false; sfxFlip(); renderTab(); });
+  $("#fcShuffle").addEventListener("click", ()=>{ cur.cards.order = shuffleArr(cur.cards.order); cur.cards.idx = 0; cur.cards.flipped = false; renderTab(); toast("已洗牌，换换脑子 🔀"); });
+  $("#fcReview").addEventListener("click", ()=>{
+    const known = store.known[u.id] || [];
+    const left = u.words.filter(x=> !known.includes(x.k)).map(x=>x.k);
+    if(!left.length){ toast("15 个词全都掌握了，直接去闯关吧 🎉"); return; }
+    cur.cards.order = shuffleArr(left); cur.cards.idx = 0; cur.cards.flipped = false; renderTab(); toast(`只练没记住的 ${left.length} 张，冲！`);
+  });
+  $("#fcKnown").addEventListener("click", ()=>{
+    const arr = store.known[u.id] || (store.known[u.id] = []);
+    const before = arr.length === 15;
+    if(!arr.includes(key)) arr.push(key);
+    save();
+    const after = arr.length === 15;
+    if(!before && after){ sfxWin(); confetti([u.color, u.color2, "#E9A23B", "#fff"]); toast("🎉 本单元 15 个词全部掌握！"); }
+    else { sfxOk(); toast("+1 已掌握，继续！"); }
+    advanceCard();
+  });
+  $("#fcUnknown").addEventListener("click", ()=>{
+    const arr = store.known[u.id] || [];
+    const i = arr.indexOf(key);
+    if(i >= 0){ arr.splice(i,1); save(); }
+    toast("没关系，等下再回来盘它");
+    advanceCard();
+  });
+}
+function advanceCard(){
+  const len = cur.cards.order.length;
+  cur.cards.idx = (cur.cards.idx + 1) % len;
+  cur.cards.flipped = false;
+  updateHeader();
+  renderTab();
+}
+
+/* =====================================================================
+   原文填空
+   ===================================================================== */
+function labelOf(c, k){ return String.fromCharCode(65 + c.perm.indexOf(k)); }
+
+function clozePassageHTML(c, u){
+  let bi = 0;
+  return u.paras.map(p=>{
+    let out = "", last = 0, m;
+    const re = /\{\{([a-zA-Z-]+)\}\}/g;
+    while((m = re.exec(p))){
+      out += wrapWords(p.slice(last, m.index));
+      out += blankHTML(c, bi);
+      bi++;
+      last = m.index + m[0].length;
+    }
+    out += wrapWords(p.slice(last));
+    return `<p>${out}</p>`;
+  }).join("");
+}
+function blankHTML(c, i){
+  const key = c.placed[i];
+  let cls = "blank";
+  if(key){ cls += " filled"; if(c.submitted) cls += c.results[i] ? " ok" : " bad"; }
+  else cls += " empty";
+  if(c.submitted) cls += " locked";
+  const w = key ? wordOf(cur.u, key) : null;
+  const val = w
+    ? `<span class="bl-let">${labelOf(c, key)} · </span><span class="w" data-w="${esc(w.w)}" data-blank="${i}">${esc(w.w)}</span>`
+    : `选词`;
+  const mark = c.submitted ? `<span class="mark">${c.results[i] ? "✓" : "✕"}</span>` : "";
+  const title = c.submitted ? "点单词查释义" : (key ? "点单词查释义 · 点空白处取出" : "点空格看提示");
+  return `<span class="${cls}" data-i="${i}" role="button" tabindex="0" title="${title}" aria-label="第 ${i+1} 空 ${w ? esc(w.w) : "未填"}"><span class="num">${i+1}</span><span class="val">${val}</span>${mark}</span>`;
+}
+
+function renderCloze(){
+  const u = cur.u, c = cur.cloze;
+  const filled = c.placed.filter(Boolean).length;
+  const used = new Set(c.placed.filter(Boolean));
+  const bank = c.perm.map((k, i)=>{
+    const w = wordOf(u, k);
+    const label = String.fromCharCode(65 + i);
+    const cls = ["chip"];
+    if(used.has(k)) cls.push("used");
+    if(c.selected === k) cls.push("selected");
+    if(c.submitted) cls.push("locked");
+    const dis = used.has(k) || c.submitted;
+    return `<button class="${cls.join(" ")}" data-k="${k}" type="button" aria-disabled="${dis}"><span class="chip-letter">${label}</span><span class="chip-word">${esc(w.w)}</span><span class="chip-peek lk-tap" data-w="${esc(w.w)}" title="查词义（不算作答）" aria-label="查 ${esc(w.w)} 的词义">?</span></button>`;
+  }).join("");
+  let hint = "";
+  if(!c.submitted && c.hintFor !== null && !c.placed[c.hintFor]){
+    const hw = wordOf(u, u.answers[c.hintFor]);
+    hint = `<div class="hint-bar">💡 第 ${c.hintFor+1} 空提示：<b>${esc(hw.pos)}</b> ${esc(shortZh(hw))}<span class="hint-tip">选好词后点这个空格放入；点已填的单词可查释义，在弹窗里取出。</span></div>`;
+  }
+  let banner = "";
+  if(c.submitted){
+    const score = c.results.filter(Boolean).length;
+    const title = score === 10 ? "🏆 满贯通关！" : score >= 8 ? "🔥 稳了，就差临门一脚！" : score >= 5 ? "💪 及格线以上，再刷一遍更稳。" : "🌱 别慌，错词已收进错词本，回头翻翻词卡。";
+    const sub = score === 10 ? "原文被你完全拿下，字母怎么打乱都不怕。" : (score >= 8 ? `错 ${10-score} 空，看看下面解析里的“线索词”，再战一轮就满贯。` : `答错 ${10-score} 空，已记入错词本；解析里藏着每空的破题线索。`);
+    banner = `<div class="result-banner ${score===10?"perfect":""}">
+      <div class="rb-score"><b>${score}</b><span>/10</span></div>
+      <div class="rb-text"><h3>${title}</h3><p>${sub}</p></div>
+      <div class="rb-actions"><button class="btn soft" id="clozeAgain" type="button">再来一次</button><button class="btn primary" id="roleToRaid" type="button">去换空突袭 →</button></div>
+    </div>`;
+  }
+  let expHTML = "";
+  if(c.submitted){
+    expHTML = `<div class="explains"><h3 class="sub-h">逐空解析 <small>线索词 + 为什么选它 + 干扰项为什么不行</small></h3>` +
+      u.answers.map((k, i)=>{
+        const w = wordOf(u, k), ok = c.results[i];
+        return `<div class="exp ${ok?"":"bad"}">
+          <div class="exp-head"><span class="exp-no">${i+1}</span><span class="exp-status">${ok?"✓":"✗"}</span><span class="exp-word"><span class="exp-let">${labelOf(c,k)} · </span><span class="w" data-w="${esc(w.w)}">${esc(w.w)}</span></span><span class="exp-zh">${esc(w.pos)} ${esc(shortZh(w))}</span></div>
+          <p>${wrapWords(u.explains[i])}</p>
+        </div>`;
+      }).join("") + `</div>`;
+  }
+  const selText = c.submitted
+    ? "已提交 · 下方查看逐空解析"
+    : c.selected
+      ? `已选 <b class="ct-sel">${labelOf(c, c.selected)} · ${esc(wordOf(u, c.selected).w)}</b>，点一个空格放进去`
+      : "先点词库选词，再点空格放入；点文中任意单词可查词义";
+  const prevBankScroll = (document.querySelector("#tabBody .bank-list") || {}).scrollLeft || 0;
+  $("#tabBody").innerHTML = `
+  <div class="panel cloze-panel">
+    ${banner}
+    <div class="cloze-toolbar">
+      <div class="ct-left"><span>已填 <b>${filled}</b> / 10</span><span class="ct-sep"></span><span>${selText}</span></div>
+      <label class="switch" title="打乱 A–O 的字母顺序，专治背答案字母"><input type="checkbox" id="shuffleChk" ${c.shuffle?"checked":""} ${c.submitted?"disabled":""}><span>🎲 打乱选项字母</span></label>
+    </div>
+    ${hint}
+    <div class="cloze-grid ${c.submitted?"locked":""}">
+      <div class="passage-wrap">
+        <div class="look-hint"><b>🔍 点任意单词查词义</b></div>
+        <div class="passage">${clozePassageHTML(c, u)}</div>
+        ${c.submitted ? "" : `<div class="cloze-actions"><button class="btn primary big" id="submitCloze" type="button">提交答案</button><button class="btn ghost" id="resetCloze" type="button">重置</button></div>`}
+      </div>
+      <aside class="bank">
+        <div class="bank-head"><span class="word-bank"><span class="w" data-w="WORD">WORD</span> <span class="w" data-w="BANK">BANK</span> · 词库</span><small>${c.submitted ? "已锁定" : "点击选词 · ? 查词"}</small></div>
+        <div class="bank-list">${bank}</div>
+      </aside>
+    </div>
+    ${expHTML}
+  </div>`;
+  const newBankList = document.querySelector("#tabBody .bank-list");
+  if(newBankList && prevBankScroll) newBankList.scrollLeft = prevBankScroll;
+  bindCloze();
+}
+
+function bindCloze(){
+  const u = cur.u, c = cur.cloze;
+  $$("#tabBody .chip").forEach(btn=> btn.addEventListener("click", ()=>{
+    if(c.submitted) return;
+    const k = btn.dataset.k;
+    if(c.placed.includes(k)) return;
+    c.selected = c.selected === k ? null : k;
+    c.hintFor = null;
+    renderTab();
+  }));
+  $$("#tabBody .blank").forEach(b=>{
+    const act = ()=>{
+      if(c.submitted) return;
+      const i = +b.dataset.i;
+      if(c.selected){
+        c.placed[i] = c.selected; c.selected = null; c.hintFor = null; sfxFlip();
+      } else if(c.placed[i]){
+        c.placed[i] = null; c.hintFor = null;
+      } else {
+        const on = c.hintFor !== i;
+        c.hintFor = on ? i : null;
+        if(on){ const hw = wordOf(u, u.answers[i]); toast(`💡 第 ${i+1} 空提示：${hw.pos} ${shortZh(hw)}`); }
+      }
+      renderTab();
+    };
+    b.addEventListener("click", act);
+    b.addEventListener("keydown", e=>{ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); act(); }});
+  });
+  const chk = $("#shuffleChk");
+  if(chk) chk.addEventListener("change", ()=>{
+    if(c.submitted){ chk.checked = !chk.checked; return; }
+    cur.cloze = makeCloze(u, chk.checked);
+    renderTab();
+    toast(chk.checked ? "已打乱字母顺序，背字母这招失效了 😏" : "已恢复原题字母顺序");
+  });
+  const sub = $("#submitCloze");
+  if(sub) sub.addEventListener("click", submitCloze);
+  const rst = $("#resetCloze");
+  if(rst) rst.addEventListener("click", ()=>{ cur.cloze = makeCloze(u, c.shuffle); renderTab(); toast("已重置，重新来一遍"); });
+  const again = $("#clozeAgain");
+  if(again) again.addEventListener("click", ()=>{ cur.cloze = makeCloze(u, c.shuffle); renderTab(); });
+  const toRaid = $("#roleToRaid");
+  if(toRaid) toRaid.addEventListener("click", ()=> setTab("raid"));
+}
+
+function submitCloze(){
+  const u = cur.u, c = cur.cloze;
+  if(c.submitted) return;
+  const missing = [];
+  c.placed.forEach((x,i)=>{ if(!x) missing.push(i+1); });
+  if(missing.length){ toast(`还有 ${missing.length} 个空没填：第 ${missing.join("、")} 空`); return; }
+  c.results = u.answers.map((k,i)=> c.placed[i] === k);
+  c.submitted = true; c.selected = null; c.hintFor = null;
+  const score = c.results.filter(Boolean).length;
+  const prevBest = store.clozeBest[u.id] || 0;
+  if(score > prevBest) store.clozeBest[u.id] = score;
+  u.answers.forEach((k,i)=>{ if(!c.results[i]) addMistake(u.id, k, true); });
+  save();
+  if(score >= 8){ sfxWin(); confetti(score === 10 ? [u.color, u.color2, "#E9A23B", "#fff", "#F3C06C"] : [u.color, u.color2, "#E9A23B"]); }
+  else if(score >= 5){ sfxOk(); }
+  else { sfxBad(); }
+  renderTab(); refreshUnitBest(); updateHeader();
+  const rb = $(".result-banner"); if(rb) rb.scrollIntoView({behavior:"smooth", block:"center"});
+  if(score > prevBest) toast(`新纪录！原文最佳 ${prevBest} → ${score} ${score===10?"（满贯 🎉）":""}`);
+}
+
+/* =====================================================================
+   换空突袭（从原文随机挖实词）
+   ===================================================================== */
+const STOP = new Set(("the and that with this from have has had been were was are will would could should their they them then than when what which while into over only also such more most much many some any each other others about after before because between through during without within under again very just even still ever never always often almost nearly really quite rather being does did done doing there here where why how who whom whose your yours our ours its his her she him you we us me my myself yourself himself herself itself ourselves themselves not but nor yet so if as at by in on of to up down out off all one two three four five first second third new like make made take taken get got goes went come came see saw seen say said says know knew think thought find found give given use used using help helped want wanted need needed feel felt look looked seem seemed become became keep kept let put run ran move moved live lived die died day days year years week weeks time times people person thing things way ways part parts lot lots").split(/\s+/));
+
+function buildSentences(u){
+  const out = [];
+  u.paras.forEach(p=>{
+    const plain = p.replace(/\{\{|\}\}/g, "");
+    splitSentences(plain).forEach(s=>{ if(s) out.push(s); });
+  });
+  return out;
+}
+function tokenize(s){
+  const re = /[A-Za-z][A-Za-z'-]*/g, out = [];
+  let m;
+  while((m = re.exec(s))) out.push({text:m[0], start:m.index, end:m.index + m[0].length});
+  return out;
+}
+function buildRaidQuestions(u){
+  const sentences = buildSentences(u);
+  const bankMap = {};
+  u.words.forEach(w=> bankMap[w.w.toLowerCase()] = w.k);
+  const all = [], poolMap = new Map();
+  sentences.forEach((s, si)=>{
+    const toks = tokenize(s);
+    const counts = {};
+    toks.forEach(t=>{ const l = t.text.toLowerCase(); counts[l] = (counts[l]||0) + 1; });
+    toks.forEach((t, ti)=>{
+      const clean = t.text, lower = clean.toLowerCase();
+      if(ti === 0) return;
+      if(clean.length < 4) return;
+      if(/['’]/.test(clean)) return;
+      if(/^[A-Z]/.test(clean)) return;
+      if(STOP.has(lower)) return;
+      if(counts[lower] > 1) return;
+      const cand = {si, start:t.start, end:t.end, text:clean, lower, bankKey:bankMap[lower] || null, sentence:s};
+      all.push(cand);
+      if(!poolMap.has(lower)) poolMap.set(lower, clean);
+    });
+  });
+  const bankCands = [], otherCands = [];
+  all.forEach(c=> (c.bankKey ? bankCands : otherCands).push(c));
+  shuffleArr(bankCands); shuffleArr(otherCands);
+  const chosen = [], seen = new Set();
+  function pick(list, count){
+    let added = 0;
+    for(const c of list){
+      if(added >= count || chosen.length >= 10) break;
+      if(seen.has(c.lower)) continue;
+      seen.add(c.lower); chosen.push(c); added++;
+    }
+  }
+  pick(bankCands, 6);
+  pick(otherCands, 10 - chosen.length);
+  if(chosen.length < 10) pick(bankCands, 10 - chosen.length);
+  shuffleArr(chosen);
+  const pool = Array.from(poolMap.entries());
+  return chosen.map(c=>{
+    const distract = shuffleArr(pool.filter(([l])=> l !== c.lower).map(([,disp])=> disp)).slice(0,3);
+    const options = shuffleArr([c.text, ...distract]);
+    return {
+      before: c.sentence.slice(0, c.start),
+      after: c.sentence.slice(c.end),
+      answer: c.text,
+      lower: c.lower,
+      options,
+      bankKey: c.bankKey
+    };
+  });
+}
+function startRaid(){
+  const qs = buildRaidQuestions(cur.u);
+  cur.raid = {phase:"play", questions:qs, idx:0, score:0, streak:0, bestStreak:0, selected:null, answered:false, marks:[]};
+  sfxFlip();
+  renderTab();
+}
+function renderRaid(){
+  const u = cur.u, r = cur.raid;
+  const body = $("#tabBody");
+  if(r.phase === "idle"){
+    const best = store.raidBest[u.id] || 0;
+    body.innerHTML = `<div class="panel raid-intro">
+      <div class="ri-emoji">🎲</div>
+      <h3>换空突袭</h3>
+      <p>考试时<strong>原文不变，空可能换位置</strong>。这一关从原文里随机挖掉 10 个实词——不一定是原来那 10 个空！每题四选一，凭语境把原词捞回来。</p>
+      <div class="ri-rules"><span>🎯 每轮题目都不一样</span><span>🔥 连对有连击</span><span>📕 答错自动进错词本</span><span>🧩 原题答案词 + 原文其他实词混挖</span><span>🔍 句中单词可点查义</span></div>
+      <div class="ri-best">本单元最佳：<b>${best}</b> / 10</div>
+      <button class="btn primary big" id="raidStart" type="button">开始突袭 →</button>
+    </div>`;
+    bindRaid();
+    return;
+  }
+  if(r.phase === "done"){
+    const title = r.score === 10 ? "空位刺客 · 原文刻进 DNA" : r.score >= 8 ? "语境大师" : r.score >= 6 ? "稳中带秀" : r.score >= 4 ? "还得再盘盘" : "回词卡充充电";
+    const desc = r.score >= 8 ? "原文已经长在你脑子里了，空挖在哪儿都能接住。" : r.score >= 5 ? "语感在线，再把错的句子读两遍，下一轮冲 9 分。" : "先回词卡把 15 个词混个脸熟，再来突袭会顺很多。";
+    const best = store.raidBest[u.id] || 0;
+    body.innerHTML = `<div class="panel raid-result">
+      <div class="rr-score">${r.score}<small> / 10</small></div>
+      <h3>${title}</h3>
+      <p>${desc}</p>
+      <div class="rr-stats"><span>最长连对 <b>${r.bestStreak}</b></span><span>本单元最佳 <b>${best}/10</b></span><span>本局答错 <b>${10-r.score}</b></span></div>
+      <div class="rr-actions">
+        <button class="btn primary" id="raidAgain" type="button">再来一轮 🔄</button>
+        <button class="btn soft" id="raidToCloze" type="button">回到原文填空</button>
+        <button class="btn ghost" id="raidToBook" type="button">翻通关秘籍</button>
+      </div>
+    </div>`;
+    bindRaid();
+    return;
+  }
+  const q = r.questions[r.idx];
+  const answered = r.answered;
+  const sentenceHTML = answered
+    ? wrapWords(q.before) + `<mark class="raid-ans w" data-w="${esc(q.answer)}">${esc(q.answer)}</mark>` + wrapWords(q.after)
+    : wrapWords(q.before) + `<span class="raid-blank" style="min-width:${Math.max(86, q.answer.length*10)}px"></span>` + wrapWords(q.after);
+  const optsHTML = q.options.map((opt, i)=>{
+    let cls = "raid-opt";
+    if(answered){
+      if(opt === q.answer) cls += " correct";
+      else if(i === r.selected) cls += " wrong";
+      cls += " locked";
+    }
+    return `<button class="${cls}" data-opt="${i}" type="button" aria-disabled="${answered}"><span class="opt-letter">${"ABCD"[i]}</span><span class="opt-word">${esc(opt)}</span><span class="opt-peek lk-tap" data-w="${esc(opt)}" title="查词义（不算作答）" aria-label="查 ${esc(opt)} 的词义">🔍</span></button>`;
+  }).join("");
+  let fb = "";
+  if(answered){
+    const ok = q.options[r.selected] === q.answer;
+    const bw = q.bankKey ? wordOf(u, q.bankKey) : null;
+    const note = bw ? `词库 ${bw.k} · ${esc(bw.pos)} ${esc(shortZh(bw))}` : "词库外实词 · 纯考原文记忆";
+    fb = `<div class="raid-fb ${ok?"ok":"bad"}">
+      <div>${ok ? "✅ 接住了！" : "❌ 差一点，正确答案是"} <b class="w" data-w="${esc(q.answer)}">${esc(q.answer)}</b><span class="rfb-note">${note}</span></div>
+      <button class="btn primary" id="raidNext" type="button">${r.idx === 9 ? "查看战绩 →" : "下一题 →"}</button>
+    </div>`;
+  }
+  body.innerHTML = `<div class="panel raid-panel">
+    <div class="raid-top">
+      <div class="raid-progress">第 <b>${r.idx+1}</b> / 10 题</div>
+      <div class="raid-meters"><span class="raid-score">答对 <b>${r.score}</b></span>${r.streak >= 2 ? `<span class="streak">🔥 连对 ${r.streak}</span>` : ""}</div>
+    </div>
+    <div class="raid-dots">${r.questions.map((_,i)=>`<i class="${i < r.idx ? "done" : i === r.idx ? "cur" : ""} ${r.marks[i] === "ok" ? "ok" : r.marks[i] === "bad" ? "bad" : ""}"></i>`).join("")}</div>
+    <div class="raid-sentence">
+      <div class="raid-label">原文句子 · 随机挖空 · 点词查义</div>
+      <p>${sentenceHTML}</p>
+    </div>
+    <div class="raid-opts">${optsHTML}</div>
+    ${fb}
+  </div>`;
+  bindRaid();
+}
+function bindRaid(){
+  const root = $("#tabBody");
+  const start = root.querySelector("#raidStart"); if(start) start.addEventListener("click", startRaid);
+  const again = root.querySelector("#raidAgain"); if(again) again.addEventListener("click", startRaid);
+  const tc = root.querySelector("#raidToCloze"); if(tc) tc.addEventListener("click", ()=> setTab("cloze"));
+  const tb = root.querySelector("#raidToBook"); if(tb) tb.addEventListener("click", ()=> setTab("book"));
+  root.querySelectorAll(".raid-opt").forEach(btn=> btn.addEventListener("click", ()=> answerRaid(+btn.dataset.opt)));
+  const next = root.querySelector("#raidNext"); if(next) next.addEventListener("click", nextRaid);
+}
+function answerRaid(i){
+  const u = cur.u, r = cur.raid;
+  if(r.phase !== "play" || r.answered) return;
+  const q = r.questions[r.idx];
+  const ok = q.options[i] === q.answer;
+  r.selected = i; r.answered = true; r.marks[r.idx] = ok ? "ok" : "bad";
+  if(ok){ r.score++; r.streak++; r.bestStreak = Math.max(r.bestStreak, r.streak); sfxOk(); }
+  else { r.streak = 0; sfxBad(); if(q.bankKey) addMistake(u.id, q.bankKey); }
+  updateHeader();
+  renderTab();
+}
+function nextRaid(){
+  const u = cur.u, r = cur.raid;
+  if(r.phase !== "play" || !r.answered) return;
+  if(r.idx >= 9){
+    r.phase = "done";
+    const prev = store.raidBest[u.id] || 0;
+    if(r.score > prev) store.raidBest[u.id] = r.score;
+    save(); refreshUnitBest(); updateHeader();
+    if(r.score >= 8){ sfxWin(); confetti([u.color, u.color2, "#E9A23B", "#fff"]); }
+    renderTab();
+    const nav = $("#subnav");
+    if(nav){ const y = nav.getBoundingClientRect().top + window.scrollY - 82; if(window.scrollY > y) window.scrollTo({top: Math.max(0,y), behavior:"smooth"}); }
+  } else {
+    r.idx++; r.selected = null; r.answered = false;
+    renderTab();
+  }
+}
+
+/* =====================================================================
+   脑洞串记
+   ===================================================================== */
+function renderStory(){
+  const u = cur.u;
+  const map = {};
+  u.words.forEach(w=> map[w.w.toLowerCase()] = w);
+  const parts = u.story.split(/【([^】]+)】/);
+  let html = "";
+  for(let i=0;i<parts.length;i++){
+    if(i % 2 === 0){ html += wrapWords(parts[i]); }
+    else {
+      const raw = parts[i];
+      html += `<mark class="story-w w" data-w="${esc(raw)}">${esc(raw)}</mark>`;
+    }
+  }
+  const list = u.words.map(w=>`<div class="wi-row"><span class="wi-k">${w.k}</span><b class="w" data-w="${esc(w.w)}">${esc(w.w)}</b><span class="wi-zh">${esc(w.pos)} ${esc(shortZh(w))}</span></div>`).join("");
+  $("#tabBody").innerHTML = `<div class="panel story-panel">
+    <div class="story-head">
+      <div class="story-badge">🧠 脑洞串记</div>
+      <h3>15 个词，一锅炖进一个故事</h3>
+      <p>读到高亮词，先在脑子里想中文，再点它看释义；文中任意英文单词都能点开查。读完一遍，再回去翻词卡会顺很多——故事记得住，词就跑不掉。</p>
+    </div>
+    <div class="story-card"><div class="story-quote">“</div><p class="story-text">${html}</p></div>
+    <details class="wi"><summary>核对词义表（15 词）</summary><div class="wi-grid">${list}</div></details>
+  </div>`;
+}
+
+/* =====================================================================
+   通关秘籍（全解）
+   ===================================================================== */
+function completedPassageHTML(u){
+  let bi = 0;
+  return u.paras.map(p=>{
+    let out = "", last = 0, m;
+    const re = /\{\{([a-zA-Z-]+)\}\}/g;
+    while((m = re.exec(p))){
+      out += wrapWords(p.slice(last, m.index));
+      const k = u.answers[bi] || "";
+      out += `<span class="ans-mark" title="第 ${bi+1} 空 · 答案 ${k}"><em>${wrapWords(m[1])}</em><sup>${bi+1}</sup></span>`;
+      bi++;
+      last = m.index + m[0].length;
+    }
+    out += wrapWords(p.slice(last));
+    return `<p>${out}</p>`;
+  }).join("");
+}
+function renderBook(){
+  const u = cur.u;
+  const ansGrid = u.answers.map((k,i)=>{
+    const w = wordOf(u, k);
+    return `<div class="ans-item"><span class="ai-no">${i+1}</span><span class="ai-let">${k}</span><b class="w" data-w="${esc(w.w)}">${esc(w.w)}</b><span class="ai-zh">${esc(w.pos)} ${esc(shortZh(w))}</span></div>`;
+  }).join("");
+  const decoys = u.words.filter(w=> !u.answers.includes(w.k)).map(w=>`<div class="decoy-item">
+    <div class="di-head"><span class="ai-let ghost">${w.k}</span><b class="w" data-w="${esc(w.w)}">${esc(w.w)}</b><span class="ai-zh" style="overflow:visible;white-space:normal">${esc(w.pos)} ${esc(shortZh(w))}</span></div>
+    <p>${wrapWords(w.note||"", {rootFirst:true})}</p>
+  </div>`).join("");
+  $("#tabBody").innerHTML = `<div class="panel book-panel">
+    <div class="book-head">
+      <div><h3>原文全解 · 通关秘籍</h3><p>先把完整原文读顺，再去原文填空检验——文中任意单词点一下就有释义。解析里最值钱的不是答案，是“线索词”和“为什么不是别的词”。</p></div>
+      <button class="btn primary" id="bookToCloze" type="button">去原文填空检验 →</button>
+    </div>
+    <div class="book-passage">${completedPassageHTML(u)}</div>
+    <h3 class="sub-h">中文对照 <small>先读英文再对照，别一上来就看</small></h3>
+    <div class="book-zh">${u.zh.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+    <h3 class="sub-h">答案速查 <small>按原题字母</small></h3>
+    <div class="ans-grid">${ansGrid}</div>
+    <h3 class="sub-h">干扰项别踩坑 <small>换空后，它们也可能摇身变答案</small></h3>
+    <div class="decoy-list">${decoys}</div>
+  </div>`;
+  const btn = $("#bookToCloze");
+  if(btn) btn.addEventListener("click", ()=> setTab("cloze"));
+}
+
+/* =====================================================================
+   错词本
+   ===================================================================== */
+let modalTab = "mistakes";
+function openMistakes(){ openModal("mistakes"); }
+function openStars(){ openModal("stars"); }
+function openModal(tab){ modalTab = (tab === "stars") ? "stars" : "mistakes"; renderModal(); }
+function closeModal(){ $("#modalRoot").innerHTML = ""; }
+function renderModal(){
+  const items = Object.values(store.mistakes).sort((a,b)=> b.count - a.count);
+  const stars = Object.values(store.starred || {}).sort((a,b)=> b.t - a.t);
+  let listHTML = "";
+  if(modalTab === "mistakes"){
+    listHTML = items.length ? items.map(it=>{
+      const u = getUnit(it.u); if(!u) return "";
+      const w = wordOf(u, it.k); if(!w) return "";
+      return `<div class="mk-item">
+        <div class="mk-main">
+          <div class="mk-title"><span class="mk-tag" style="background:${u.soft};color:${u.ink}">${u.code}</span><b class="w" data-w="${esc(w.w)}">${esc(w.w)}</b><span class="mk-count">错 ${it.count} 次</span></div>
+          <div class="mk-zh">${esc(w.pos)} ${esc(w.zh)}</div>
+          <p class="mk-hook">${wrapWords(w.hook, {rootFirst:true})}</p>
+        </div>
+        <div class="mk-actions">
+          <button class="mini-btn" data-open-mk="${it.u}" data-k="${it.k}" type="button">去词卡</button>
+          <button class="mini-btn danger" data-del-mk="${it.u}:${it.k}" type="button">已记住</button>
+        </div>
+      </div>`;
+    }).join("") : `<div class="mk-empty">🌱 错词本还是空的。<br>去“原文填空”或“换空突袭”试试身手，答错的词会自动收进来。</div>`;
+  } else {
+    listHTML = stars.length ? stars.map(s=>{
+      const meta = starItemInfo(s);
+      return `<div class="mk-item">
+        <div class="mk-main">
+          <div class="mk-title"><span class="mk-tag" style="background:#FCF1DE;color:#8A5414">生词</span><b class="w" data-w="${esc(s.word)}"${s.r ? ' data-r="1"' : ""}>${esc(s.word)}</b></div>
+          <div class="mk-zh">${meta.pos ? esc(meta.pos) + " " : ""}${esc(meta.zh)}</div>
+        </div>
+        <div class="mk-actions">
+          <button class="mini-btn" data-open-st="${esc(s.key)}" type="button">查词</button>
+          <button class="mini-btn danger" data-del-st="${esc(s.key)}" type="button">移出</button>
+        </div>
+      </div>`;
+    }).join("") : `<div class="mk-empty">🔖 生词本还是空的。<br>读原文时点任意单词，在弹窗里点“☆ 收藏”，生词就会收到这里，随时回来复习。</div>`;
+  }
+  $("#modalRoot").innerHTML = `<div class="modal-overlay" id="mOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="词汇本">
+      <div class="modal-head">
+        <div><h3>${modalTab === "mistakes" ? "错词本" : "生词本"}</h3><p>${modalTab === "mistakes" ? (items.length ? `${items.length} 个词等你逐个消灭` : "暂无错词记录") : (stars.length ? `${stars.length} 个收藏的词，点“查词”随时复习` : "暂无收藏")}</p></div>
+        <button class="icon-btn" id="mClose" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="m-tabs" role="tablist">
+        <button class="m-tab ${modalTab === "mistakes" ? "active" : ""}" data-mtab="mistakes" type="button" role="tab" aria-selected="${modalTab === "mistakes"}">📕 错词本 ${items.length}</button>
+        <button class="m-tab ${modalTab === "stars" ? "active" : ""}" data-mtab="stars" type="button" role="tab" aria-selected="${modalTab === "stars"}">🔖 生词本 ${stars.length}</button>
+      </div>
+      <div class="modal-body">${listHTML}</div>
+      ${modalTab === "mistakes" && items.length ? `<div class="modal-foot"><button class="btn ghost sm" id="mClear" type="button">清空错词本</button></div>` : ""}
+    </div>
+  </div>`;
+  $("#mOverlay").addEventListener("click", e=>{ if(e.target.id === "mOverlay") closeModal(); });
+  $("#mClose").addEventListener("click", closeModal);
+  $$("[data-mtab]").forEach(b=> b.addEventListener("click", ()=>{ modalTab = b.dataset.mtab === "stars" ? "stars" : "mistakes"; renderModal(); }));
+  const clear = $("#mClear");
+  if(clear) clear.addEventListener("click", ()=>{ store.mistakes = {}; save(); updateHeader(); renderModal(); toast("错词本已清空，轻装上阵！"); });
+  $$("[data-del-mk]").forEach(b=> b.addEventListener("click", ()=>{
+    delete store.mistakes[b.dataset.delMk];
+    save(); updateHeader(); renderModal();
+  }));
+  $$("[data-open-mk]").forEach(b=> b.addEventListener("click", ()=>{
+    const uid = b.dataset.openMk, k = b.dataset.k;
+    closeModal();
+    openUnit(uid, "cards");
+    const idx = cur.cards.order.indexOf(k);
+    if(idx >= 0){ cur.cards.idx = idx; cur.cards.flipped = false; renderTab(); toast("已定位到这张词卡"); }
+  }));
+  $$("[data-del-st]").forEach(b=> b.addEventListener("click", ()=>{
+    if(!store.starred) return;
+    delete store.starred[b.dataset.delSt];
+    save(); updateHeader(); renderModal(); toast("已从生词本移出");
+  }));
+  $$("[data-open-st]").forEach(b=> b.addEventListener("click", e=>{
+    e.stopPropagation();
+    const key = b.dataset.openSt;
+    const sObj = store.starred && store.starred[key];
+    if(sObj) openLookupByStar(sObj);
+  }));
+}
+
+/* =====================================================================
+   启动
+   ===================================================================== */
+$("#brandBtn").addEventListener("click", renderHome);
+$("#soundBtn").addEventListener("click", ()=>{
+  store.sound = !store.sound; save(); updateHeader();
+  if(store.sound) sfxOk();
+  toast(store.sound ? "音效已开启 🔊" : "音效已关闭 🔇");
+});
+$("#mistakeBtn").addEventListener("click", openMistakes);
+$("#starBtn").addEventListener("click", openStars);
+document.addEventListener("keydown", e=>{
+  if(e.key !== "Escape") return;
+  if(lk){ closeLookup(); return; }
+  if($("#modalRoot").innerHTML) closeModal();
+});
+/* 全站点词：在捕获阶段拦截，避免触发单词所在的词卡翻面 / 词库选词 / 选项作答 / 空格填词 */
+document.addEventListener("click", e=>{
+  const el = e.target && e.target.closest ? e.target.closest(".w,.lk-tap") : null;
+  if(!el) return;
+  e.preventDefault();
+  e.stopPropagation();
+  openLookup(el);
+}, true);
+/* 点空白处收起词卡 */
+document.addEventListener("click", e=>{
+  if(!lk) return;
+  const t = e.target;
+  if(t && t.closest && (t.closest("#lookupRoot") || t.closest(".w,.lk-tap"))) return;
+  closeLookup();
+});
+window.addEventListener("scroll", ()=>{ if(lk) closeLookup(); }, {passive:true});
+window.addEventListener("resize", ()=>{ if(lk) closeLookup(); });
+
+renderHome();
+</script>
+</body>
+</html>
