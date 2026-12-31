@@ -550,6 +550,22 @@ button:focus-visible, .blank:focus-visible, .fc-card:focus-visible{outline:3px s
 .lk-ctx h5{margin:0 0 2px;font-size:10px;letter-spacing:.09em;color:var(--ink-3);font-weight:800}
 .lk-ctx p{margin:0;font-family:var(--serif);font-size:13px;line-height:1.7;color:#2a3832}
 .lk-ctx mark{background:#FCE3A8;color:inherit;padding:0 2px;border-radius:3px;font-weight:700}
+.lk-sense{margin-top:9px;background:linear-gradient(180deg,#FFFCF3,#FDF5E4);border:1px solid #F0DCB0;border-radius:12px;padding:9px 12px 10px}
+.lk-sense h5{margin:0 0 4px;font-size:10px;letter-spacing:.08em;color:#8A5414;font-weight:800;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.lk-sense-ico{font-size:11.5px;line-height:1;letter-spacing:0}
+.lk-sense-tag{background:#fff;border:1px solid #E9D3A3;border-radius:999px;padding:1px 7px;font-size:9.5px;color:#8A5414;letter-spacing:.02em;font-weight:800;line-height:1.5}
+.lk-sense-core{margin:0;font-size:14px;font-weight:800;line-height:1.5;color:#3D2C0C}
+.lk-sense-eg{margin-top:2px;font-size:12.5px;line-height:1.68;color:#6E5524}
+.lk-sense-eg::before{content:"▸ ";color:#B0893A;font-weight:800}
+.lk-sense-ph{margin-top:7px;padding:6px 9px 7px;background:#fff;border:1px dashed #E6CD97;border-radius:9px}
+.lk-sense-phw{display:inline-block;font-family:var(--serif);font-size:13.5px;font-weight:700;color:#8A5414;letter-spacing:.01em;margin-bottom:1px}
+.lk-sense-phw::after{content:" · 固定短语";font-family:inherit;font-size:9.5px;font-weight:800;color:#B0893A;letter-spacing:.04em;margin-left:4px;vertical-align:1px}
+.lk-sense-ph .lk-sense-core{font-size:13px}
+.lk-sense-ph .lk-sense-eg{font-size:12px;margin-top:1px}
+.lk-sense + .lk-form{margin-top:7px}
+.lk-sense.empty{background:#FAF7EF;border-color:var(--line)}
+.lk-sense.empty .lk-sense-eg{color:var(--ink-3);font-size:12px}
+.lk-sense.empty .lk-sense-eg::before{content:""}
 .lk-links{margin-top:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:800;color:var(--ink-3)}
 .lk-link{background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;padding:3px 10px;font-family:var(--serif);font-size:13px;font-weight:600}
 .lk-link:hover{background:#FBE3B0}
@@ -1765,6 +1781,686 @@ function lemmaOf(base){
 const PLURAL_EXC = { diagnoses:"diagnosis", "overtakes":"overtake" };
 const ACRONYM_SKIP = /^[A-Z]$/;
 
+/* ===== 原文语义表：点词时显示「在原文中的意思」 ===== */
+const CTX_SENSE = { base: {}, unit: { u1: {}, u2: {}, u6: {}, u7: {} }, phrase: { u1: {}, u2: {}, u6: {}, u7: {}, all: {} } };
+
+/* 通用词 / 功能词 / 多单元共用词 */
+Object.assign(CTX_SENSE.base, {
+  /* —— 多单元共用的实词 —— */
+  "author": "作者、笔者——the author did not use the Internet / the author describes a professor：指本文作者（叙述者）",
+  "cause": "导致、引起——caused the family tragedy / the trauma caused by the suicide bombings：导致了这场家庭悲剧 / 由自杀式爆炸袭击造成的创伤",
+  "even": "甚至（副词）；even though：尽管（连词）——Some policy-makers even dismiss it as meaningless / even though the British government does not step in：一些决策者甚至把它贬斥为毫无意义 / 尽管英国政府并不出面介入",
+  "feel": "感觉、感受（名词 feeling）——the feeling of solitude / the feeling of shame：孤独感 / 羞耻感",
+  "great": "大的、巨大的——great value / a great deal of ... volunteer work：巨大的价值 / 大量志愿服务工作",
+  "increasingly": "越来越、日益——increasingly endangered / increasingly specialized：越来越濒危 / 日益专业化",
+  "instead": "代替、反而；instead of：而不是——instead of depending on wilderness / instead of mere professionals：而不是依赖荒野 / 而不是单纯的职场人士",
+  "life": "生活；生命——a healthy and balanced life / When life is harsh：健康平衡的生活 / 当生活艰难时",
+  "make": "使、让；做出——make bizarre attempts（做出古怪的尝试）/ make the Games function efficiently（让奥运会高效运转）/ training people to make money（培养人赚钱）",
+  "people": "人们——some people / thousands of people / training people to make money：有些人 / 成千上万的人 / 培养人们赚钱",
+  "privileged": "生活优渥的、养尊处优的、享有特权的——a privileged life / not privileged or disadvantaged：优渥的生活 / 并非养尊处优，也不是弱势群体",
+  "realize": "意识到——when he realized... / She realized it was...：当他/她意识到……时",
+  "suicide": "自杀——her nephew's suicide / the suicide bombings of July 7, 2005：她侄子的自杀 / 2005年7月7日的自杀式爆炸袭击",
+  "though": "虽然、尽管；even though：即使——though depression is hard to heal / even though the government does not step in：尽管抑郁症很难治愈 / 尽管政府并不出面介入",
+  "want": "想要、需要——if they want to excel / everything the volunteers want：如果想脱颖而出 / 志愿者所需的一切",
+  "work": "工作；起作用、运转——volunteer work（志愿服务工作）/ work wonders（创造奇迹）",
+  "world": "世界——a highly technological and civilized world / her silent world：高度科技化、文明化的世界 / 她沉默的世界",
+
+  /* —— 代词 / 限定词 —— */
+  "a": "一个（不定冠词）——表泛指；文中 a(n) 表示该空可能填 a 或 an",
+  "an": "一个（用于元音音素前的不定冠词）——an enormous boost / an increasingly specialized society：巨大的推动 / 日益专业化的社会",
+  "the": "这、那（定冠词）——表特指，文中多指上文已提到或双方已知的人或事物",
+  "it": "它（代词）——作形式主语：It's understandable that...（……是可以理解的）；it's = it is",
+  "its": "它的（物主代词）——its definition / its two-year research：它（他）的定义 / 她历时两年的研究",
+  "this": "这、这个（指示代词）——This is true for Nikki Webber Allen：对妮基·韦伯·艾伦来说确实如此",
+  "that": "那、那个；引导从句的连词——the misconception that...（……的误解，同位语从句）/ the notion that...（……的理念）",
+  "these": "这些（指示代词）——These volunteers：这些志愿者",
+  "those": "那些（指示代词）——taking those general education requirements：修读那些通识课程",
+  "they": "他们（主格代词）——They believe that...：他们认为……",
+  "their": "他们的（物主代词）——their time / their minds：他们的时间 / 他们的思维",
+  "them": "他们（宾格代词）——helped them / for them：帮助他们 / 对他们来说",
+  "themselves": "他们自己——defined themselves as well-rounded human beings：把自己定义为全面发展的人",
+  "he": "他（主格代词）——文中指代作者或那位历史教授等男性",
+  "his": "他的（物主代词）——his pride / his students：他的自豪感 / 他的学生",
+  "him": "他（宾格代词）——文中指代作者或教授",
+  "she": "她（主格代词）——文中指 Nikki Webber Allen",
+  "her": "她的（物主代词）；她（宾格）——her anxiety / share her story：她的焦虑 / 分享她的故事",
+  "we": "我们（主格代词）——we need the discipline：我们需要自律",
+  "our": "我们的（物主代词）",
+  "us": "我们（宾格代词）——resonates with us / encouraged us：引起我们的共鸣 / 鼓励我们",
+  "ourselves": "我们自己；by ourselves：靠我们自己——to create waldeinsamkeit by ourselves：靠我们自己创造「森林独处」",
+  "you": "你、你们（代词）",
+  "your": "你的、你们的（物主代词）",
+  "i": "我（主格，永远大写 I）",
+  "my": "我的（物主代词）",
+  "me": "我（宾格代词）",
+  "all": "全部、所有——all their attention（全部注意力）/ in any way at all（有任何一点，at all 加强语气）",
+  "any": "任何——tell anybody / in any way / remove any obstructions：告诉任何人 / 以任何方式 / 清除任何障碍",
+  "some": "一些——some people / some policy-makers：有些人 / 一些决策者",
+  "no": "没有、无（限定词）——表强烈的否定",
+  "other": "其他的——other hikers / other sufferers：其他徒步者 / 其他患者",
+  "such": "这样的、如此的——such broad learning / such a feeling：这种宽口径的学习 / 这样的感觉",
+  "more": "更多；the more..., the more...：越……就越……——the more accessible the Internet, the more urgent people's desire to escape：互联网越触手可及，人们逃离的渴望就越迫切",
+  "most": "最（构成最高级）——the most creative and productive students / the most magnificent aspect：最有创造力、最高产的学生 / 最亮眼的一面",
+  "few": "很少（修饰可数名词复数）——with few notions of liberal education：对通识教育知之甚少",
+  "many": "许多（修饰可数名词复数）——many students / many people：许多学生 / 许多人",
+  "much": "许多（修饰不可数名词）",
+  "one": "一、一个——one of the...：……之一",
+  "two": "二、两个——two-year research：历时两年的研究",
+  "three": "三——three-week hike：为期三周的徒步",
+  "own": "自己的——on their own / of their own：靠他们自己",
+  "both": "两者都——both the beauty and utility：既……又……（两者都）",
+  "each": "每个（限定词）",
+  "once": "一次；一旦（连词）",
+  "again": "再次（副词）",
+
+  /* —— 介词 / 连词 —— */
+  "of": "……的（介词）——表所属、限定或数量：the legacy of the Games（奥运的遗产）/ a host of（许多）",
+  "to": "到、向、对（介词）；也作不定式符号——to other hikers（对别的徒步者）/ to secure...（为了确保……）",
+  "in": "在……里；在……方面（介词）——in Britain / in higher education / in silence（默默地）",
+  "on": "在……上；关于（介词）——on a single area / research on anxiety and depression：集中在单一领域 / 关于焦虑与抑郁的研究",
+  "at": "在（某处/某时）；向、冲着（介词）——sniffing at other hikers：对着别的徒步者嗤之以鼻",
+  "for": "为了；对于；长达（介词）——for weeks（好几周）/ the appeal for such broad learning（对宽口径学习的呼吁）",
+  "with": "和……一起；具有；用（介词）——with a list of pros and cons / smother the planet with signals：用信号把地球捂得严严实实",
+  "from": "从、来自（介词）——from technology / from the sciences to the humanities：远离科技 / 从理科到人文学科",
+  "by": "被、由（被动语态）；通过、靠（方式）——caused by / by seeking positive therapies：由……造成 / 通过寻求积极治疗",
+  "as": "作为；像……一样；当……时——see education as a developmental process（把教育看作……）/ dismiss it as meaningless（把它贬斥为毫无意义）",
+  "into": "进入、到……里（介词）",
+  "over": "越过、在……上方；遍及（介词）",
+  "up": "向上、起来（副词）",
+  "out": "出来、向外（副词）",
+  "about": "关于（介词）——tell anybody about her diagnosis：把她的诊断告诉任何人",
+  "after": "在……之后（介词/连词）",
+  "before": "在……之前（介词/连词）",
+  "between": "在……之间（介词）——strike a balance between technology and life：在科技与生活之间取得平衡",
+  "through": "通过、凭借；穿过（介词）——through proper treatment：通过正确的治疗",
+  "during": "在……期间（介词）",
+  "without": "没有、不（介词）——without using the Internet：没有使用互联网",
+  "within": "在……之内（介词）",
+  "under": "在……下（介词）",
+  "against": "与……对抗；倚靠（介词）——the struggle against depression：抗击抑郁的斗争",
+  "towards": "对、朝向（介词）——shame and stigma towards depression：对抑郁症的羞耻感与污名感",
+  "away": "离开、远离（副词）——run away from：逃离……",
+  "off": "离开、脱离——shake it off：把它甩掉、摆脱它",
+  "and": "和、并且（连词）——连接并列成分",
+  "or": "或者；否则（连词）——wilderness or wasteland：荒野或荒废之地",
+  "but": "但是、然而（连词）——表转折",
+  "not": "不、没有（副词）——构成否定",
+  "if": "如果（连词）——if they want to excel：如果想脱颖而出",
+  "than": "比（连词）——more ... than ...：比……更……",
+  "because": "因为（连词）——because it doesn't center on training people to make money：因为它不以培养赚钱能力为中心",
+  "so": "所以、如此（副词/连词）",
+  "when": "当……时（连词）——When life is harsh：当生活艰难时",
+  "while": "当……时；而（连词）",
+  "since": "既然、由于；自从（连词/介词）——Since the London Olympics have laid the foundation：既然伦敦奥运会已经奠定了基础",
+  "then": "然后、那么（副词）",
+  "there": "那里；there be 句型表「存在、有」",
+  "here": "这里（副词）",
+  "how": "怎样、如何（连接副词）",
+  "who": "谁；引导定语从句（指人）——a professor of History who wanted his students to understand...：一位希望学生理解……的历史教授",
+  "which": "哪一个；引导非限制性定语从句（指物或整句）——..., which had been the most magnificent aspect of the event：……，这一点成为盛会最亮眼的一面",
+  "what": "什么；所……的事物（连接代词）",
+  "why": "为什么（连接副词）",
+  "where": "哪里（连接副词）",
+  "now": "如今、现在（副词）——many students would now reject：如今许多学生却会排斥",
+  "still": "仍然（副词）；静止的（形容词）——but still, she was unwilling to tell anybody：但她仍然不愿告诉任何人",
+  "thus": "因此、从而（副词）——Thus, they obtained the ability to...：因此，他们获得了……的能力",
+  "however": "然而、不过（副词）——置于句首并用逗号隔开，表转折",
+  "indeed": "确实、的确（副词，表强调）——or indeed special in any way at all：或者说确实没有任何特别之处",
+  "almost": "几乎、差不多（副词）",
+  "only": "仅仅、只（副词）——only suffering in silence：只能默默承受",
+  "also": "也（副词）",
+  "just": "只是、刚刚（副词）",
+  "too": "太；也（副词）",
+  "very": "非常（副词）",
+  "never": "从不、绝不（副词）",
+  "ever": "曾经；ever-growing：不断增长的",
+
+  /* —— 助动词 / 情态动词 —— */
+  "be": "是、成为（be 动词原形）——can be constructed（可以被构建起来）/ to be the legacy of the Games（成为奥运遗产）",
+  "is": "是（be 动词第三人称单数）——The truth is that...：事实是……",
+  "are": "是（be 动词复数）",
+  "was": "是、曾是（be 动词过去式单数）——depression was a character flaw：抑郁症是性格缺陷",
+  "were": "是、曾是（be 动词过去式复数）——These volunteers were not privileged：这些志愿者并非养尊处优",
+  "been": "（be 的过去分词）——has been time-honored：由来已久（现在完成时）",
+  "being": "人、存在体（名词）——human beings：人、人类",
+  "have": "有；助动词（完成时）——have laid the foundation：奠定了基础",
+  "has": "有；助动词（第三人称单数完成时）——has been time-honored：由来已久",
+  "had": "有（过去式）；助动词（过去完成时）——had given an enormous boost：极大地推动了",
+  "do": "做（实义动词）；助动词（构成否定、疑问）——doesn't = does not，don't = do not：doesn't center on（并不以……为中心）/ don't understand（不理解）",
+  "does": "做（do 的第三人称单数）——doesn't = does not",
+  "did": "做（do 的过去式）；助动词——did not use the Internet：没有使用互联网",
+  "will": "将、会（情态动词）",
+  "would": "会、愿意（情态动词）——many students would now reject：如今许多学生却会排斥",
+  "can": "能、可以（情态动词）——can get better：能够好转",
+  "could": "能、可以（can 的过去式）；couldn't help doing：忍不住做某事——couldn't help sniffing at other hikers：忍不住对别的徒步者嗤之以鼻",
+  "may": "可能、可以（情态动词）——may work wonders：或许能创造奇迹",
+  "might": "也许、可能（情态动词）",
+  "must": "必须（情态动词）——they must focus all their attention：必须把全部注意力集中起来",
+  "should": "应该（情态动词）——we should encourage...：我们应该鼓励……"
+});
+
+/* ========== Unit 1 · 数字排毒森林 ========== */
+Object.assign(CTX_SENSE.unit.u1, {
+  /* 考点词（原文中出现） */
+  "discipline": "自律、自我约束力——we need the discipline to have a balanced use of technology：我们需要自律，以平衡的方式使用科技（此处为不可数名词）",
+  "urgent": "迫切的、急切的——the more urgent people's desire to escape：人们逃离（科技）的渴望就越迫切",
+  "endangered": "濒临消失的、濒危的——an increasingly endangered waldeinsamkeit：让「森林独处」这种体验一天比一天濒危",
+  "smother": "使窒息、把……捂得严严实实——ever-growing cell towers nearly smother the planet with signals：越来越多的信号塔几乎用信号把地球捂得密不透风",
+  "pointless": "徒劳的、毫无意义的——a pointless practice：一种徒劳无益的做法",
+  "distractions": "干扰、让人分心的事物——the distractions of technology：科技带来的种种干扰（消息、推送、刷屏等）",
+  "sniffing": "嗤之以鼻、不屑——couldn't help sniffing at other hikers：忍不住对使用智能手机的其他徒步者嗤之以鼻（sniff at 字面「闻」，实指轻蔑地哼鼻子）",
+  "intentional": "有意的、刻意的——people take intentional breaks from a highly technological world：人们有意识地暂时离开高度科技化的世界",
+  "bizarre": "古怪的、离奇的——some people make bizarre attempts to run away：有些人做出各种古怪的尝试想要逃离",
+  "definition": "定义——his definition of a “clean break” is questionable：他给「彻底断联」下的定义站不住脚",
+
+  /* 原文其余实词 */
+  "accessible": "可获得的、触手可及的——the more accessible the Internet：互联网越容易获取（越普及）",
+  "action": "行动、举动——not a rational action：并非理性的举动",
+  "adapt": "适应——to adapt to a changing world：适应不断变化的世界",
+  "attempt": "尝试——make bizarre attempts to run away：做出各种古怪的尝试想逃离",
+  "behind": "在后面；leave ... behind：把……抛在身后、远离——leaving technology behind：把科技抛在身后",
+  "break": "休息、间歇；（关系等的）断绝、中断——take intentional breaks from ...：有意识地暂时离开……；clean break 见下方短语",
+  "come": "来；come to an end：结束、告终——his pride came to an end：他的自豪感戛然而止",
+  "cell": "蜂窝（基站）；cell tower：手机信号塔——ever-growing cell towers：越来越多的信号塔",
+  "change": "变化中的、不断变化的——a changing world：不断变化的世界",
+  "civilized": "文明的、文明化的——a highly technological and civilized world：高度科技化、文明化的世界",
+  "clean": "干净的；clean break：彻底的断绝（见短语）——a clean break from technology：与科技彻底「断联」",
+  "consequently": "因此、结果——Consequently, some people make bizarre attempts：于是，有些人做出各种古怪的尝试",
+  "create": "创造——to create waldeinsamkeit by ourselves：靠我们自己创造「森林独处」",
+  "day": "日、天；day by day：一天天地——increasingly endangered ... day by day：一天比一天濒危",
+  "depend": "依靠、依赖——depending on wilderness or wasteland：依赖荒野或荒废之地",
+  "desire": "渴望、欲望——people's desire to escape：人们逃离的渴望",
+  "end": "结束；came to an end：告终",
+  "escape": "逃离、逃避——people's desire to escape：人们想要逃离的渴望",
+  "ever-growing": "不断增多的、越来越多的——ever-growing cell towers：越来越多的信号塔",
+  "happily": "快乐地、愉快地（副词）——adapt ... happily and healthily：愉快而健康地适应",
+  "healthily": "健康地（副词）——与 happily 并列，修饰动词 adapt",
+  "healthy": "健康的——a healthy and balanced life：健康而平衡的生活",
+  "help": "帮助；can't help doing sth：忍不住做某事——couldn't help sniffing at other hikers：忍不住对别的徒步者嗤之以鼻",
+  "highly": "高度地、非常——a highly technological world：高度科技化的世界",
+  "hike": "徒步旅行——in a three-week hike：在一次为期三周的徒步中",
+  "hiker": "徒步者、远足者——other hikers using their smartphones：其他正在用智能手机的徒步者",
+  "internet": "互联网、因特网——the Internet 首字母大写，指全球互联网；did not use the Internet：没有使用互联网",
+  "lead": "lead to：导致、造成——leading to an increasingly endangered waldeinsamkeit：导致「森林独处」的体验日益濒危",
+  "leave": "leaving technology behind：把科技抛在身后、远离科技",
+  "nearly": "几乎、差不多——nearly smother the planet：几乎把地球捂得密不透风",
+  "need": "需要——we need the discipline：我们需要自律",
+  "nevertheless": "然而、不过（转折）——Nevertheless, leaving technology behind is not a rational action：然而，把科技抛在身后并非理性之举",
+  "planet": "地球、星球——smother the planet with signals：用信号把地球捂得严严实实",
+  "practice": "做法、实践（名词）——People's practice of leading a healthy and balanced life：人们追求健康平衡生活的做法；a pointless practice：一种徒劳的做法",
+  "pride": "自豪、得意——his pride came to an end：他的自豪感戛然而止（他原本觉得自己「断联」很了不起）",
+  "questionable": "可疑的、站不住脚的——his definition ... is questionable：他给「彻底断联」下的定义值得怀疑、经不起推敲",
+  "rational": "理性的、合理的——not a rational action：并非理性的举动",
+  "run": "跑、逃；run away from：逃离、躲开",
+  "secure": "获得、确保（动词）——To secure a clean break from technology：为了彻底与科技「断联」",
+  "seek": "寻求、追求——to seek the feeling of solitude：去追求那种孤独感",
+  "signal": "信号——smother the planet with signals：用（无线）信号把地球捂得密不透风",
+  "smartphone": "智能手机——other hikers using their smartphones：其他正在用智能手机的徒步者",
+  "solitude": "独处、孤独——the feeling of solitude：独处的感觉",
+  "strike": "strike a balance：取得平衡（strike 本义「敲、击」，这里是固定搭配）——trying to strike a balance between technology and life：试图在科技与生活之间取得平衡",
+  "take": "take breaks from：暂时离开……、从……中抽身休息——people take intentional breaks from a highly technological world：人们有意识地暂时离开高度科技化的世界",
+  "technological": "科技的、技术的（technology 的形容词）——a highly technological world：高度科技化的世界",
+  "technology": "科技、技术——the distractions of technology：科技带来的干扰",
+  "three-week": "为期三周的（复合形容词，有连字符，作定语）——a three-week hike：一次为期三周的徒步",
+  "time-honored": "由来已久的、历史悠久的——People's practice of leading a healthy and balanced life has been time-honored：人们追求健康、平衡生活的做法由来已久",
+  "tower": "塔；cell tower：手机信号塔（towers 复数）",
+  "truth": "真相、事实；The truth is that...：事实是……",
+  "try": "try to do sth：试图做某事——trying to strike a balance：试图取得平衡",
+  "understandable": "可以理解的——It's understandable that...：……是可以理解的（it 为形式主语）",
+  "use": "使用（动词）；用法、使用（名词）——did not use the Internet（没有使用互联网）/ a balanced use of technology（有节制地使用科技）",
+  "waldeinsamkeit": "德语借词：「森林独处」——独自置身森林时那种宁静、与自然融为一体的孤独感；全文的题眼，反复出现"
+});
+Object.assign(CTX_SENSE.phrase.u1, {
+  "clean break": "彻底的了断、一刀两断——a clean break from technology：与科技彻底「断联」",
+  "sniff at": "对……嗤之以鼻、不屑一顾——sniffing at other hikers：对（用手机的）其他徒步者嗤之以鼻",
+  "strike a balance": "取得平衡、找到折中——strike a balance between technology and life：在科技与生活之间取得平衡",
+  "run away from": "逃离、躲开——run away from the distractions of technology：逃离科技带来的种种干扰",
+  "came to an end": "结束、告终——his pride came to an end：他的自豪感戛然而止",
+  "come to an end": "结束、告终",
+  "instead of": "而不是、代替——instead of depending on wilderness：而不是依赖荒野",
+  "day by day": "一天天地、日益——increasingly endangered ... day by day：一天比一天濒危",
+  "couldn't help": "忍不住、禁不住（后接 doing）——couldn't help sniffing at：忍不住对……嗤之以鼻",
+  "cell tower": "手机信号塔、蜂窝基站",
+  "three-week hike": "为期三周的徒步",
+  "the more": "the more..., the more...：越……就越……（the more accessible..., the more urgent...：互联网越普及，逃离的渴望就越迫切）"
+});
+
+/* ========== Unit 2 · 通识学院 ========== */
+Object.assign(CTX_SENSE.unit.u2, {
+  /* 考点词（原文中出现） */
+  "address": "解决、处理（动词）——helped them address some important issues：帮助他们解决一些重要问题（不是「地址」）",
+  "discipline": "学科（可数名词）——a host of disciplines：一系列学科；注意与本单元外的 discipline「自律」义区分",
+  "specialized": "专业化的、细分的——an increasingly specialized society：一个日益专业化的社会",
+  "notion": "观念、看法——with few notions of liberal education：对通识教育知之甚少（notions 复数）",
+  "define": "把……定义为——defined themselves as well-rounded human beings：把自己定义为全面发展的人（define A as B）",
+  "dismiss": "贬斥、轻蔑地否定——dismiss it as meaningless：把它贬斥为「毫无意义」（dismiss A as B）",
+  "reject": "拒绝、排斥——many students would now reject the appeal for such broad learning：如今许多学生却排斥这种宽口径学习的吸引力",
+  "stimulate": "激发、刺激——stimulate their minds：激发他们的思维",
+  "developmental": "发展性的、促进成长的——a developmental process：一个促进心智成长的发展过程",
+  "utility": "实用性、实用价值——understand both the beauty and utility of liberal education：既理解通识教育的「美」，也理解它的「实用价值」",
+
+  /* 原文其余实词 */
+  "ability": "能力——the ability to recognize and grow on good ideas：识别好点子并加以发扬的能力",
+  "appeal": "吸引力、号召（名词）——the appeal for such broad learning：这种宽口径学习的吸引力",
+  "area": "领域、方面——focus all their attention on a single area：把全部注意力集中在一个领域",
+  "attention": "注意力——focus all their attention on：把全部注意力集中在……上",
+  "beauty": "美、美妙之处——the beauty and utility of liberal education：通识教育之美与实用价值",
+  "begin": "to begin with：首先、第一（议论文列举观点的开头语，文章用它引出第一个理由）",
+  "believe": "认为、相信——They believe that...：他们认为……",
+  "broad": "宽泛的、广博的——broad learning：宽口径的、广博的学习",
+  "center": "center on：以……为中心、围绕——it doesn't center on training people to make money：它不以培养赚钱能力为中心",
+  "college": "大学、学院——their college experience：他们的大学生活经历",
+  "cons": "pros and cons：利与弊（cons 指反对的理由、弊端）",
+  "controversial": "有争议的——a controversial topic：一个有争议的话题",
+  "creative": "有创造力的——the most creative and productive students：最有创造力、最高产的学生",
+  "describe": "描述、介绍——describes a professor of History：介绍了一位历史学教授",
+  "education": "教育；liberal education：通识教育（博雅教育）；general education：通识课程",
+  "excel": "excel in：擅长于、在……中脱颖而出——excel in an increasingly specialized society：在日益专业化的社会中脱颖而出",
+  "experience": "经历、体验——their college experience：他们的大学生活经历",
+  "explore": "探索、涉猎——explored a host of disciplines：探索了一系列学科",
+  "find": "发现（found 是 find 的过去式）——have found great value in liberal education：在通识教育中发现了巨大的价值",
+  "general": "general education：通识教育；general education requirements：通识课程要求（与专业教育相对）",
+  "good": "好的；good ideas：好点子、好想法",
+  "grow": "成长、发展；grow on good ideas：让好点子不断发展壮大（在好点子的基础上继续培育）",
+  "growth": "成长、增长——the growth of their mind：他们心智的成长",
+  "help": "帮助——helped them address some important issues：帮助他们解决一些重要问题",
+  "high": "高的；higher education：高等教育",
+  "history": "历史；a professor of History：一位历史学教授（学科名首字母大写）",
+  "host": "主人、东道主；（a host of）许多、一大批（见下方固定短语）——a host of disciplines：一系列学科",
+  "human": "人的；human beings：人、人类；humanities：人文学科",
+  "humanities": "人文学科（复数）——from the sciences to the humanities：从理科到人文学科",
+  "idea": "想法、点子——good ideas：好点子",
+  "important": "重要的——some important issues：一些重要问题",
+  "issue": "问题、议题——address some important issues：解决一些重要问题",
+  "learn": "学习；broad learning：广博的学习、宽口径的学识",
+  "liberal": "自由的、通识的；liberal education：通识教育（源自拉丁语「自由人应受的教育」，强调广博与心智训练，而非单纯职业技能）",
+  "list": "清单、一连串；a list of pros and cons：一连串赞成与反对的理由",
+  "meaningless": "毫无意义的——dismiss it as meaningless：把它贬斥为「毫无意义」",
+  "mere": "仅仅的、单纯的——mere professionals：单纯的职场专业人士（与「全面发展的人」形成对比）",
+  "mind": "头脑、心智——stimulate their minds（激发他们的思维）/ the growth of their mind（心智的成长）",
+  "money": "钱；make money：赚钱",
+  "necessity": "必要性；必需品——the necessity of taking those general education requirements：修读那些通识课程的必要性",
+  "obtain": "获得、取得——they obtained the ability to...：他们获得了……的能力",
+  "policy-maker": "决策者、政策制定者——Some policy-makers even dismiss it as meaningless：一些决策者甚至把它贬斥为毫无意义",
+  "process": "过程——a developmental process：一个促进成长的发展过程",
+  "productive": "富有成效的、高产的——the most creative and productive students：最有创造力、最高产的学生",
+  "professional": "专业人士（名词，professionals 复数）——instead of mere professionals：而不是单纯的职场人士",
+  "professor": "教授（professors 复数）——a professor of History：一位历史学教授",
+  "promote": "促进、推动——to promote the growth of their mind：促进他们心智的成长",
+  "pros": "pros and cons：利与弊（pros 指赞成、有利的一面）",
+  "recognize": "识别、认出——recognize and grow on good ideas：识别好点子并把它发扬光大",
+  "requirement": "要求、必修项——general education requirements：通识课程要求（必修的通识课）",
+  "science": "科学、理科（sciences 复数）——from the sciences to the humanities：从理科到人文学科",
+  "single": "单一的、单个的——a single area：单一领域",
+  "society": "社会——an increasingly specialized society：日益专业化的社会",
+  "student": "学生（students 复数）——many students would now reject：如今许多学生却会排斥",
+  "take": "修读、选修（课程）——taking those general education requirements：修读那些通识课程",
+  "topic": "话题、主题——a controversial topic：一个有争议的话题",
+  "understand": "理解、明白——understand both the beauty and utility：既理解它的「美」，也理解它的「实用价值」",
+  "use": "利用、使用（used 为过去式）——They used their college experience to stimulate their minds：他们利用大学经历来激发自己的思维",
+  "well-rounded": "全面发展的、多才多艺的——well-rounded human beings：全面发展的人"
+});
+Object.assign(CTX_SENSE.phrase.u2, {
+  "liberal education": "通识教育、博雅教育——强调广博知识与心智训练，而非单纯职业技能",
+  "pros and cons": "利与弊、赞成与反对的理由——with a list of pros and cons：列出一连串赞成与反对的理由",
+  "a host of": "许多、一大批——a host of disciplines：一系列学科",
+  "center on": "以……为中心、聚焦于——doesn't center on training people to make money：不以培养赚钱能力为中心",
+  "dismiss it as": "把它贬斥为、说成是——dismiss it as meaningless：把它说成「毫无意义」",
+  "excel in": "擅长、在……中脱颖而出",
+  "general education": "通识教育（课程）；general education requirements：通识必修课要求",
+  "to begin with": "首先、第一（列举观点时的开头语）",
+  "higher education": "高等教育——in higher education：在高等教育中"
+});
+
+/* ========== Unit 6 · 心灵修复所 ========== */
+Object.assign(CTX_SENSE.unit.u6, {
+  /* 考点词（原文中出现） */
+  "head-on": "迎头地、正面地（副词）——decided to address the adversity head-on：决定迎头面对这一困境",
+  "mind-blowing": "令人震惊的、极具冲击力的——The discovery of her two-year research ... is mind-blowing：她两年研究的发现令人震惊",
+  "privileged": "生活优渥的、养尊处优的——a privileged life：优渥的生活；not privileged or disadvantaged：（志愿者）并非养尊处优，也不是弱势群体",
+  "crashed": "击碎、撞碎（crash 的过去式）——her nephew's suicide due to depression crashed her silent world：侄子因抑郁自杀，击碎了她沉默的世界",
+  "diagnosis": "（疾病的）诊断、诊断结果——she was unwilling to tell anybody about her diagnosis：她不愿把自己的诊断告诉任何人",
+  "misconception": "误解、错误观念——had the misconception that depression was a character flaw：抱有一种误解，认为抑郁症是性格缺陷",
+  "therapies": "治疗、疗法（therapy 的复数）——seeking positive and professional therapies：寻求积极而专业的治疗",
+  "stigma": "污名、耻辱感（不可数）——the feeling of shame and stigma towards depression：对抑郁症的羞耻感与污名感",
+  "heal": "治愈、康复——though depression is hard to heal：尽管抑郁症很难被治愈",
+  "spark": "引发、激起（动词）——expecting to spark a nationwide concern：希望引发全国范围的关注",
+  "flaw": "缺陷、瑕疵——a character flaw：性格缺陷",
+
+  /* 原文其余实词 */
+  "action": "行动（actions 复数）——positive attitudes and actions：积极的态度和行动",
+  "address": "正视、应对、处理——decided to address the adversity head-on：决定迎头面对这一逆境",
+  "admit": "承认——It took weeks for Webber to admit her anxiety and depression：韦伯花了好几周才肯承认自己的焦虑与抑郁",
+  "adversity": "逆境、困境——address the adversity head-on：迎头面对这一困境",
+  "allen": "艾伦（Nikki Webber Allen 的姓；她是非裔美国心理健康倡导者、本文主人公）",
+  "american": "美国的；black Americans：非裔美国人",
+  "anxiety": "焦虑（症）——admit her anxiety and depression：承认自己的焦虑与抑郁",
+  "anybody": "任何人——unwilling to tell anybody：不愿告诉任何人",
+  "attitude": "态度（attitudes 复数）——positive attitudes and actions：积极的态度和行动",
+  "better": "更好；get better：好转、康复——most sufferers can get better：大多数患者能够好转",
+  "black": "黑人的、非裔的——black Americans（非裔美国人）/ a successful black woman（一位成功的黑人女性）",
+  "character": "性格、品格——a character flaw：性格缺陷",
+  "concern": "关注、关切（名词）——spark a nationwide concern：引发全国范围的关注",
+  "dare": "敢、胆敢——Nikki did not dare to admit her weakness：妮基不敢承认自己的软弱",
+  "decide": "决定——decided to address the adversity head-on：决定迎头面对这一困境",
+  "depression": "抑郁症；抑郁——her anxiety and depression：她的焦虑与抑郁",
+  "discovery": "发现——The discovery of her two-year research：她历时两年研究的发现",
+  "drive": "驱使、推动；Driven by...：受……驱使（过去分词作状语）——Driven by the hopeful information：受这些充满希望的信息驱使",
+  "due": "due to：由于、因为——her nephew's suicide due to depression：她侄子因抑郁而自杀",
+  "expect": "expect to do sth：期望做、打算——expecting to spark a nationwide concern：希望引发全国范围的关注",
+  "family": "家庭——the family tragedy：这场家庭悲剧",
+  "get": "get better：好转、变好；get + 形容词/分词表变化——most sufferers can get better through proper treatment：大多数患者通过正确治疗能够好转",
+  "hard": "困难的、艰难的——depression is hard to heal：抑郁症很难被治愈",
+  "harsh": "严酷的、艰难的——When life is harsh：当生活艰难时",
+  "hopeful": "充满希望的——the hopeful information：这些充满希望的信息",
+  "information": "信息、消息（不可数）——Driven by the hopeful information：受这些充满希望的信息驱使",
+  "inspire": "激励、鼓舞（inspired 过去式）——she inspired other sufferers to realize...：她激励其他患者意识到……",
+  "invite": "邀请——By inviting people to join her：通过邀请人们加入她",
+  "join": "加入、参与——join her in sharing the struggle against depression：和她一起分享抗击抑郁的经历",
+  "nephew": "侄子、外甥——her nephew's suicide：她侄子的自杀",
+  "nikki": "妮基（Nikki Webber Allen 的名，本文主人公）",
+  "positive": "积极的、正面的——positive attitudes and actions：积极的态度和行动",
+  "professional": "专业的——professional therapies：专业的治疗",
+  "proper": "适当的、正确的——through proper treatment：通过正确的治疗",
+  "research": "研究（名词）——her two-year research on anxiety and depression：她历时两年对焦虑与抑郁的研究",
+  "seek": "寻求——seeking positive and professional therapies：寻求积极而专业的治疗",
+  "shake": "摇动、抖动；shake it off：把它甩掉、摆脱它",
+  "shame": "羞耻、羞愧——the feeling of shame and stigma：羞耻感与污名感",
+  "share": "分享、讲述——decided to share her story of struggle：决定分享自己挣扎的经历",
+  "silence": "沉默；in silence：默默地、沉默地——only suffering in silence：只能默默承受",
+  "silent": "沉默的、无声的——her silent world：她沉默的世界",
+  "story": "故事、经历——her story of struggle：她与抑郁抗争的经历",
+  "struggle": "挣扎、抗争（名词/动词）——her story of struggle（她挣扎的经历）/ the struggle against depression（抗击抑郁的斗争）",
+  "successful": "成功的——a successful black woman：一位成功的黑人女性",
+  "sufferer": "患者、受苦者（sufferers 复数）——most sufferers can get better：大多数患者能够好转",
+  "suffering": "默默忍受（suffering in silence：默默承受痛苦）；名词「痛苦、苦难」",
+  "tell": "告诉——tell anybody about her diagnosis：把她的诊断告诉任何人",
+  "therapy": "治疗、疗法——professional therapies：专业的治疗",
+  "tragedy": "悲剧、惨剧——the family tragedy：这场家庭悲剧",
+  "treatment": "治疗、疗法——through proper treatment：通过正确的治疗",
+  "true": "真的；This is true for...：对……来说确实如此",
+  "two-year": "为期两年的（复合形容词）——her two-year research：她历时两年的研究",
+  "unwilling": "不愿意的、不情愿的——was unwilling to tell anybody：不愿告诉任何人",
+  "weakness": "软弱、脆弱；弱点——admit her weakness：承认自己的软弱",
+  "webber": "韦伯（Nikki Webber Allen 的中间姓）",
+  "week": "周、星期——It took weeks：花了好几周",
+  "woman": "女性、女人——a successful black woman：一位成功的黑人女性",
+  "wonder": "work wonders：创造奇迹、产生奇效——positive attitudes and actions may work wonders：积极的态度和行动或许能创造奇迹"
+});
+Object.assign(CTX_SENSE.phrase.u6, {
+  "work wonders": "创造奇迹、产生奇效——may work wonders：或许能创造奇迹",
+  "in silence": "沉默地、默默地——suffering in silence：默默承受痛苦",
+  "shake it off": "把它甩掉、摆脱它——shake it off by seeking positive and professional therapies：通过寻求积极而专业的治疗摆脱它",
+  "due to": "由于、因为——her nephew's suicide due to depression：她侄子因抑郁而自杀",
+  "get better": "好转、康复——most sufferers can get better：大多数患者能够好转",
+  "a character flaw": "性格缺陷——depression was a character flaw：抑郁症是性格缺陷",
+  "against depression": "抗击抑郁——the struggle against depression：抗击抑郁的斗争",
+  "a nationwide concern": "全国范围的关注——spark a nationwide concern：引发全国范围的关注",
+  "driven by": "受……驱使、在……的推动下——Driven by the hopeful information：受这些充满希望的信息驱使"
+});
+
+/* ========== Unit 7 · 奥运志愿之城 ========== */
+Object.assign(CTX_SENSE.unit.u7, {
+  /* 考点词（原文中出现） */
+  "undertake": "承担、从事（动词）——undertake a great deal of impressive and valuable volunteer work：承担大量令人赞叹且有价值的志愿服务工作",
+  "trauma": "精神创伤——overcome the trauma caused by the suicide bombings of July 7, 2005：走出2005年7月7日自杀式爆炸袭击造成的精神创伤",
+  "step": "step in：介入、出面干预（动词 step 本义「迈步」，名词「步骤」）——the British government does not step in：英国政府并不出面介入",
+  "edifice": "大厦、宏伟建筑（比喻义）——a lasting edifice can be constructed：一座持久的「大厦」（喻志愿精神的长久基业）由此可以构建起来",
+  "deter": "阻止、威慑、使打消念头——remove any obstructions that deter people from volunteering：清除任何打消人们参与志愿服务念头的障碍",
+  "disadvantaged": "处于弱势的、生活困难的（the disadvantaged 弱势群体）——These volunteers were not privileged or disadvantaged：这些志愿者并非养尊处优，也不是弱势群体",
+  "donated": "捐赠、捐出（donate 的过去式）——Thousands of people donated their time：成千上万的人捐出他们的时间",
+  "preserved": "保存、维护（preserve 的过去分词）——their spirit can be nurtured, preserved and enlarged：他们的精神可以被培育、保存和壮大",
+  "resonates": "引起共鸣——As the notion ... resonates with us：当「志愿服务至关重要」这一理念与我们产生共鸣时",
+  "boost": "推动、促进（名词）——The 2012 Olympics Games had given an enormous boost to volunteering in Britain：2012年奥运会极大地推动了英国的志愿服务",
+
+  /* 原文其余实词 */
+  "aspect": "方面、一面——the most magnificent aspect of the event：这场盛会最亮眼的一面",
+  "believe": "认为（believed 是过去式）——Dr. Hartle believed that...：哈特尔博士认为……",
+  "bombing": "爆炸袭击（bombings 复数）——the suicide bombings of July 7, 2005：2005年7月7日的自杀式爆炸袭击",
+  "britain": "英国——volunteering in Britain：英国的志愿服务",
+  "british": "英国的、英国人的——the British government：英国政府",
+  "construct": "建造、构建（constructed 过去分词）——a lasting edifice can be constructed：一座持久的「大厦」可以被构建起来",
+  "country": "国家——securing a country's future：保障一个国家的未来",
+  "culture": "文化、风尚——a new culture of volunteering：一种新的志愿服务文化",
+  "deal": "a great deal of：大量的（修饰不可数名词）——a great deal of impressive and valuable volunteer work：大量令人赞叹且有价值的志愿服务工作",
+  "dr": "Dr. = Doctor：博士、医生——Dr. Hartle：哈特尔博士",
+  "efficiently": "高效地（副词）——make the Games function efficiently：让奥运会高效地运转",
+  "enable": "使能够、使成为可能（enabled 过去式）——had enabled London to overcome the trauma：使伦敦得以走出那场创伤",
+  "encourage": "鼓励、促进——encourage the culture of volunteering to flourish：鼓励志愿服务文化更加蓬勃地发展",
+  "enjoyably": "愉快地（副词）——function efficiently and enjoyably：高效而愉快地运转",
+  "enlarge": "扩大、壮大（enlarged 过去分词）——nurtured, preserved and enlarged：被培育、保存和壮大",
+  "enormous": "巨大的——an enormous boost：巨大的推动",
+  "essential": "至关重要的、必不可少的——volunteering is essential to securing a country's future：志愿服务对保障国家的未来至关重要",
+  "event": "大事、盛会——the most magnificent aspect of the event：这场盛会（奥运会）最亮眼的一面",
+  "everything": "一切、所有事物——provide everything the volunteers want：提供志愿者所需要的一切",
+  "flourish": "繁荣、蓬勃发展——encourage the culture of volunteering to flourish：鼓励志愿服务文化蓬勃发展",
+  "foundation": "基础；lay the foundation for：为……奠定基础——have laid the foundation for a new culture of volunteering：为一种新的志愿服务文化奠定了基础",
+  "function": "运转、起作用（动词）——make the Games function efficiently：让奥运会高效运转",
+  "future": "未来——securing a country's future：保障一个国家的未来",
+  "game": "比赛、运动会（Games 大写复数指奥运会）——the 2012 Olympics Games：2012年奥运会",
+  "give": "给、带来（given 是过去分词）——had given an enormous boost to volunteering：极大地推动了志愿服务",
+  "government": "政府——the British government：英国政府",
+  "hartle": "哈特尔（Dr. Hartle，研究奥运志愿服务遗产的学者）",
+  "impressive": "令人赞叹的、令人印象深刻的——impressive and valuable volunteer work：令人赞叹且有价值的志愿服务工作",
+  "july": "七月——the suicide bombings of July 7, 2005：2005年7月7日的自杀式爆炸袭击",
+  "lay": "laid 是 lay 的过去式：奠定、放置；lay the foundation for：为……奠定基础",
+  "lasting": "持久的、长久的——a lasting edifice：一座持久的「大厦」（长久留存的基业）",
+  "legacy": "遗产、留传下来的东西——to be the legacy of the Games：成为奥运遗产",
+  "london": "伦敦——enabled London to overcome the trauma：使伦敦得以走出那场创伤",
+  "magnificent": "壮丽的、极好的、亮眼的——the most magnificent aspect of the event：盛会最亮眼的一面",
+  "new": "新的——a new culture of volunteering：一种新的志愿服务文化",
+  "notion": "理念、观念——the notion that volunteering is essential：志愿服务至关重要的这一理念",
+  "nowadays": "如今、现今——Nowadays, many people undertake...：如今，许多人承担……",
+  "nurture": "培育、培养（nurtured 过去分词）——can be nurtured, preserved and enlarged：可以被培育、保存和壮大",
+  "obstruction": "障碍、阻碍（obstructions 复数）——remove any obstructions：清除任何障碍",
+  "olympics": "奥林匹克运动会——the 2012 Olympics Games：2012年奥运会",
+  "overcome": "克服、走出——overcome the trauma：走出精神创伤",
+  "provide": "提供——provide everything the volunteers want：提供志愿者所需要的一切",
+  "remove": "移除、清除——remove any obstructions：清除任何障碍",
+  "secure": "保障、确保（动词）——essential to securing a country's future：对保障一个国家的未来至关重要",
+  "special": "特别的、特殊的——special in any way at all：有任何特别之处",
+  "spirit": "精神——their spirit can be nurtured...：他们的精神可以被培育……",
+  "thousand": "千；thousands of：成千上万的——Thousands of people donated their time：成千上万的人捐出时间",
+  "time": "时间——donated their time：捐出他们的时间",
+  "valuable": "有价值的——impressive and valuable volunteer work：令人赞叹且有价值的志愿服务工作",
+  "volunteer": "志愿者（名词）；volunteering：志愿服务——These volunteers：这些志愿者",
+  "way": "方式、方面；in any way at all：在任何方面、以任何方式——or indeed special in any way at all：或者说确实没有任何特别之处",
+  "volunteering": "志愿服务（动名词/名词）——an enormous boost to volunteering in Britain：对英国志愿服务的巨大推动"
+});
+Object.assign(CTX_SENSE.phrase.u7, {
+  "step in": "介入、出面干预——the British government does not step in：英国政府并不出面介入",
+  "a great deal of": "大量的（修饰不可数名词）——a great deal of ... volunteer work：大量志愿服务工作",
+  "lay the foundation for": "为……奠定基础——have laid the foundation for a new culture of volunteering：为一种新的志愿服务文化奠定了基础",
+  "resonates with": "与……产生共鸣——resonates with us：引起我们的共鸣",
+  "deter people from": "打消人们……的念头、阻止人们……——deter people from volunteering：打消人们参与志愿服务的念头",
+  "even though": "尽管、即使（引导让步状语从句）——even though the British government does not step in：尽管英国政府并不出面介入",
+  "suicide bombings": "自杀式爆炸袭击——the suicide bombings of July 7, 2005：2005年7月7日的自杀式爆炸袭击",
+  "the legacy of": "……的遗产——the legacy of the Games：奥运遗产",
+  "in any way": "在任何方面、以任何方式——special in any way at all：有任何特别之处",
+  "at all": "根本、丝毫（用于加强语气）——in any way at all：有任何一点"
+});
+
+/* 补漏：审计后补齐的原文语义 */
+Object.assign(CTX_SENSE.unit.u1, {
+  "balance": "平衡——trying to strike a balance between technology and life：试图在科技与生活之间取得平衡",
+  "balanced": "平衡的、有节制的——a healthy and balanced life：健康而平衡的生活",
+  "leading": "leading to：导致、造成（lead 的现在分词）——leading to an increasingly endangered waldeinsamkeit：导致「森林独处」的体验日益濒危",
+  "wasteland": "荒地、废地——depending on wilderness or wasteland：依赖荒野或荒废之地",
+  "wilderness": "荒野、旷野——depend on wilderness：依赖荒野"
+});
+Object.assign(CTX_SENSE.unit.u2, {
+  "focus": "集中（注意力）——focus all their attention on a single area：把全部注意力集中在一个领域",
+  "see": "看到；see ... as ...：把……看作——They saw education as a developmental process：他们把教育看作一个促进成长的发展过程",
+  "used": "利用、使用（use 的过去式）——They used their college experience to stimulate their minds：他们利用大学经历来激发自己的思维",
+  "training": "培养、训练——training people to make money：培养人们赚钱",
+  "value": "价值——have found great value in liberal education：在通识教育中发现了巨大的价值"
+});
+Object.assign(CTX_SENSE.unit.u6, {
+  "nationwide": "全国范围的——spark a nationwide concern：引发全国范围的关注",
+  "take": "It took weeks for sb to do sth：某人花了好几周才做某事——It took weeks for Webber to admit her anxiety and depression：韦伯花了好几周才肯承认自己的焦虑和抑郁"
+});
+
+/* ---------- 原文语义（词在原文中的意思） ---------- */
+const CTX_STOP_TOKENS = new Set("a an the of to in on at for with from by as it its this that these those is are was were be been being and or but not no they their them he his him she her we our you your i my me do does did have has had so if than then there here when while who which what how why where into over up out about after before between through during without within under again both each against towards though even also only just very too still now thus however because since indeed all any some more most other such own same".split(" "));
+
+function normCtxText(t){ return String(t || "").replace(/[\u2019\u2018]/g, "'").replace(/\s+/g, " ").trim(); }
+function ctxEscRe(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+/* 找 ctxText 对应哪个单元的哪一段原文 */
+function findCtxPara(ctxText){
+  const t = normCtxText(ctxText);
+  if(!t) return null;
+  for(const u of UNITS){
+    for(let i = 0; i < u.paras.length; i++){
+      const p = normCtxText(String(u.paras[i]).replace(/\{\{|\}\}/g, ""));
+      if(p === t) return { uid: u.id, pi: i };
+    }
+  }
+  return null;
+}
+
+function ctxCands(raw, info, unitWord){
+  const out = [];
+  const push = s => { const v = normCtxText(s).toLowerCase(); if(v && out.indexOf(v) < 0) out.push(v); };
+  push(raw);
+  if(info && info.key) push(info.key);
+  if(unitWord) push(unitWord);
+  return out;
+}
+
+/* 找到被点词所在位置附近命中的固定短语 */
+function ctxFindPhrase(uid, cands, ctxText, occIdx){
+  const t = normCtxText(ctxText).toLowerCase();
+  if(!t) return null;
+  if(cands.every(c => CTX_STOP_TOKENS.has(c))) return null;
+  const positions = [];
+  for(const c of cands){
+    const re = new RegExp("(^|[^a-z])" + ctxEscRe(c) + "($|[^a-z])", "g");
+    let m;
+    while((m = re.exec(t))){
+      const st = m.index + m[1].length;
+      positions.push(st);
+      re.lastIndex = st + c.length;
+    }
+  }
+  positions.sort((a, b) => a - b);
+  const p = (occIdx >= 0 && occIdx < positions.length) ? positions[occIdx] : (positions.length ? positions[0] : -1);
+  let best = null;
+  const maps = [CTX_SENSE.phrase[uid], CTX_SENSE.phrase.all];
+  for(const mp of maps){
+    if(!mp) continue;
+    for(const key in mp){
+      const g = mp[key];
+      if(!g) continue;
+      const ph = key.toLowerCase();
+      const inPh = cands.some(c => new RegExp("(^|[^a-z])" + ctxEscRe(c) + "($|[^a-z])").test(ph));
+      if(!inPh) continue;
+      const re = new RegExp("(^|[^a-z])" + ctxEscRe(ph) + "($|[^a-z])", "g");
+      let m;
+      while((m = re.exec(t))){
+        const s0 = m.index + m[1].length, e0 = s0 + ph.length;
+        re.lastIndex = e0;
+        const d = p < 0 ? 0 : (p >= s0 && p < e0 ? 0 : Math.min(Math.abs(p - s0), Math.abs(p - e0)));
+        if(d > 4) continue;
+        const score = d === 0 ? 0 : 1;
+        if(!best || score < best.score || (score === best.score && ph.length > best.len)){
+          best = { phrase: key, gloss: g, score, len: ph.length };
+        }
+      }
+    }
+  }
+  return best;
+}
+
+function ctxSenseFor(raw, info, unitE, ctxText, occIdx, inUnit, extraWord){
+  let uid = null, pi = -1;
+  const hit = findCtxPara(ctxText);
+  if(hit){ uid = hit.uid; pi = hit.pi; }
+  else if(unitE){ uid = unitE.u.id; }
+  else if(inUnit && typeof cur !== "undefined" && cur && cur.u){ uid = cur.u.id; }
+  if(!uid) return null;
+  const unitWord = unitE ? unitE.w.w : null;
+  const cands = ctxCands(raw, info, unitWord);
+  if(extraWord && cands.indexOf(normCtxText(extraWord).toLowerCase()) < 0) cands.push(normCtxText(extraWord).toLowerCase());
+  const tbl = CTX_SENSE.unit[uid] || {};
+  const base = CTX_SENSE.base || {};
+  let gloss = null;
+  for(const c of cands){ if(tbl[c]){ gloss = tbl[c]; break; } }
+  if(!gloss){ for(const c of cands){ if(base[c]){ gloss = base[c]; break; } } }
+  const phrase = ctxFindPhrase(uid, cands, ctxText, occIdx);
+  if(!gloss && !phrase) return null;
+  return { uid, pi, gloss, phrase };
+}
+
+function senseGlossHTML(g){
+  if(!g) return "";
+  const i = g.indexOf("——");
+  if(i < 0) return `<p class="lk-sense-core">${esc(g)}</p>`;
+  const core = g.slice(0, i).trim(), rest = g.slice(i + 2).trim();
+  return `<div class="lk-sense-core">${esc(core)}</div>` + (rest ? `<div class="lk-sense-eg">${esc(rest)}</div>` : "");
+}
+
+/* 收藏时记下当时的文中义快照，从生词本打开也能看到 */
+function ctxSenseSnapshot(raw, info, unitE, ctxText, occIdx, inUnit){
+  try{
+    let extraWord = null;
+    if(!unitE && info && !info.etym && typeof famLinks === "function"){
+      const fl = famLinks(info.key);
+      if(fl && fl.length) extraWord = fl[0].w.w;
+    }
+    const s = ctxSenseFor(raw, info, unitE, ctxText, occIdx, inUnit, extraWord);
+    if(!s) return null;
+    return { g: s.gloss || "", p: s.phrase ? { t: s.phrase.phrase, g: s.phrase.gloss } : null, pi: s.pi, uid: s.uid };
+  }catch(e){ return null; }
+}
+function senseSnapHTML(sn){
+  if(!sn || (!sn.g && !sn.p)) return "";
+  const tag = sn.pi >= 0 ? `<span class="lk-sense-tag">第 ${sn.pi + 1} 段</span>` : `<span class="lk-sense-tag">原文</span>`;
+  const ph = sn.p ? `<div class="lk-sense-ph"><span class="lk-sense-phw">${esc(sn.p.t)}</span>${senseGlossHTML(sn.p.g)}</div>` : "";
+  const wd = sn.g ? `<div class="lk-sense-w">${senseGlossHTML(sn.g)}</div>` : "";
+  return `<div class="lk-sense"><h5><span class="lk-sense-ico">📖</span><span>在原文中的意思</span>${tag}</h5>${wd}${ph}</div>`;
+}
+
+function senseBlockHTML(raw, info, unitE, ctxText, occIdx, inUnit){
+  let s = null;
+  try{
+    /* 点的是考点词的词族成员（如 sniff → sniffing）时，借用该考点词的文中义 */
+    let extraWord = null;
+    if(!unitE && info && !info.etym && typeof famLinks === "function"){
+      const fl = famLinks(info.key);
+      if(fl && fl.length) extraWord = fl[0].w.w;
+    }
+    s = ctxSenseFor(raw, info, unitE, ctxText, occIdx, inUnit, extraWord);
+  }catch(e){ s = null; }
+  if(!s){
+    /* 考点词里的干扰项：原文没有它，明确说明一句 */
+    if(unitE && unitE.ansIdx < 0){
+      return `<div class="lk-sense empty"><h5><span class="lk-sense-ico">📖</span><span>在原文中的意思</span><span class="lk-sense-tag">未出现</span></h5><div class="lk-sense-eg">原文里没有出现这个词——它是换空时的「替补」干扰项，所以没有文中义，记住词典义和搭配即可。</div></div>`;
+    }
+    return "";
+  }
+  const tag = s.pi >= 0 ? `<span class="lk-sense-tag">第 ${s.pi + 1} 段</span>` : `<span class="lk-sense-tag">原文</span>`;
+  const ph = s.phrase ? `<div class="lk-sense-ph"><span class="lk-sense-phw">${esc(s.phrase.phrase)}</span>${senseGlossHTML(s.phrase.gloss)}</div>` : "";
+  const wd = s.gloss ? `<div class="lk-sense-w">${senseGlossHTML(s.gloss)}</div>` : "";
+  return `<div class="lk-sense"><h5><span class="lk-sense-ico">📖</span><span>在原文中的意思</span>${tag}</h5>${wd}${ph}</div>`;
+}
+
+/* 被点词是所在段落里的第几次出现（用于定位短语） */
+function wordOccurrence(el){
+  const p = el.closest("p");
+  if(!p) return -1;
+  const raw = (el.getAttribute("data-w") || el.textContent || "").trim().toLowerCase();
+  if(!raw) return -1;
+  const all = p.querySelectorAll(".w");
+  let n = 0, found = false;
+  for(const w of all){
+    if(w === el){ found = true; break; }
+    const t = (w.getAttribute("data-w") || w.textContent || "").trim().toLowerCase();
+    if(t === raw) n++;
+  }
+  return found ? n : -1;
+}
+
 function resolveKey(raw, rootFirst){
   const low = norm(raw);
   if(!low || low === "n") return null;
@@ -2044,6 +2740,8 @@ function showLookup(spec){
   const starMap = store.starred || {};
 
   let headHTML = "", bodyHTML = "", starKey = info.key, starWord = info.key, speakWord = info.key;
+  const senseSnap = ctxSenseSnapshot(raw, info, unitE, spec.ctxText, spec.occIdx == null ? -1 : spec.occIdx, !!spec.inUnit);
+  const senseHTML = senseBlockHTML(raw, info, unitE, spec.ctxText, spec.occIdx == null ? -1 : spec.occIdx, !!spec.inUnit) || (spec.starSense ? senseSnapHTML(spec.starSense) : "");
 
   if(unitE){
     const u = unitE.u, w = unitE.w;
@@ -2075,6 +2773,7 @@ function showLookup(spec){
     bodyHTML = `
       <div class="lk-body">
         <div class="lk-zh"><span class="lk-pos">${esc(w.pos || "")}</span><span>${esc(w.zh || "")}</span></div>
+        ${senseHTML}
         ${formHTML}
         <div class="lk-blk"><h5>记忆钩子</h5><p>${wrapWords(w.hook || "", {rootFirst:true})}</p></div>
         <div class="lk-blk lk-list"><h5>高频搭配</h5><p>${wrapWords(w.colloc || "")}</p></div>
@@ -2094,6 +2793,7 @@ function showLookup(spec){
       </div>`;
     bodyHTML = `<div class="lk-body">
         <div class="lk-zh"><span class="lk-pos blue">${esc(e.label)}</span><span>${esc(e.zh)}</span></div>
+        ${senseHTML}
         ${ctxBlockHTML(spec.ctxText, raw)}
       </div>`;
     speakWord = info.key; starWord = label; starKey = info.key;
@@ -2113,6 +2813,7 @@ function showLookup(spec){
       </div>`;
     bodyHTML = `<div class="lk-body">
         <div class="lk-zh">${parsed.pos ? `<span class="lk-pos blue">${esc(parsed.pos)}</span>` : ""}<span>${esc(parsed.zh || "暂无释义")}</span></div>
+        ${senseHTML}
         ${formBits.length ? `<div class="lk-form">${formBits.join(" · ")}</div>` : ""}
         ${linkHTML}
         ${ctxBlockHTML(spec.ctxText, raw)}
@@ -2133,7 +2834,7 @@ function showLookup(spec){
   const card = root.querySelector(".lk-card");
   const sheet = window.innerWidth <= 640;
   if(sheet) card.classList.add("sheet");
-  lk = { el: spec.anchorEl || null, raw, info, starKey, starWord, speak: speakWord, blankIdx: spec.blankIdx != null ? spec.blankIdx : null, rootFirst };
+  lk = { el: spec.anchorEl || null, raw, info, starKey, starWord, speak: speakWord, blankIdx: spec.blankIdx != null ? spec.blankIdx : null, rootFirst, senseSnap: senseSnap || spec.starSense || null };
   if(lk.el && lk.el.isConnected && lk.el.classList.contains("w")) lk.el.classList.add("w-on");
   positionLookup(card, spec.rect || null, sheet);
   requestAnimationFrame(() => { if(card.isConnected) card.classList.add("show"); });
@@ -2148,13 +2849,15 @@ function openLookup(el){
   const ctxText = contextBlockText(el);
   const b = el.getAttribute("data-blank");
   const blankIdx = (b !== null && b !== "") ? +b : null;
-  showLookup({ raw, rootFirst, rect, ctxText, blankIdx, anchorEl: el });
+  const occIdx = wordOccurrence(el);
+  const inUnit = !!el.closest("#tabBody");
+  showLookup({ raw, rootFirst, rect, ctxText, blankIdx, anchorEl: el, occIdx, inUnit });
 }
 function openLookupByStar(s){
   if(!s) return;
   const w = s.word || s.w;
   if(!w) return;
-  showLookup({ raw: w, rootFirst: !!s.r, rect: null, ctxText: "", blankIdx: null, anchorEl: null });
+  showLookup({ raw: w, rootFirst: !!s.r, rect: null, ctxText: "", blankIdx: null, anchorEl: null, occIdx: -1, inUnit: false, starSense: s.s || null });
 }
 
 function toggleStar(){
@@ -2163,7 +2866,7 @@ function toggleStar(){
   const key = lk.starKey;
   let on;
   if(starred[key]){ delete starred[key]; on = false; toast("已从生词本移出"); }
-  else { starred[key] = { word: lk.starWord, key, t: Date.now(), r: lk.rootFirst ? 1 : 0 }; on = true; toast("已收藏到生词本 🔖"); }
+  else { starred[key] = { word: lk.starWord, key, t: Date.now(), r: lk.rootFirst ? 1 : 0, s: lk.senseSnap || null }; on = true; toast("已收藏到生词本 🔖"); }
   save(); updateHeader();
   const btn = document.querySelector('#lookupRoot [data-lk-act="star"]');
   if(btn){ btn.classList.toggle("on", on); btn.textContent = on ? "★ 已收藏" : "☆ 收藏"; }
@@ -3054,7 +3757,7 @@ function renderModal(){
       const meta = starItemInfo(s);
       return `<div class="mk-item">
         <div class="mk-main">
-          <div class="mk-title"><span class="mk-tag" style="background:#FCF1DE;color:#8A5414">生词</span><b class="w" data-w="${esc(s.word)}"${s.r ? ' data-r="1"' : ""}>${esc(s.word)}</b></div>
+          <div class="mk-title"><span class="mk-tag" style="background:#FCF1DE;color:#8A5414">生词</span><b class="w" data-w="${esc(s.word)}"${s.r ? ' data-r="1"' : ""} data-st="${esc(s.key)}">${esc(s.word)}</b></div>
           <div class="mk-zh">${meta.pos ? esc(meta.pos) + " " : ""}${esc(meta.zh)}</div>
         </div>
         <div class="mk-actions">
@@ -3129,6 +3832,11 @@ document.addEventListener("click", e=>{
   if(!el) return;
   e.preventDefault();
   e.stopPropagation();
+  const stKey = el.getAttribute("data-st");
+  if(stKey && store.starred && store.starred[stKey]){
+    openLookupByStar(store.starred[stKey]);
+    return;
+  }
   openLookup(el);
 }, true);
 /* 点空白处收起词卡 */
