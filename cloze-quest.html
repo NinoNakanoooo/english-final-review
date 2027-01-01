@@ -1782,7 +1782,7 @@ const PLURAL_EXC = { diagnoses:"diagnosis", "overtakes":"overtake" };
 const ACRONYM_SKIP = /^[A-Z]$/;
 
 /* ===== 原文语义表：点词时显示「在原文中的意思」 ===== */
-const CTX_SENSE = { base: {}, unit: { u1: {}, u2: {}, u6: {}, u7: {} }, phrase: { u1: {}, u2: {}, u6: {}, u7: {}, all: {} } };
+const CTX_SENSE = { base: {}, unit: { u1: {}, u2: {}, u6: {}, u7: {} }, phrase: { u1: {}, u2: {}, u6: {}, u7: {}, all: {} }, alt: {} };
 
 /* 通用词 / 功能词 / 多单元共用词 */
 Object.assign(CTX_SENSE.base, {
@@ -2300,6 +2300,251 @@ Object.assign(CTX_SENSE.unit.u6, {
   "take": "It took weeks for sb to do sth：某人花了好几周才做某事——It took weeks for Webber to admit her anxiety and depression：韦伯花了好几周才肯承认自己的焦虑和抑郁"
 });
 
+/* ========== 逐词多义表：同一单词在不同句子/语境下给不同文中义 ==========
+   查找顺序：按候选词（点到的原形 → 词元）依次查 alt[词]；每条按数组顺序
+   去匹配「被点词所在的那一句」；先命中先得。都没命中才回落到 unit / base 表。*/
+Object.assign(CTX_SENSE.alt, {
+  /* —— 跨单元 / 同单元多义 —— */
+  "work": [
+    { re: /works?\s+wonders?/i, g: "起作用、产生奇效（work wonders 创造奇迹）——positive attitudes and actions may work wonders：积极的态度和行动或许能创造奇迹" },
+    { re: /volunteer\s+work|valuable\s+volunteer/i, g: "工作、劳动（不可数名词）——impressive and valuable volunteer work：令人赞叹且有价值的志愿服务工作" },
+    { re: /\bwork\b/i, g: "工作、劳动（不可数名词）" }
+  ],
+  "works": [
+    { re: /works?\s+wonders?/i, g: "起作用、产生奇效（work wonders 创造奇迹）——may work wonders：或许能创造奇迹" }
+  ],
+  "leading": [
+    { re: /leading\s+to\b/i, g: "导致、造成（lead to）——leading to an increasingly endangered waldeinsamkeit：导致「森林独处」的体验日益濒危" },
+    { re: /leading\s+a\b|lead\s+a\b/i, g: "过着（lead a ... life 过……生活）——People's practice of leading a healthy and balanced life：人们追求健康而平衡生活的做法" }
+  ],
+  "lead": [
+    { re: /leading\s+to\b|leads?\s+to\b/i, g: "导致、造成（lead to）——leading to an increasingly endangered waldeinsamkeit：导致「森林独处」的体验日益濒危" },
+    { re: /lead(?:ing|s)?\s+a\b/i, g: "过着（lead a ... life 过……生活）——leading a healthy and balanced life：过着健康而平衡的生活" }
+  ],
+  "break": [
+    { re: /clean\s+break/i, g: "断绝、决裂（clean break 一刀两断）——a clean break from technology：与科技彻底「断联」" },
+    { re: /intentional\s+breaks|breaks?\s+from|take\s+.{0,16}breaks/i, g: "（短暂的）休息、间歇——take intentional breaks from a highly technological world：有意识地暂时离开高度科技化的世界" },
+    { re: /\bbreaks?\b/i, g: "休息、间歇；断绝" }
+  ],
+  "breaks": [
+    { re: /clean\s+breaks?/i, g: "断绝、决裂（clean break 一刀两断）——a clean break from technology：与科技彻底「断联」" },
+    { re: /intentional\s+breaks|breaks?\s+from|take\s+.{0,16}breaks/i, g: "（短暂的）休息、间歇——take intentional breaks from a highly technological world：有意识地暂时离开高度科技化的世界" },
+    { re: /\bbreaks?\b/i, g: "休息、间歇；断绝" }
+  ],
+  "make": [
+    { re: /make\s+(?:\w+\s+){0,2}attempts/i, g: "做出、进行——make bizarre attempts：做出各种古怪的尝试" },
+    { re: /make\s+money/i, g: "赚（钱）——training people to make money：培养人们赚钱" },
+    { re: /make\s+the\s+Games|make\s+.{0,20}function/i, g: "使、让（后接宾语 + 动词原形）——make the Games function efficiently：让奥运会高效运转" },
+    { re: /\bmake\b/i, g: "使、让；做出" }
+  ],
+  "great": [
+    { re: /great\s+deal\s+of/i, g: "大量的（a great deal of 修饰不可数名词）——a great deal of impressive and valuable volunteer work：大量令人赞叹且有价值的志愿服务工作" },
+    { re: /great\s+value/i, g: "大的、巨大的——found great value in liberal education：在通识教育中发现了巨大的价值" },
+    { re: /\bgreat\b/i, g: "大的、巨大的" }
+  ],
+  "even": [
+    { re: /even\s+though/i, g: "even though：尽管、即使（引导让步状语从句）——even though the British government does not step in：尽管英国政府并不出面介入" },
+    { re: /even\s+more/i, g: "更加、甚至更……（even 修饰比较级）——flourish even more：发展得更加蓬勃" },
+    { re: /even\s+dismiss/i, g: "甚至（副词，加强语气）——Some policy-makers even dismiss it as meaningless：一些决策者甚至把它贬斥为毫无意义" },
+    { re: /\beven\b/i, g: "甚至（副词，加强语气）" }
+  ],
+  "though": [
+    { re: /even\s+though/i, g: "even though：尽管、即使（复合连词，引导让步状语从句）——even though the British government does not step in：尽管英国政府并不出面介入" },
+    { re: /\bthough\b/i, g: "虽然、尽管（引导让步状语从句，可放在主句之后）——though depression is hard to heal：尽管抑郁症很难治愈" }
+  ],
+  "as": [
+    { re: /as\s+the\s+notion/i, g: "随着、由于（连词，引导时间/原因状语从句）——As the notion ... resonates with us：随着这一理念引起我们的共鸣" },
+    { re: /as\s+a\s+successful/i, g: "作为（介词，表身份）——As a successful black woman：作为一名成功的黑人女性" },
+    { re: /defined\s+themselves\s+as|define\s+\w+\s+as/i, g: "把……定义为（define A as B）——defined themselves as well-rounded human beings：把自己定义为全面发展的人" },
+    { re: /as\s+meaningless|as\s+a(?:\(n\))?\s+developmental/i, g: "把……看作、贬斥为（as 引出宾语补足语）——dismiss it as meaningless：把它贬斥为毫无意义 / saw education as a developmental process：把教育看作一个发展过程" },
+    { re: /as\s+well\s+as/i, g: "以及、和（as well as）" },
+    { re: /\bas\b/i, g: "作为；像……一样；当……时（按本句搭配判断）" }
+  ],
+  "it": [
+    { re: /it\s+was\s+.{0,90}?\bthat\b/i, g: "强调句结构：It was ... that ...（正是……才……）——She realized it was the feeling of shame and stigma that caused the family tragedy：她意识到正是羞耻感与污名化造成了这场家庭悲剧" },
+    { re: /it\s+took\b/i, g: "形式主语：It took sb. time to do sth. 某人花了……时间才做某事——It took weeks for Webber to admit her anxiety：韦伯花了好几周才肯承认自己的焦虑" },
+    { re: /shake\s+it\s+off/i, g: "它（指代抑郁、羞耻感等困扰）——shake it off：把它甩掉、摆脱它" },
+    { re: /dismiss\s+it\s+as|it\s+doesn't\s+center/i, g: "它（指代上文提到的通识教育）——dismiss it as meaningless：把它贬斥为毫无意义" },
+    { re: /\bit\b/i, g: "它（代词，指代上文提到的内容）" }
+  ],
+  "that": [
+    { re: /it\s+was\s+.{0,90}?\bthat\b/i, g: "强调句的连接词（It was ... that ... 正是……才……）——it was the feeling of shame and stigma towards depression that caused the family tragedy：正是对抑郁的羞耻感与污名化造成了这场家庭悲剧" },
+    { re: /it(?:\x27s| is)\s+understandable\s+that/i, g: "引导主语从句（It is understandable that ...：……是可以理解的）——It\x27s understandable that people take intentional breaks：人们有意识地休息一下是可以理解的" },
+    { re: /obstructions\s+that/i, g: "引导定语从句，修饰前面的名词 obstructions——any obstructions that deter people from volunteering：任何阻止人们参与志愿服务的障碍" },
+    { re: /the\s+truth\s+is\s+that/i, g: "引导表语从句（The truth is that ...：事实是……）——The truth is that the more accessible the Internet, the more urgent ...：事实是，互联网越触手可及，逃离的渴望就越迫切" },
+    { re: /misconception\s+that|notion\s+that/i, g: "引导同位语从句，说明前面名词的具体内容——the misconception that depression was a character flaw：抑郁症是性格缺陷这一误解" },
+    { re: /believe(?:s|d)?\s+that|realized\s+that/i, g: "引导宾语从句的连词（本身无词义）——They believe that ...：他们认为……" },
+    { re: /\bthat\b/i, g: "引导从句的连词（本身无词义，按本句判断是宾语从句还是定语从句）" }
+  ],
+  "more": [
+    { re: /the\s+more\b.{0,90}\bthe\s+more\b/i, g: "the more ..., the more ...：越……就越……——the more accessible the Internet, the more urgent people's desire to escape：互联网越触手可及，人们逃离的渴望就越迫切" },
+    { re: /even\s+more/i, g: "更、更加（more 作比较级修饰语）——flourish even more：发展得更加蓬勃" },
+    { re: /\bmore\b/i, g: "更多；更（比较级）" }
+  ],
+  "most": [
+    { re: /most\s+(?:sufferers|people|students|of)\b/i, g: "大多数（most + 复数名词，泛指）——most sufferers can get better：大多数患者都能好转" },
+    { re: /\bmost\b/i, g: "最……（the most + 形容词/副词，构成最高级）——the most magnificent aspect：最亮眼的一面" }
+  ],
+  "all": [
+    { re: /at\s+all\b/i, g: "at all（加强语气）根本、丝毫——special in any way at all：有任何特别之处" },
+    { re: /\ball\b/i, g: "全部、所有——focus all their attention：把全部注意力集中起来" }
+  ],
+  "from": [
+    { re: /from\s+the\s+sciences\s+to/i, g: "从……到……——from the sciences to the humanities：从理科到人文学科" },
+    { re: /deter\s+people\s+from|from\s+volunteering/i, g: "deter sb. from doing sth.：阻止、打消某人做某事（from 表示“不去做”）——deter people from volunteering：打消人们参与志愿服务的念头" },
+    { re: /(?:break|breaks|away)\s+from|from\s+technology/i, g: "脱离、远离——a clean break from technology：与科技彻底断联 / run away from the distractions：逃离种种干扰" },
+    { re: /\bfrom\b/i, g: "从、来自（介词）" }
+  ],
+  "with": [
+    { re: /to\s+begin\s+with/i, g: "to begin with：首先、第一（列举观点时的开头语）——To begin with, the author describes a professor of History：首先，作者描述了一位历史教授" },
+    { re: /with\s+signals/i, g: "用、以（工具/方式）——smother the planet with signals：用信号把地球捂得密不透风" },
+    { re: /with\s+us\b/i, g: "与……一起；对……（resonate with sb. 引起某人的共鸣）——resonates with us：引起我们的共鸣" },
+    { re: /with\s+few\s+notions/i, g: "具有、带有（with few notions of 对……知之甚少）——Some professors, with few notions of liberal education：一些对通识教育知之甚少的教授" },
+    { re: /with\s+a\s+list/i, g: "带有、具有——with a list of pros and cons：带有一连串赞成与反对的理由" },
+    { re: /with\s+a(?:\(n\))?\s+privileged/i, g: "拥有、过着——a successful black woman with a(n) privileged life：一位生活优渥的成功黑人女性" },
+    { re: /\bwith\b/i, g: "和……一起；具有；用（介词）" }
+  ],
+  "on": [
+    { re: /center\s+on/i, g: "以……为中心、聚焦于——doesn't center on training people to make money：不以培养赚钱能力为中心" },
+    { re: /research\s+on|on\s+anxiety/i, g: "关于、涉及——research on anxiety and depression：关于焦虑与抑郁的研究" },
+    { re: /focus\s+.{0,24}\bon\b|on\s+a\s+single\s+area/i, g: "在……上（把注意力集中在……上）——focus all their attention on a single area：把全部注意力集中在一个领域" },
+    { re: /depend(?:ing|s)?\s+on\b/i, g: "depend on：依赖、依靠——instead of depending on wilderness or wasteland：而不是依赖荒野或荒废之地" },
+    { re: /grow\s+on\b/i, g: "grow on good ideas：在好点子上继续发展、发扬" },
+    { re: /\bon\b/i, g: "在……上；关于（介词）" }
+  ],
+  "by": [
+    { re: /day\s+by\s+day/i, g: "day by day：一天天地、日益——increasingly endangered waldeinsamkeit day by day：让「森林独处」的体验一天比一天濒危" },
+    { re: /by\s+(?:ourselves|myself|themselves|himself|herself)/i, g: "靠（某人）自己（by oneself）——create waldeinsamkeit by ourselves：靠我们自己创造「森林独处」" },
+    { re: /(?:caused|driven)\s+by\b/i, g: "被、由（被动语态中引出原因/执行者）——the trauma caused by the suicide bombings：由自杀式爆炸袭击造成的创伤 / Driven by the hopeful information：受这些信息鼓舞" },
+    { re: /by\s+(?:seeking|inviting|using|working)\b/i, g: "通过、靠（方式/手段）——by seeking positive and professional therapies：通过寻求积极而专业的治疗" },
+    { re: /\bby\b/i, g: "通过、靠（方式）；被、由（被动）" }
+  ],
+  "for": [
+    { re: /took\s+weeks\s+for\b/i, g: "for sb.：对某人来说（It took + 时间 + for sb. to do sth.）——It took weeks for Webber to admit her anxiety：韦伯花了好几周才肯承认自己的焦虑" },
+    { re: /true\s+for\b/i, g: "对……来说——This is true for Nikki Webber Allen：对尼基·韦伯·艾伦来说确实如此" },
+    { re: /appeal\s+for\b/i, g: "对……的呼吁/吸引力——the appeal for such broad learning：对这种宽口径学习的呼吁" },
+    { re: /foundation\s+for\b/i, g: "为……（奠定基础）——laid the foundation for a new culture of volunteering：为一种新的志愿服务文化奠定了基础" },
+    { re: /\bfor\b/i, g: "为了；对于；长达（介词）" }
+  ],
+  "suicide": [
+    { re: /suicide\s+bombings?/i, g: "自杀式（作定语）——the suicide bombings of July 7, 2005：2005年7月7日的自杀式爆炸袭击" },
+    { re: /\bsuicide\b/i, g: "自杀（名词）——her nephew's suicide due to depression：她侄子因抑郁而自杀" }
+  ],
+  "privileged": [
+    { re: /not\s+privileged|privileged\s+or\s+disadvantaged/i, g: "养尊处优的、享有特权的——These volunteers were not privileged or disadvantaged：这些志愿者既非养尊处优，也非弱势群体" },
+    { re: /privileged\s+life/i, g: "生活优渥的——a(n) privileged life：优渥的生活" }
+  ],
+  "share": [
+    { re: /share\s+(?:her|his|their|my)?\s*story/i, g: "分享、讲述——decided to share her story of struggle：决定讲述自己挣扎的经历" },
+    { re: /shar(?:e|ing)\s+the\s+struggle/i, g: "共同经历、共同分担——join her in sharing the struggle against depression：加入她共同分担抗击抑郁的艰难" },
+    { re: /\bshar(?:e|ing)\b/i, g: "分享；分担" }
+  ],
+  "positive": [
+    { re: /positive\s+and\s+professional|positive\s+therapies|therapies/i, g: "积极的、正面的（positive and professional therapies 积极而专业的治疗）" },
+    { re: /positive\s+attitudes/i, g: "积极的、乐观的——positive attitudes and actions：积极的态度和行动" },
+    { re: /\bpositive\b/i, g: "积极的、正面的" }
+  ],
+  "practice": [
+    { re: /pointless\s+practice|a(?:\(n\))?\s+practice/i, g: "做法、举动——a(n) pointless practice to seek the feeling of solitude：一种求取孤独感的徒劳做法" },
+    { re: /people's\s+practice|practice\s+of\s+leading/i, g: "做法、实践——People's practice of leading a healthy and balanced life：人们追求健康而平衡生活的做法" },
+    { re: /\bpractice\b/i, g: "做法、实践" }
+  ],
+  "feeling": [
+    { re: /feeling\s+of\s+solitude/i, g: "感觉、……感——the feeling of solitude：孤独感（对独处之自在的渴望）" },
+    { re: /feeling\s+of\s+shame/i, g: "感觉、……感——the feeling of shame：羞耻感" },
+    { re: /\bfeeling\b/i, g: "感觉、感受" }
+  ],
+  "still": [
+    { re: /but\s+still|still\s*,/i, g: "仍然、还是（副词）——but still, she was unwilling to tell anybody：但她仍然不愿告诉任何人" },
+    { re: /\bstill\b/i, g: "仍然（副词）" }
+  ],
+  "struggle": [
+    { re: /story\s+of\s+struggle/i, g: "挣扎、奋斗（名词）——her story of struggle：她与抑郁挣扎、奋斗的经历" },
+    { re: /struggle\s+against/i, g: "斗争、抗争——the struggle against depression：抗击抑郁的斗争" },
+    { re: /\bstruggle\b/i, g: "挣扎；斗争" }
+  ],
+  "use": [
+    { re: /did\s+not\s+use|use\s+the\s+internet/i, g: "使用（动词）——did not use the Internet：没有使用互联网" },
+    { re: /use\s+of\b|balanced\s+use/i, g: "使用、用法（名词）——a balanced use of technology：有节制地使用科技" },
+    { re: /\buse\b/i, g: "使用" }
+  ],
+  "used": [
+    { re: /used\s+their\s+college\s+experience|used\s+.{0,20}\bto\s+stimulate/i, g: "利用、使用（use 的过去式）——They used their college experience to stimulate their minds：他们利用大学经历来激发自己的思维" },
+    { re: /be\s+used\s+to/i, g: "be used to：习惯于" }
+  ],
+  "balanced": [
+    { re: /balanced\s+use/i, g: "平衡的、有节制的——a balanced use of technology：有节制地使用科技" },
+    { re: /balanced\s+life/i, g: "平衡的——a healthy and balanced life：健康而平衡的生活" }
+  ],
+  "world": [
+    { re: /silent\s+world/i, g: "世界——crashed her silent world：击碎了她沉默的世界" },
+    { re: /changing\s+world/i, g: "世界——adapt to a changing world：适应不断变化的世界" },
+    { re: /civilized\s+world/i, g: "世界——a highly technological and civilized world：高度科技化、文明化的世界" }
+  ],
+  "such": [
+    { re: /such\s+a\s+feeling/i, g: "这样的、这种——create such a feeling：创造这样的感觉" },
+    { re: /such\s+broad\s+learning/i, g: "如此……的、这种——the appeal for such broad learning：对这种宽口径学习的呼吁" },
+    { re: /\bsuch\b/i, g: "这样的、如此的" }
+  ]
+});
+
+/* 定位被点词：按 TOKEN_RE 分词找到第 occIdx 次出现，取它前后的一小段（带上自己的搭配，不把同句别的词拖进来） */
+function ctxLocateCtx(ctxText, raw, info, occIdx){
+  const t = normCtxText(ctxText);
+  if(!t) return null;
+  const low = t.toLowerCase();
+  const forms = [];
+  const add = s => { const v = String(s || "").toLowerCase().replace(/[\u2019]/g, "'"); if(v && forms.indexOf(v) < 0) forms.push(v); };
+  add(raw);
+  if(info && info.key) add(info.key);
+  let pos = -1, len = 0, fb = -1, fbLen = 0;
+  for(const f of forms){
+    let n = 0, m;
+    TOKEN_RE.lastIndex = 0;
+    while((m = TOKEN_RE.exec(t))){
+      const tok = m[0].toLowerCase().replace(/[\u2019]/g, "'");
+      if(tok !== f) continue;
+      if(fb < 0){ fb = m.index; fbLen = m[0].length; }
+      if(occIdx >= 0 && n === occIdx){ pos = m.index; len = m[0].length; break; }
+      n++;
+    }
+    if(pos >= 0) break;
+  }
+  if(pos < 0 && fb >= 0){ pos = fb; len = fbLen; }
+  if(pos < 0) return null;
+  const s = Math.max(0, pos - 80), e = Math.min(low.length, pos + len + 90);
+  return { win: low.slice(s, e), pos: pos - s, len };
+}
+function ctxLocateWin(ctxText, raw, info, occIdx){
+  const c = ctxLocateCtx(ctxText, raw, info, occIdx);
+  return c ? c.win : "";
+}
+
+/* 用被点词附近的一小段去匹配该词的语境义规则：命中的片段必须真的落在被点词身上（±6 字符），
+   免得旁边另一个词的搭配把它带偏；规则按数组顺序，先命中先得 */
+function ctxAltMatch(cands, win, tp, tl){
+  const alt = CTX_SENSE.alt || {};
+  if(!win) return null;
+  const at = typeof tp === "number" ? tp : -1;
+  const tlen = (typeof tl === "number" && tl > 0) ? tl : 1;
+  for(const c of cands){
+    const arr = alt[c];
+    if(!arr) continue;
+    for(const e of arr){
+      if(!e._g){ try{ e._g = new RegExp(e.re.source, e.re.flags + "g"); }catch(_){ continue; } }
+      const g = e._g;
+      g.lastIndex = 0;
+      let m;
+      while((m = g.exec(win))){
+        if(!m[0].length){ g.lastIndex++; continue; }
+        if(at < 0 || (m.index <= at + tlen + 6 && m.index + m[0].length >= at - 2)) return e.g;
+        if(g.lastIndex <= m.index) g.lastIndex = m.index + 1;
+      }
+    }
+  }
+  return null;
+}
+
 /* ---------- 原文语义（词在原文中的意思） ---------- */
 const CTX_STOP_TOKENS = new Set("a an the of to in on at for with from by as it its this that these those is are was were be been being and or but not no they their them he his him she her we our you your i my me do does did have has had so if than then there here when while who which what how why where into over up out about after before between through during without within under again both each against towards though even also only just very too still now thus however because since indeed all any some more most other such own same".split(" "));
 
@@ -2384,8 +2629,10 @@ function ctxSenseFor(raw, info, unitE, ctxText, occIdx, inUnit, extraWord){
   if(extraWord && cands.indexOf(normCtxText(extraWord).toLowerCase()) < 0) cands.push(normCtxText(extraWord).toLowerCase());
   const tbl = CTX_SENSE.unit[uid] || {};
   const base = CTX_SENSE.base || {};
-  let gloss = null;
-  for(const c of cands){ if(tbl[c]){ gloss = tbl[c]; break; } }
+  /* 先按「被点词所在的这一句」查逐词多义表；命中就用这一句的语境义 */
+  const loc = ctxLocateCtx(ctxText, raw, info, occIdx);
+  let gloss = loc ? ctxAltMatch(cands, loc.win, loc.pos, loc.len) : null;
+  if(!gloss){ for(const c of cands){ if(tbl[c]){ gloss = tbl[c]; break; } } }
   if(!gloss){ for(const c of cands){ if(base[c]){ gloss = base[c]; break; } } }
   const phrase = ctxFindPhrase(uid, cands, ctxText, occIdx);
   if(!gloss && !phrase) return null;
