@@ -182,16 +182,22 @@ mark.key.open{box-shadow:0 0 0 2px rgba(210,160,65,.35);border-radius:3px}
 .w:active{background:rgba(255,201,71,.7)}
 .w.on{background:rgba(255,201,71,.62);box-shadow:0 0 0 2px rgba(196,142,32,.35);animation:wbPick .34s ease-out}
 @keyframes wbPick{0%{background:rgba(255,201,71,.96);box-shadow:0 0 0 7px rgba(255,201,71,.34)}100%{background:rgba(255,201,71,.62);box-shadow:0 0 0 2px rgba(196,142,32,.35)}}
-.wb-dock{position:fixed;right:18px;bottom:18px;z-index:9990;width:min(404px,calc(100vw - 20px));max-height:min(80vh,660px);
+.wb-dock{position:fixed;left:0;top:0;z-index:9990;width:min(404px,calc(100vw - 20px));max-height:min(80vh,660px);
   display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e4d9c2;border-radius:18px;
-  box-shadow:0 24px 60px rgba(18,28,38,.28),0 2px 0 rgba(255,255,255,.7) inset;
+  box-shadow:0 18px 46px rgba(18,28,38,.24),0 2px 0 rgba(255,255,255,.7) inset;
   font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#1d2731;
-  opacity:0;visibility:hidden;transform:translateY(22px) scale(.965);transform-origin:100% 100%;
-  transition:opacity .2s ease,transform .3s cubic-bezier(.22,1,.36,1),visibility .3s;
+  opacity:0;visibility:hidden;transform:translateY(var(--wb-ty,8px)) scale(.975);transform-origin:var(--wb-ox,50%) var(--wb-oy,0%);
+  transition:opacity .16s ease,transform .24s cubic-bezier(.22,1,.36,1),visibility .24s;
   overflow:hidden;text-align:left;line-height:1.6;overscroll-behavior:contain}
 .wb-dock.show{opacity:1;visibility:visible;transform:none}
-.wb-dock.left{right:auto;left:18px;transform-origin:0 100%}
+.wb-dock.below{--wb-ty:-7px;--wb-oy:0%}
+.wb-dock.above{--wb-ty:7px;--wb-oy:100%}
+.wb-dock.centered{--wb-ty:10px;--wb-oy:50%}
 .wb-dock.dragging{transition:none !important}
+.wb-caret{position:fixed;left:0;top:0;z-index:9991;width:12px;height:12px;background:#fffaf0;transform:rotate(45deg);display:none;pointer-events:none;opacity:0;transition:opacity .15s ease}
+.wb-caret.show{opacity:1}
+.wb-caret.below{border-left:1px solid #e4d9c2;border-top:1px solid #e4d9c2}
+.wb-caret.above{border-right:1px solid #e4d9c2;border-bottom:1px solid #e4d9c2}
 .wb-grab{display:none}
 .wb-dock::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--wb-accent,#1f6f5c),color-mix(in srgb,var(--wb-accent,#1f6f5c) 55%,#e9a83a))}
 .wb-head{display:flex;align-items:flex-start;gap:10px;padding:15px 14px 12px 18px;border-bottom:1px solid #f0e7d5;background:linear-gradient(180deg,#fffaf0,#fffdf8);-webkit-user-select:none;user-select:none}
@@ -210,7 +216,7 @@ mark.key.open{box-shadow:0 0 0 2px rgba(210,160,65,.35);border-radius:3px}
 .wb-icon.on{background:var(--wb-accent,#1f6f5c);border-color:var(--wb-accent,#1f6f5c);color:#fff}
 .wb-icon.speaking{background:#e9a83a;border-color:#e9a83a;color:#fff;animation:wbPulse .9s ease-in-out}
 @keyframes wbPulse{0%{transform:scale(1)}35%{transform:scale(1.12)}100%{transform:scale(1)}}
-.wb-body{overflow:auto;padding:13px 14px 12px 18px;display:grid;gap:10px;scrollbar-width:thin;overscroll-behavior:contain}
+.wb-body{overflow:auto;min-height:0;padding:13px 14px 12px 18px;display:grid;gap:10px;scrollbar-width:thin;overscroll-behavior:contain}
 .wb-body::-webkit-scrollbar{width:8px}
 .wb-body::-webkit-scrollbar-thumb{background:#e3d7c0;border-radius:99px;border:2px solid #fffdf8}
 .wb-body::-webkit-scrollbar-track{background:transparent}
@@ -296,14 +302,14 @@ mark.key.open{box-shadow:0 0 0 2px rgba(210,160,65,.35);border-radius:3px}
 .wb-fbar button:hover{background:rgba(255,255,255,.26)}
 
 @media (max-width:760px){
-  .wb-dock{right:8px;left:8px;bottom:8px;width:auto;max-height:74vh;transform-origin:50% 100%}
+  .wb-dock{width:calc(100vw - 16px);box-shadow:0 14px 36px rgba(18,28,38,.26),0 2px 0 rgba(255,255,255,.7) inset}
   .wb-grab{display:flex;align-items:center;justify-content:center;height:18px;flex:0 0 auto;padding-top:7px}
   .wb-grab::before{content:"";width:40px;height:4px;border-radius:99px;background:#dccdb0}
   .wb-head{touch-action:none;padding-top:8px}
   .wb-bookbtn{left:10px;bottom:10px;padding:7px 12px 7px 10px}
 }
-@media print{.wb-dock,.wb-bookbtn,.wb-drawer,.wb-mask,.wb-flash{display:none !important}}
-@media (prefers-reduced-motion: reduce){.wb-dock,.wb-drawer,.wb-bookbtn,.wb-icon,.wb-foot button,.w{transition:none} .w.on,.wb-body.wb-in,.wb-icon.speaking{animation:none}}
+@media print{.wb-dock,.wb-caret,.wb-bookbtn,.wb-drawer,.wb-mask,.wb-flash{display:none !important}}
+@media (prefers-reduced-motion: reduce){.wb-dock,.wb-caret,.wb-drawer,.wb-bookbtn,.wb-icon,.wb-foot button,.w{transition:none} .w.on,.wb-body.wb-in,.wb-icon.speaking{animation:none}}
 
 /* ===== 查词 + 译文 增强 ===== */
 .ptools{display:flex;align-items:center;gap:8px;margin-left:auto}
@@ -669,7 +675,7 @@ const TRANS = [["根据一项基于 18.8 万多名学生回答的调查，如今
   }
 
   /* ---------- DOM: dock / book button / drawer / flash ---------- */
-  var dock, bodyEl, wordEl, ipaEl, posEl, keyEl, speakBtn, starBtn, prevBtn, nextBtn, progEl;
+  var dock, caretEl, bodyEl, wordEl, ipaEl, posEl, keyEl, speakBtn, starBtn, prevBtn, nextBtn, progEl;
   var cur = null;
   var book = loadBook();
 
@@ -699,6 +705,10 @@ const TRANS = [["根据一项基于 18.8 万多名学生回答的调查，如今
         '<button type="button" id="wbNext" title="下一词（→ 键）">下一词 →</button>' +
       '</div>';
     document.body.appendChild(dock);
+    caretEl = document.createElement('div');
+    caretEl.className = 'wb-caret';
+    caretEl.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(caretEl);
     bodyEl = dock.querySelector('#wbBody');
     wordEl = dock.querySelector('#wbWord');
     ipaEl = dock.querySelector('#wbIpa');
@@ -909,70 +919,97 @@ const TRANS = [["根据一项基于 18.8 万多名学生回答的调查，如今
     openWord(n.dataset.w, n, n, { step: true });
   }
 
-  // 词卡弹出后，保证刚点的那个词不被词卡挡住：先滚动页面把词让到词卡上方；滚不动（到页底）就把词卡挪到左边
-  function keepWordVisible(wEl, pt) {
+  // 词卡跟着被点的词走：优先贴在词的正下方（下方不够就翻到正上方），横向对齐并夹在视口里
+  function anchorRect() {
+    if (!cur) return null;
+    var el = cur.anchorEl;
+    if (el && el.getClientRects && el.getClientRects().length) {
+      var r = el.getBoundingClientRect();
+      return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+    }
+    if (cur.pt) return { left: cur.pt.x - 12, right: cur.pt.x + 12, top: cur.pt.y - 10, bottom: cur.pt.y + 10 };
+    return null;
+  }
+
+  function placeDock() {
     if (!dock) return;
-    var vw = window.innerWidth, vh = window.innerHeight, pad = 14;
+    var vw = window.innerWidth, vh = window.innerHeight;
     var mobile = vw <= 760;
-    var dw = dock.offsetWidth, dh = dock.offsetHeight;
-    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-    function dockRect() {
-      if (dock.classList.contains('left')) return { l: 18, r: 18 + dw, t: vh - 18 - dh, b: vh - 18 };
-      return { l: vw - 18 - dw, r: vw - 18, t: vh - 18 - dh, b: vh - 18 };
+    var m = mobile ? 8 : 12, gap = 10;
+    // 先量自然高度（不受上一次的 max-height 影响）
+    dock.style.maxHeight = 'none';
+    var w = dock.offsetWidth, hn = dock.offsetHeight;
+    var pref = Math.min(vh - m * 2, mobile ? Math.round(vh * 0.6) : 600);
+    var r = anchorRect();
+    if (!r) {
+      // 没有锚点（例如从生词本列表点开）：居中显示
+      var h0 = Math.min(hn, pref);
+      dock.classList.remove('below', 'above');
+      dock.classList.add('centered');
+      dock.style.setProperty('--wb-ox', '50%');
+      dock.style.maxHeight = Math.round(h0) + 'px';
+      dock.style.left = Math.round((vw - w) / 2) + 'px';
+      dock.style.top = Math.round(Math.max(m, (vh - h0) / 2)) + 'px';
+      if (caretEl) { caretEl.classList.remove('show'); caretEl.style.display = 'none'; }
+      return;
     }
-    function overlap(wr, d) {
-      return !(wr.right + pad < d.l || wr.left - pad > d.r || wr.bottom + pad < d.t || wr.top - pad > d.b);
-    }
-    var maxY = Math.max(0, (document.documentElement.scrollHeight || document.body.scrollHeight) - vh);
-    var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var wr;
-    if (wEl) wr = wEl.getBoundingClientRect();
-    else if (pt) wr = { top: pt.y - 12, bottom: pt.y + 12, left: pt.x - 36, right: pt.x + 36, width: 72, height: 24 };
-    else return;
-    var d = dockRect();
-    var scrollTo = sy;
-    // 1) 词不在视口里（方向键翻词）：先把它放到词卡上方的可视区中间
-    if (wr.top < 64 || wr.bottom > vh - 10) {
-      var band = Math.max(120, d.t - pad - 64);
-      var targetTop = 64 + band * 0.46 - wr.height / 2;
-      scrollTo = clamp(sy + wr.top - targetTop, 0, maxY);
-      var shift = sy - scrollTo;
-      wr = { top: wr.top + shift, bottom: wr.bottom + shift, left: wr.left, right: wr.right };
-    }
-    // 2) 词落在词卡范围里：能滚够就把词滚到词卡上沿之外；滚不到（已在页底）就把词卡挪到左边，页面不用动
-    if (overlap(wr, d)) {
-      var need = wr.bottom + pad + 12 - d.t;           // 需要把内容上移的像素
-      var sy2 = clamp(sy + need, 0, maxY);
-      var moved = sy2 - sy;
-      if (need > 0 && moved >= need - 1) {
-        scrollTo = sy2;
-        wr = { top: wr.top - moved, bottom: wr.bottom - moved, left: wr.left, right: wr.right };
-      } else if (!mobile) {
-        dock.classList.add('left');
-        d = dockRect();
-        if (overlap(wr, d)) {                           // 换边仍挡住：退回滚动
-          dock.classList.remove('left');
-          d = dockRect();
-          if (moved > 1) {
-            scrollTo = sy2;
-            wr = { top: wr.top - moved, bottom: wr.bottom - moved, left: wr.left, right: wr.right };
-          }
-        }
-      } else if (moved > 1) {                           // 手机端无法换边，尽量往上滚
-        scrollTo = sy2;
-        wr = { top: wr.top - moved, bottom: wr.bottom - moved, left: wr.left, right: wr.right };
-      }
-    }
-    if (Math.abs(scrollTo - sy) > 1) {
-      try { window.scrollTo({ top: scrollTo, behavior: 'smooth' }); }
-      catch (e) { window.scrollTo(0, scrollTo); }
+    var cx = (r.left + r.right) / 2;
+    var spaceBelow = vh - r.bottom - gap - m;
+    var spaceAbove = r.top - gap - m;
+    var want = Math.min(hn, pref);
+    var below;
+    if (spaceBelow >= want) below = true;            // 下方放得下整张卡片
+    else if (spaceAbove >= want) below = false;      // 上方放得下
+    else below = spaceBelow >= spaceAbove;           // 两边都不够：挑空间大的一边
+    var avail = Math.max(110, below ? spaceBelow : spaceAbove);
+    var h = Math.min(hn, pref, avail);
+    var left = cx - w / 2;
+    left = Math.max(m, Math.min(vw - w - m, left));
+    var top = below ? r.bottom + gap : r.top - gap - h;
+    top = Math.max(m, Math.min(vh - h - m, top));
+    var ax = Math.max(22, Math.min(w - 22, cx - left));
+    dock.style.maxHeight = Math.round(h) + 'px';
+    dock.style.left = Math.round(left) + 'px';
+    dock.style.top = Math.round(top) + 'px';
+    dock.classList.toggle('below', below);
+    dock.classList.toggle('above', !below);
+    dock.classList.remove('centered');
+    dock.style.setProperty('--wb-ox', Math.round(ax) + 'px');
+    if (caretEl) {
+      caretEl.style.display = 'block';
+      caretEl.style.left = Math.round(left + ax - 6) + 'px';
+      caretEl.style.top = Math.round(below ? top - 5 : top + h - 7) + 'px';
+      caretEl.className = 'wb-caret ' + (below ? 'below' : 'above');
+      if (dock.classList.contains('show')) caretEl.classList.add('show');
     }
   }
+
+  // 页面滚动 / 窗口变化时，词卡继续贴住那个词；词被滚出可视区就收起
+  var placeRaf = 0;
+  function onViewportMove(e) {
+    if (!dock || !dock.classList.contains('show') || !cur) return;
+    var t = e && e.target;
+    if (t && t.nodeType === 1 && t.closest && t.closest('.wb-dock, .wb-drawer')) return;
+    if (placeRaf) return;
+    placeRaf = window.requestAnimationFrame(function () {
+      placeRaf = 0;
+      if (!dock || !dock.classList.contains('show') || !cur) return;
+      if (cur.anchorEl && cur.anchorEl.getClientRects && cur.anchorEl.getClientRects().length) {
+        var rc = cur.anchorEl.getBoundingClientRect();
+        if (rc.bottom < -24 || rc.top > window.innerHeight + 24) { closeDock(); return; }
+      } else if (!cur.keepOnScroll) {
+        closeDock(); return;
+      }
+      placeDock();
+    });
+  }
+  window.addEventListener('scroll', onViewportMove, true);
+  window.addEventListener('resize', onViewportMove);
 
   function openWord(surface, wEl, ctxEl, opt) {
     opt = opt || {};
     var wasOpen = !!(dock && dock.classList.contains('show'));
-    cur = { surface: surface, wEl: wEl || null, ctxEl: ctxEl || wEl || null, opt: opt, scope: scopeOf(ctxEl || wEl) };
+    cur = { surface: surface, wEl: wEl || null, anchorEl: wEl || null, pt: opt.pt || null, ctxEl: ctxEl || wEl || null, opt: opt, scope: scopeOf(ctxEl || wEl) };
     var info = lookup(surface);
     var entry = info.entry;
     var normW = norm(surface);
@@ -1051,9 +1088,15 @@ const TRANS = [["根据一项基于 18.8 万多名学生回答的调查，如今
     var ss = bodyEl.querySelector('#wbSpeakSent');
     if (ss) ss.addEventListener('click', function () { speak(sent, ss); });
 
-    dock.classList.remove('left');
+    // 方向键翻词时新词可能不在视野里：先把它挪进视口中段
+    if (opt.step && wEl && wEl.getClientRects && wEl.getClientRects().length) {
+      var wr = wEl.getBoundingClientRect();
+      if (wr.top < 72 || wr.bottom > window.innerHeight - 72) {
+        try { wEl.scrollIntoView({ block: 'center', behavior: 'auto' }); } catch (e) { wEl.scrollIntoView(); }
+      }
+    }
     dock.classList.add('show');
-    if (wEl || opt.pt) keepWordVisible(wEl, opt.pt);
+    placeDock();
     if (wasOpen) {
       bodyEl.classList.remove('wb-in');
       void bodyEl.offsetWidth;
@@ -1078,6 +1121,7 @@ const TRANS = [["根据一项基于 18.8 万多名学生回答的调查，如今
     dock.classList.remove('show', 'dragging');
     dock.style.transform = '';
     dock.style.opacity = '';
+    if (caretEl) { caretEl.classList.remove('show'); caretEl.style.display = 'none'; }
     if (bodyEl) bodyEl.classList.remove('wb-in');
     Array.prototype.forEach.call(document.querySelectorAll('.w.on'), function (x) { x.classList.remove('on'); });
     cur = null;
