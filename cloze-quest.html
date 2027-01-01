@@ -2361,6 +2361,7 @@ Object.assign(CTX_SENSE.alt, {
     { re: /\bas\b/i, g: "作为；像……一样；当……时（按本句搭配判断）" }
   ],
   "it": [
+    { re: /it(?:'s|\u2019s| is)\s+understandable\s+that/i, g: "形式主语（It's = It is，真正的主语是后面的 that 从句）——It's understandable that people take intentional breaks：人们有意识地休息一下是可以理解的" },
     { re: /it\s+was\s+.{0,90}?\bthat\b/i, g: "强调句结构：It was ... that ...（正是……才……）——She realized it was the feeling of shame and stigma that caused the family tragedy：她意识到正是羞耻感与污名化造成了这场家庭悲剧" },
     { re: /it\s+took\b/i, g: "形式主语：It took sb. time to do sth. 某人花了……时间才做某事——It took weeks for Webber to admit her anxiety：韦伯花了好几周才肯承认自己的焦虑" },
     { re: /shake\s+it\s+off/i, g: "它（指代抑郁、羞耻感等困扰）——shake it off：把它甩掉、摆脱它" },
@@ -2409,15 +2410,17 @@ Object.assign(CTX_SENSE.alt, {
     { re: /research\s+on|on\s+anxiety/i, g: "关于、涉及——research on anxiety and depression：关于焦虑与抑郁的研究" },
     { re: /focus\s+.{0,24}\bon\b|on\s+a\s+single\s+area/i, g: "在……上（把注意力集中在……上）——focus all their attention on a single area：把全部注意力集中在一个领域" },
     { re: /depend(?:ing|s)?\s+on\b/i, g: "depend on：依赖、依靠——instead of depending on wilderness or wasteland：而不是依赖荒野或荒废之地" },
-    { re: /grow\s+on\b/i, g: "grow on good ideas：在好点子上继续发展、发扬" },
+    { re: /grow\s+on\b/i, g: "在……上继续发展、发扬（grow on 固定搭配）——grow on good ideas：在好点子上继续发展、发扬" },
     { re: /\bon\b/i, g: "在……上；关于（介词）" }
   ],
   "by": [
-    { re: /day\s+by\s+day/i, g: "day by day：一天天地、日益——increasingly endangered waldeinsamkeit day by day：让「森林独处」的体验一天比一天濒危" },
-    { re: /by\s+(?:ourselves|myself|themselves|himself|herself)/i, g: "靠（某人）自己（by oneself）——create waldeinsamkeit by ourselves：靠我们自己创造「森林独处」" },
-    { re: /(?:caused|driven)\s+by\b/i, g: "被、由（被动语态中引出原因/执行者）——the trauma caused by the suicide bombings：由自杀式爆炸袭击造成的创伤 / Driven by the hopeful information：受这些信息鼓舞" },
-    { re: /by\s+(?:seeking|inviting|using|working)\b/i, g: "通过、靠（方式/手段）——by seeking positive and professional therapies：通过寻求积极而专业的治疗" },
-    { re: /\bby\b/i, g: "通过、靠（方式）；被、由（被动）" }
+    { re: /day\s+by\s+day\b/i, g: "day by day：一天天地、日益（作状语）——increasingly endangered waldeinsamkeit day by day：让「森林独处」的体验一天比一天濒危" },
+    { re: /by\s+(?:ourselves|myself|themselves|himself|herself|yourself)\b/i, g: "靠（某人）自己（by oneself 靠自己）——create waldeinsamkeit by ourselves：靠我们自己创造「森林独处」" },
+    { re: /(?:caused|driven)\s+by\b/i, g: "受……驱动、由……造成（过去分词 + by 引出原因）——Driven by the hopeful information：受这些信息鼓舞 / the trauma caused by the suicide bombings：由自杀式爆炸袭击造成的创伤" },
+    { re: /by\s+inviting\b/i, g: "通过、靠（方式/手段）——By inviting people to join her in sharing the struggle：通过邀请人们加入她共同抗击抑郁" },
+    { re: /by\s+seeking\b/i, g: "通过、靠（方式/手段）——by seeking positive and professional therapies：通过寻求积极而专业的治疗" },
+    { re: /by\s+(?:using|working|doing|helping|taking|making)\b/i, g: "通过、靠（方式/手段）——后接动名词，说明做事的方式" },
+    { re: /\bby\b/i, g: "通过、靠（方式）；被、由（被动）；在……旁边；到……为止" }
   ],
   "for": [
     { re: /took\s+weeks\s+for\b/i, g: "for sb.：对某人来说（It took + 时间 + for sb. to do sth.）——It took weeks for Webber to admit her anxiety：韦伯花了好几周才肯承认自己的焦虑" },
@@ -2512,8 +2515,12 @@ function ctxLocateCtx(ctxText, raw, info, occIdx){
   }
   if(pos < 0 && fb >= 0){ pos = fb; len = fbLen; }
   if(pos < 0) return null;
-  const s = Math.max(0, pos - 80), e = Math.min(low.length, pos + len + 90);
-  return { win: low.slice(s, e), pos: pos - s, len };
+  const s = Math.max(0, pos - 90), e = Math.min(low.length, pos + len + 110);
+  let ss = pos, se = pos + len;
+  while(ss > 0 && pos - ss < 400 && !/[.!?;]/.test(low[ss - 1])) ss--;
+  while(se < low.length && se - pos < 400 && !/[.!?;]/.test(low[se])) se++;
+  if(se < low.length && /[.!?]/.test(low[se])) se++;
+  return { win: low.slice(s, e), pos: pos - s, len, sent: low.slice(ss, se) };
 }
 function ctxLocateWin(ctxText, raw, info, occIdx){
   const c = ctxLocateCtx(ctxText, raw, info, occIdx);
@@ -2522,7 +2529,37 @@ function ctxLocateWin(ctxText, raw, info, occIdx){
 
 /* 用被点词附近的一小段去匹配该词的语境义规则：命中的片段必须真的落在被点词身上（±6 字符），
    免得旁边另一个词的搭配把它带偏；规则按数组顺序，先命中先得 */
-function ctxAltMatch(cands, win, tp, tl){
+/* 例句校验：gloss 里「——」后面若写了例句，只有英文例句真的出现在被点词所在句子里才保留；
+   否则宁可只给核心义，也绝不拿别的句子的例句冒充（例如点 By inviting 不能显示 by seeking 的例句） */
+function ctxNormChunk(s){
+  return " " + String(s || "").replace(/[^A-Za-z0-9']+/g, " ").toLowerCase().replace(/\s+/g, " ").trim() + " ";
+}
+function ctxTrimGloss(g, sent){
+  if(!g) return g;
+  const i = g.indexOf("——");
+  if(i < 0) return g;
+  const core = g.slice(0, i).trim();
+  const rest = g.slice(i + 2).trim();
+  if(!sent) return g;
+  const sentN = ctxNormChunk(sent);
+  const keep = [];
+  for(const part of rest.split(/\s+\/\s+/)){
+    const ex = part.split(/[：:]/)[0];
+    /* 保留 a / an / I 这类单字母词，避免把 "was a character" 拼成 "was character" 而误判 */
+    const w = ex.replace(/[^A-Za-z0-9']+/g, " ").toLowerCase().split(/\s+/).filter(x => x.length > 0);
+    const longWords = w.filter(x => x.length > 1).length;
+    if(longWords < 2){ keep.push(part.trim()); continue; }  /* 纯中文用法说明，不是例句 */
+    const k = Math.min(3, w.length);
+    let ok = false;
+    for(let j = 0; j + k <= w.length; j++){
+      const frag = " " + w.slice(j, j + k).join(" ") + " ";
+      if(sentN.indexOf(frag) >= 0){ ok = true; break; }
+    }
+    if(ok) keep.push(part.trim());
+  }
+  return keep.length ? core + "——" + keep.join(" / ") : core;
+}
+function ctxAltMatch(cands, win, tp, tl, sent){
   const alt = CTX_SENSE.alt || {};
   if(!win) return null;
   const at = typeof tp === "number" ? tp : -1;
@@ -2537,7 +2574,10 @@ function ctxAltMatch(cands, win, tp, tl){
       let m;
       while((m = g.exec(win))){
         if(!m[0].length){ g.lastIndex++; continue; }
-        if(at < 0 || (m.index <= at + tlen + 6 && m.index + m[0].length >= at - 2)) return e.g;
+        /* 命中的片段必须完整盖住被点的那个词：同一窗口里别的同形词不能把规则带偏 */
+        if(at >= 0 && m.index <= at && m.index + m[0].length >= at + tlen){
+          return ctxTrimGloss(e.g, sent);
+        }
         if(g.lastIndex <= m.index) g.lastIndex = m.index + 1;
       }
     }
@@ -2631,10 +2671,12 @@ function ctxSenseFor(raw, info, unitE, ctxText, occIdx, inUnit, extraWord){
   const base = CTX_SENSE.base || {};
   /* 先按「被点词所在的这一句」查逐词多义表；命中就用这一句的语境义 */
   const loc = ctxLocateCtx(ctxText, raw, info, occIdx);
-  let gloss = loc ? ctxAltMatch(cands, loc.win, loc.pos, loc.len) : null;
+  let gloss = loc ? ctxAltMatch(cands, loc.win, loc.pos, loc.len, loc.sent) : null;
   if(!gloss){ for(const c of cands){ if(tbl[c]){ gloss = tbl[c]; break; } } }
   if(!gloss){ for(const c of cands){ if(base[c]){ gloss = base[c]; break; } } }
+  if(gloss && loc) gloss = ctxTrimGloss(gloss, loc.sent);
   const phrase = ctxFindPhrase(uid, cands, ctxText, occIdx);
+  if(phrase && loc) phrase.gloss = ctxTrimGloss(phrase.gloss, loc.sent);
   if(!gloss && !phrase) return null;
   return { uid, pi, gloss, phrase };
 }
@@ -2787,6 +2829,8 @@ function wrapWords(text, opt){
     const tok = m[0];
     out += esc(s.slice(last, m.index));
     last = m.index + tok.length;
+    /* "a(n)" 里的 n 只是提示可换 an，不是单词，不做成可点词 */
+    if(tok === "n" && /[aA]\($/.test(s.slice(Math.max(0, m.index - 2), m.index)) && s[m.index + 1] === ")"){ out += esc(tok); continue; }
     let html = wordSpanHTML(tok, opt);
     if(html === null && tok.indexOf("-") > 0){
       html = tok.split("-").map(part => {
@@ -2870,7 +2914,7 @@ function infoFromRaw(raw, rootFirst){
 }
 
 /* 找到点击词所在句，截取并以 <mark> 高亮 */
-function contextAround(text, raw){
+function contextAround(text, raw, occIdx){
   const clean = String(text || "").replace(/\s+/g, " ").trim();
   if(!clean) return "";
   const low = clean.toLowerCase();
@@ -2878,7 +2922,23 @@ function contextAround(text, raw){
   const cands = [norm(raw)];
   if(info && info.key && cands.indexOf(info.key) < 0) cands.push(info.key);
   let idx = -1, hit = "";
-  for(const c of cands){ const p = low.indexOf(c); if(p >= 0){ idx = p; hit = c; break; } }
+  /* 先按「第几次出现」精确定位；对不上再退回第一个 */
+  const occ = (typeof occIdx === "number" && occIdx >= 0) ? occIdx : -1;
+  if(occ >= 0){
+    for(const c of cands){
+      let n = 0, m;
+      TOKEN_RE.lastIndex = 0;
+      while((m = TOKEN_RE.exec(clean))){
+        if(m[0].toLowerCase().replace(/[\u2019]/g, "'") !== c) continue;
+        if(n === occ){ idx = m.index; hit = m[0]; break; }
+        n++;
+      }
+      if(idx >= 0) break;
+    }
+  }
+  if(idx < 0){
+    for(const c of cands){ const p = low.indexOf(c); if(p >= 0){ idx = p; hit = clean.slice(p, p + c.length); break; } }
+  }
   if(idx < 0) return "";
   const stopRe = /[.!?。！？；;]/;
   let start = idx;
@@ -2886,10 +2946,10 @@ function contextAround(text, raw){
   let end = idx + hit.length;
   while(end < clean.length && end - idx < 185 && !stopRe.test(clean[end])) end++;
   if(end < clean.length && /[.!?。！？]/.test(clean[end])) end++;
-  const snip = clean.slice(start, end).trim();
-  const lowSnip = snip.toLowerCase();
-  let hi = -1, hiLen = 0;
-  for(const c of cands){ const p = lowSnip.indexOf(c); if(p >= 0){ hi = p; hiLen = c.length; break; } }
+  const seg = clean.slice(start, end);
+  const lead = seg.length - seg.trimStart().length;
+  const snip = seg.trim();
+  const hi = idx - start - lead, hiLen = hit.length;
   let body;
   if(hi >= 0){
     const before = hi > 0 ? snip[hi - 1] : "";
@@ -2969,9 +3029,9 @@ function positionLookup(card, rect, sheet){
   card.style.top = Math.round(y) + "px";
 }
 
-function ctxBlockHTML(ctxText, raw){
+function ctxBlockHTML(ctxText, raw, occIdx){
   if(!ctxText) return "";
-  const snip = contextAround(ctxText, raw);
+  const snip = contextAround(ctxText, raw, occIdx);
   if(!snip) return "";
   return `<div class="lk-ctx"><h5>语境 · 文中原句</h5><p>${snip}</p></div>`;
 }
@@ -3004,7 +3064,7 @@ function showLookup(spec){
     }
     const exHTML = (unitE.ansIdx >= 0 && w.ex) ? `<div class="lk-blk green"><h5>真题原句</h5><p>${highlightEx(w.ex, w.w)}</p></div>` : "";
     const noteHTML = (unitE.ansIdx < 0 && w.note) ? `<div class="lk-blk gold"><h5>为什么原题没选它？</h5><p>${wrapWords(w.note, {rootFirst:true})}</p></div>` : "";
-    let ctxHTML = ctxBlockHTML(spec.ctxText, raw);
+    let ctxHTML = ctxBlockHTML(spec.ctxText, raw, spec.occIdx == null ? -1 : spec.occIdx);
     if(exHTML && ctxHTML){
       /* 真题原句已经包含在原文里时，不再重复整段语境 */
       const exPlain = String(w.ex).replace(/\.\.\.|…/g, "").replace(/\s+/g, " ").trim();
@@ -3041,7 +3101,7 @@ function showLookup(spec){
     bodyHTML = `<div class="lk-body">
         <div class="lk-zh"><span class="lk-pos blue">${esc(e.label)}</span><span>${esc(e.zh)}</span></div>
         ${senseHTML}
-        ${ctxBlockHTML(spec.ctxText, raw)}
+        ${ctxBlockHTML(spec.ctxText, raw, spec.occIdx == null ? -1 : spec.occIdx)}
       </div>`;
     speakWord = info.key; starWord = label; starKey = info.key;
   } else {
@@ -3063,7 +3123,7 @@ function showLookup(spec){
         ${senseHTML}
         ${formBits.length ? `<div class="lk-form">${formBits.join(" · ")}</div>` : ""}
         ${linkHTML}
-        ${ctxBlockHTML(spec.ctxText, raw)}
+        ${ctxBlockHTML(spec.ctxText, raw, spec.occIdx == null ? -1 : spec.occIdx)}
       </div>`;
     speakWord = info.key; starWord = label; starKey = info.key;
   }

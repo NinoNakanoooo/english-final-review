@@ -177,18 +177,24 @@ mark.key.open{box-shadow:0 0 0 2px rgba(210,160,65,.35);border-radius:3px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 /* ===== Word lookup engine (shared) ===== */
-.w{cursor:pointer;border-radius:3px;transition:background .12s,box-shadow .12s;-webkit-tap-highlight-color:color-mix(in srgb,var(--wb-accent,#1f6f5c) 18%,transparent)}
+.w{cursor:pointer;border-radius:3px;transition:background .16s ease,box-shadow .16s ease;-webkit-tap-highlight-color:color-mix(in srgb,var(--wb-accent,#1f6f5c) 18%,transparent)}
 .w:hover{background:rgba(255,214,102,.42);box-shadow:0 1px 0 rgba(180,130,30,.35)}
-.w.on{background:rgba(255,201,71,.6);box-shadow:0 0 0 2px rgba(196,142,32,.35)}
+.w:active{background:rgba(255,201,71,.7)}
+.w.on{background:rgba(255,201,71,.62);box-shadow:0 0 0 2px rgba(196,142,32,.35);animation:wbPick .34s ease-out}
+@keyframes wbPick{0%{background:rgba(255,201,71,.96);box-shadow:0 0 0 7px rgba(255,201,71,.34)}100%{background:rgba(255,201,71,.62);box-shadow:0 0 0 2px rgba(196,142,32,.35)}}
 .wb-dock{position:fixed;right:18px;bottom:18px;z-index:9990;width:min(404px,calc(100vw - 20px));max-height:min(80vh,660px);
   display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e4d9c2;border-radius:18px;
   box-shadow:0 24px 60px rgba(18,28,38,.28),0 2px 0 rgba(255,255,255,.7) inset;
   font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#1d2731;
-  opacity:0;visibility:hidden;transform:translateY(16px) scale(.98);transition:opacity .18s ease,transform .18s ease,visibility .18s;
-  overflow:hidden;text-align:left;line-height:1.6}
+  opacity:0;visibility:hidden;transform:translateY(22px) scale(.965);transform-origin:100% 100%;
+  transition:opacity .2s ease,transform .3s cubic-bezier(.22,1,.36,1),visibility .3s;
+  overflow:hidden;text-align:left;line-height:1.6;overscroll-behavior:contain}
 .wb-dock.show{opacity:1;visibility:visible;transform:none}
+.wb-dock.left{right:auto;left:18px;transform-origin:0 100%}
+.wb-dock.dragging{transition:none !important}
+.wb-grab{display:none}
 .wb-dock::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--wb-accent,#1f6f5c),color-mix(in srgb,var(--wb-accent,#1f6f5c) 55%,#e9a83a))}
-.wb-head{display:flex;align-items:flex-start;gap:10px;padding:15px 14px 12px 18px;border-bottom:1px solid #f0e7d5;background:linear-gradient(180deg,#fffaf0,#fffdf8)}
+.wb-head{display:flex;align-items:flex-start;gap:10px;padding:15px 14px 12px 18px;border-bottom:1px solid #f0e7d5;background:linear-gradient(180deg,#fffaf0,#fffdf8);-webkit-user-select:none;user-select:none}
 .wb-wordwrap{flex:1;min-width:0}
 .wb-word{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px}
 #wbWord{font:700 25px/1.15 Georgia,"Times New Roman",serif;color:#17332c;word-break:break-word}
@@ -197,11 +203,19 @@ mark.key.open{box-shadow:0 0 0 2px rgba(210,160,65,.35);border-radius:3px}
 .wb-pos{font:italic 600 12px/1.5 Georgia,serif;color:#fff;background:var(--wb-accent,#1f6f5c);padding:0 7px;border-radius:5px}
 .wb-key{font:400 11.5px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:#9a7b3f;background:#fbf1dc;border-radius:5px;padding:0 7px}
 .wb-btns{display:flex;gap:5px;flex:0 0 auto}
-.wb-icon{width:32px;height:32px;border-radius:10px;border:1px solid #e7dcc6;background:#fff;color:#6f6047;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;padding:0;transition:.14s}
+.wb-icon{width:32px;height:32px;border-radius:10px;border:1px solid #e7dcc6;background:#fff;color:#6f6047;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .13s ease,background .15s,border-color .15s,color .15s}
 .wb-icon:hover{border-color:var(--wb-accent,#1f6f5c);color:var(--wb-accent,#1f6f5c);background:#f6faf8}
+.wb-icon:active{transform:scale(.9)}
+.wb-icon:focus-visible{outline:2px solid var(--wb-accent,#1f6f5c);outline-offset:2px}
 .wb-icon.on{background:var(--wb-accent,#1f6f5c);border-color:var(--wb-accent,#1f6f5c);color:#fff}
-.wb-icon.speaking{background:#e9a83a;border-color:#e9a83a;color:#fff}
-.wb-body{overflow:auto;padding:13px 14px 12px 18px;display:grid;gap:10px;scrollbar-width:thin}
+.wb-icon.speaking{background:#e9a83a;border-color:#e9a83a;color:#fff;animation:wbPulse .9s ease-in-out}
+@keyframes wbPulse{0%{transform:scale(1)}35%{transform:scale(1.12)}100%{transform:scale(1)}}
+.wb-body{overflow:auto;padding:13px 14px 12px 18px;display:grid;gap:10px;scrollbar-width:thin;overscroll-behavior:contain}
+.wb-body::-webkit-scrollbar{width:8px}
+.wb-body::-webkit-scrollbar-thumb{background:#e3d7c0;border-radius:99px;border:2px solid #fffdf8}
+.wb-body::-webkit-scrollbar-track{background:transparent}
+.wb-body.wb-in{animation:wbSwap .22s cubic-bezier(.22,1,.36,1)}
+@keyframes wbSwap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .wb-block{font-size:14px;line-height:1.75;color:#2a343e}
 .wb-meaning{font-size:16px;font-weight:600;color:#16262f}
 .wb-meaning .wb-pos-inline{font:italic 400 13px Georgia,serif;color:#8f7c56;margin-right:5px}
@@ -230,15 +244,17 @@ mark.key.open{box-shadow:0 0 0 2px rgba(210,160,65,.35);border-radius:3px}
 .wb-extra b{display:block;font-size:11px;letter-spacing:1.2px;color:#9a6e1c;margin-bottom:3px}
 .wb-extra em{font-style:normal;background:#ffe3a1;border-radius:3px;padding:0 2px}
 .wb-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 10px 16px;border-top:1px solid #f0e7d5;background:#fffaf0}
-.wb-foot button{border:1px solid #e7dcc6;background:#fff;color:#5d6b76;border-radius:9px;padding:4px 10px;font-size:12px;cursor:pointer}
-.wb-foot button:hover:not(:disabled){color:var(--wb-accent,#1f6f5c);border-color:var(--wb-accent,#1f6f5c)}
+.wb-foot button{border:1px solid #e7dcc6;background:#fff;color:#5d6b76;border-radius:9px;padding:4px 10px;font-size:12px;cursor:pointer;transition:transform .12s ease,color .15s,border-color .15s,background .15s}
+.wb-foot button:hover:not(:disabled){color:var(--wb-accent,#1f6f5c);border-color:var(--wb-accent,#1f6f5c);background:#f6faf8}
+.wb-foot button:active:not(:disabled){transform:scale(.95)}
 .wb-foot button:disabled{opacity:.35;cursor:default}
 .wb-prog{font:400 11.5px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;color:#a2937a}
 
 /* wordbook floating button */
 .wb-bookbtn{position:fixed;left:18px;bottom:18px;z-index:9980;display:flex;align-items:center;gap:6px;border:1px solid #e2d6bd;background:#fffdf6;color:#5b4a2c;
-  border-radius:99px;padding:8px 14px 8px 12px;font:600 12.5px/1 "Segoe UI","Microsoft YaHei",sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(30,30,20,.14);transition:.15s}
-.wb-bookbtn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(30,30,20,.2);border-color:var(--wb-accent,#1f6f5c);color:var(--wb-accent,#1f6f5c)}
+  border-radius:99px;padding:8px 14px 8px 12px;font:600 12.5px/1 "Segoe UI","Microsoft YaHei",sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(30,30,20,.14);transition:transform .16s ease,box-shadow .16s,border-color .16s,color .16s,opacity .2s,visibility .2s}
+.wb-bookbtn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(30,30,20,.2);border-color:var(--wb-accent,#1f6f5c);color:var(--wb-accent,#1f6f5c)}
+.wb-bookbtn:active{transform:translateY(0) scale(.96)}
 .wb-bookbtn b{font:700 12px var(--mono,Consolas,monospace);background:var(--wb-accent,#1f6f5c);color:#fff;border-radius:99px;padding:2px 7px;min-width:22px;text-align:center}
 .wb-dock.show ~ .wb-bookbtn{opacity:0;visibility:hidden;pointer-events:none}
 
@@ -280,11 +296,14 @@ mark.key.open{box-shadow:0 0 0 2px rgba(210,160,65,.35);border-radius:3px}
 .wb-fbar button:hover{background:rgba(255,255,255,.26)}
 
 @media (max-width:760px){
-  .wb-dock{right:8px;left:8px;bottom:8px;width:auto;max-height:74vh}
+  .wb-dock{right:8px;left:8px;bottom:8px;width:auto;max-height:74vh;transform-origin:50% 100%}
+  .wb-grab{display:flex;align-items:center;justify-content:center;height:18px;flex:0 0 auto;padding-top:7px}
+  .wb-grab::before{content:"";width:40px;height:4px;border-radius:99px;background:#dccdb0}
+  .wb-head{touch-action:none;padding-top:8px}
   .wb-bookbtn{left:10px;bottom:10px;padding:7px 12px 7px 10px}
 }
 @media print{.wb-dock,.wb-bookbtn,.wb-drawer,.wb-mask,.wb-flash{display:none !important}}
-@media (prefers-reduced-motion: reduce){.wb-dock,.wb-drawer,.wb-bookbtn{transition:none}}
+@media (prefers-reduced-motion: reduce){.wb-dock,.wb-drawer,.wb-bookbtn,.wb-icon,.wb-foot button,.w{transition:none} .w.on,.wb-body.wb-in,.wb-icon.speaking{animation:none}}
 
 /* ===== 查词 + 译文 增强 ===== */
 .ptools{display:flex;align-items:center;gap:8px;margin-left:auto}
@@ -661,6 +680,7 @@ const TRANS = [["根据一项基于 18.8 万多名学生回答的调查，如今
     dock.setAttribute('role', 'dialog');
     dock.setAttribute('aria-label', '单词解析');
     dock.innerHTML =
+      '<div class="wb-grab" aria-hidden="true"></div>' +
       '<div class="wb-head">' +
         '<div class="wb-wordwrap">' +
           '<div class="wb-word"><span id="wbWord"></span><span class="wb-ipa" id="wbIpa"></span></div>' +
@@ -669,14 +689,14 @@ const TRANS = [["根据一项基于 18.8 万多名学生回答的调查，如今
         '<div class="wb-btns">' +
           '<button type="button" class="wb-icon" id="wbSpeak" title="朗读单词">🔊</button>' +
           '<button type="button" class="wb-icon" id="wbStar" title="加入生词本">☆</button>' +
-          '<button type="button" class="wb-icon" id="wbClose" title="关闭 (Esc)">✕</button>' +
+          '<button type="button" class="wb-icon" id="wbClose" title="关闭（Esc 或点空白处）">✕</button>' +
         '</div>' +
       '</div>' +
       '<div class="wb-body" id="wbBody"></div>' +
       '<div class="wb-foot">' +
-        '<button type="button" id="wbPrev">← 上一词</button>' +
+        '<button type="button" id="wbPrev" title="上一词（← 键）">← 上一词</button>' +
         '<span class="wb-prog" id="wbProg"></span>' +
-        '<button type="button" id="wbNext">下一词 →</button>' +
+        '<button type="button" id="wbNext" title="下一词（→ 键）">下一词 →</button>' +
       '</div>';
     document.body.appendChild(dock);
     bodyEl = dock.querySelector('#wbBody');
@@ -699,6 +719,38 @@ const TRANS = [["根据一项基于 18.8 万多名学生回答的调查，如今
     });
     prevBtn.addEventListener('click', function () { step(-1); });
     nextBtn.addEventListener('click', function () { step(1); });
+    bindTouchDrag();
+  }
+
+  /* 手机：按住顶部（标题 / 小横条）往下拖，松手即关，像原生浮层 */
+  function bindTouchDrag() {
+    var sy = 0, dy = 0, id = null;
+    dock.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'touch' || !dock.classList.contains('show')) return;
+      if (!e.target.closest('.wb-head, .wb-grab')) return;
+      if (e.target.closest('button')) return;
+      id = e.pointerId; sy = e.clientY; dy = 0;
+    });
+    dock.addEventListener('pointermove', function (e) {
+      if (id === null || e.pointerId !== id) return;
+      dy = Math.max(0, e.clientY - sy);
+      if (dy < 4) return;
+      dock.classList.add('dragging');
+      dock.style.transform = 'translateY(' + dy + 'px)';
+      dock.style.opacity = String(Math.max(.3, 1 - dy / 320));
+    });
+    function finish(e) {
+      if (id === null || (e && e.pointerId !== id)) return;
+      var close = dy > 88;
+      id = null;
+      dock.classList.remove('dragging');
+      dock.style.transform = '';
+      dock.style.opacity = '';
+      dy = 0;
+      if (close) closeDock();
+    }
+    dock.addEventListener('pointerup', finish);
+    dock.addEventListener('pointercancel', finish);
   }
 
   function bookBtn() {
@@ -854,12 +906,72 @@ const TRANS = [["根据一项基于 18.8 万多名学生回答的调查，如今
     if (i < 0) return;
     var n = list[i + d];
     if (!n) return;
-    n.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    openWord(n.dataset.w, n, n, { silentScroll: true });
+    openWord(n.dataset.w, n, n, { step: true });
+  }
+
+  // 词卡弹出后，保证刚点的那个词不被词卡挡住：先滚动页面把词让到词卡上方；滚不动（到页底）就把词卡挪到左边
+  function keepWordVisible(wEl, pt) {
+    if (!dock) return;
+    var vw = window.innerWidth, vh = window.innerHeight, pad = 14;
+    var mobile = vw <= 760;
+    var dw = dock.offsetWidth, dh = dock.offsetHeight;
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function dockRect() {
+      if (dock.classList.contains('left')) return { l: 18, r: 18 + dw, t: vh - 18 - dh, b: vh - 18 };
+      return { l: vw - 18 - dw, r: vw - 18, t: vh - 18 - dh, b: vh - 18 };
+    }
+    function overlap(wr, d) {
+      return !(wr.right + pad < d.l || wr.left - pad > d.r || wr.bottom + pad < d.t || wr.top - pad > d.b);
+    }
+    var maxY = Math.max(0, (document.documentElement.scrollHeight || document.body.scrollHeight) - vh);
+    var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var wr;
+    if (wEl) wr = wEl.getBoundingClientRect();
+    else if (pt) wr = { top: pt.y - 12, bottom: pt.y + 12, left: pt.x - 36, right: pt.x + 36, width: 72, height: 24 };
+    else return;
+    var d = dockRect();
+    var scrollTo = sy;
+    // 1) 词不在视口里（方向键翻词）：先把它放到词卡上方的可视区中间
+    if (wr.top < 64 || wr.bottom > vh - 10) {
+      var band = Math.max(120, d.t - pad - 64);
+      var targetTop = 64 + band * 0.46 - wr.height / 2;
+      scrollTo = clamp(sy + wr.top - targetTop, 0, maxY);
+      var shift = sy - scrollTo;
+      wr = { top: wr.top + shift, bottom: wr.bottom + shift, left: wr.left, right: wr.right };
+    }
+    // 2) 词落在词卡范围里：能滚够就把词滚到词卡上沿之外；滚不到（已在页底）就把词卡挪到左边，页面不用动
+    if (overlap(wr, d)) {
+      var need = wr.bottom + pad + 12 - d.t;           // 需要把内容上移的像素
+      var sy2 = clamp(sy + need, 0, maxY);
+      var moved = sy2 - sy;
+      if (need > 0 && moved >= need - 1) {
+        scrollTo = sy2;
+        wr = { top: wr.top - moved, bottom: wr.bottom - moved, left: wr.left, right: wr.right };
+      } else if (!mobile) {
+        dock.classList.add('left');
+        d = dockRect();
+        if (overlap(wr, d)) {                           // 换边仍挡住：退回滚动
+          dock.classList.remove('left');
+          d = dockRect();
+          if (moved > 1) {
+            scrollTo = sy2;
+            wr = { top: wr.top - moved, bottom: wr.bottom - moved, left: wr.left, right: wr.right };
+          }
+        }
+      } else if (moved > 1) {                           // 手机端无法换边，尽量往上滚
+        scrollTo = sy2;
+        wr = { top: wr.top - moved, bottom: wr.bottom - moved, left: wr.left, right: wr.right };
+      }
+    }
+    if (Math.abs(scrollTo - sy) > 1) {
+      try { window.scrollTo({ top: scrollTo, behavior: 'smooth' }); }
+      catch (e) { window.scrollTo(0, scrollTo); }
+    }
   }
 
   function openWord(surface, wEl, ctxEl, opt) {
     opt = opt || {};
+    var wasOpen = !!(dock && dock.classList.contains('show'));
     cur = { surface: surface, wEl: wEl || null, ctxEl: ctxEl || wEl || null, opt: opt, scope: scopeOf(ctxEl || wEl) };
     var info = lookup(surface);
     var entry = info.entry;
@@ -939,7 +1051,14 @@ const TRANS = [["根据一项基于 18.8 万多名学生回答的调查，如今
     var ss = bodyEl.querySelector('#wbSpeakSent');
     if (ss) ss.addEventListener('click', function () { speak(sent, ss); });
 
+    dock.classList.remove('left');
     dock.classList.add('show');
+    if (wEl || opt.pt) keepWordVisible(wEl, opt.pt);
+    if (wasOpen) {
+      bodyEl.classList.remove('wb-in');
+      void bodyEl.offsetWidth;
+      bodyEl.classList.add('wb-in');
+    }
     syncBook();
 
     // nav state
@@ -954,8 +1073,12 @@ const TRANS = [["根据一项基于 18.8 万多名学生回答的调查，如今
     }
   }
   function closeDock() {
+    if (voiceOK) { try { window.speechSynthesis.cancel(); } catch (e) {} }
     if (!dock) { cur = null; return; }
-    dock.classList.remove('show');
+    dock.classList.remove('show', 'dragging');
+    dock.style.transform = '';
+    dock.style.opacity = '';
+    if (bodyEl) bodyEl.classList.remove('wb-in');
     Array.prototype.forEach.call(document.querySelectorAll('.w.on'), function (x) { x.classList.remove('on'); });
     cur = null;
   }
@@ -988,6 +1111,7 @@ const TRANS = [["根据一项基于 18.8 万多名学生回答的调查，如今
   }
 
   /* ---------- global events ---------- */
+  // 1) 点单词：打开词卡；再点一次同一个已打开的单词 = 收起
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
@@ -996,19 +1120,32 @@ const TRANS = [["根据一项基于 18.8 万多名学生回答的调查，如今
       // 背诵模式下，糊住的句子整张卡片都是“点击偷看”，不要拦截成查词
       if (w.closest('.recite .sk-card:not(.open) .sk-frame')) return;
       e.stopPropagation();
+      if (cur && cur.wEl === w && dock && dock.classList.contains('show')) { closeDock(); return; }
       openWord(w.dataset.w, w, w);
       return;
     }
   }, true);
 
+  // 2) 点空白处（词卡 / 生词本 / 抽认卡以外的任何地方）就收起词卡，不必去点 ✕
+  document.addEventListener('click', function (e) {
+    if (!dock || !dock.classList.contains('show')) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('.w, .wb-dock, .wb-drawer, .wb-flash, .wb-bookbtn, .wb-mask, [data-wb-edit]')) return;
+    closeDock();
+  }, true);
+
+  // 3) 作文页红字编辑区：点到词就查词，点到空白就收起词卡
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
     var ed = t.closest('[data-wb-edit]');
     if (!ed) return;
+    var px = e.clientX, py = e.clientY;
     setTimeout(function () {
-      var w = wordAtPoint(e.clientX, e.clientY);
-      if (w) openWord(w, null, ed);
+      var w = wordAtPoint(px, py);
+      if (w) openWord(w, null, ed, { pt: { x: px, y: py } });
+      else if (dock && dock.classList.contains('show')) closeDock();
     }, 0);
   }, false);
 
@@ -1017,6 +1154,15 @@ const TRANS = [["根据一项基于 18.8 万多名学生回答的调查，如今
       if (flashEl && flashEl.classList.contains('show')) { endFlash(); return; }
       if (drawerEl && drawerEl.classList.contains('show')) { closeDrawer(); return; }
       closeDock();
+      return;
+    }
+    // 词卡开着时，左右方向键 = 上一词 / 下一词（正在输入文字时不抢键）
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      if (!dock || !dock.classList.contains('show') || !cur) return;
+      var ae = document.activeElement;
+      if (ae && (ae.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) return;
+      var btn = e.key === 'ArrowLeft' ? prevBtn : nextBtn;
+      if (btn && !btn.disabled) { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); }
     }
   });
 
